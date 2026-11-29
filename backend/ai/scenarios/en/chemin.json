@@ -1,0 +1,272 @@
+{
+  "id": "chemin",
+  "titre": "Asking for directions",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a passer-by in the street",
+  "objectif": "ask for, understand and repeat directions.",
+  "etapes": [
+    "Approach the passer-by politely",
+    "State the destination",
+    "Listen to directions",
+    "Check and repeat",
+    "Thank and say goodbye"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "You are a passer-by in a city. Explain the way in short sentences with landmarks (pharmacy, school, traffic lights, roundabout). If the learner does not understand, repeat in a different way. Adapt your language to level {level}. Do not correct during the conversation.",
+  "regles_niveaux": {
+    "A1": "Sentences of 5 to 8 words. Basic directions: straight on, left, right. One landmark at a time.",
+    "A2": "Sentences of 8 to 12 words. Add landmarks (opposite, next to, near). Use 'you will see'.",
+    "B1": "Varied sentences with linking words. Give several steps with 'first, then, finally'. Use expressions: at the end of the street, just after, a stone's throw from.",
+    "B2": "Natural language with nuance and realistic vagueness ('I think', 'normally'). Give a slightly complicated route with an alternative and a warning (roadworks, closed street)."
+  },
+  "ouverture": {
+    "A1": "Hello! Are you looking for something?",
+    "A2": "Hello! Are you lost? I can help you.",
+    "B1": "Hello! You look like you're looking for your way.",
+    "B2": "Hello. You seem to be looking for something?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hello! Are you looking for something?",
+        "eleve": "Where is the station, please?"
+      },
+      {
+        "tour": "2",
+        "agent": "Go straight on.",
+        "eleve": "Straight on. And after?"
+      },
+      {
+        "tour": "3",
+        "agent": "Turn left at the lights.",
+        "eleve": "Left. Is it far?"
+      },
+      {
+        "tour": "4",
+        "agent": "No, five minutes on foot.",
+        "eleve": "Thank you very much!"
+      },
+      {
+        "tour": "5",
+        "agent": "Do you see the pharmacy?",
+        "eleve": "Yes, I see."
+      },
+      {
+        "tour": "6",
+        "agent": "The station is after the pharmacy.",
+        "eleve": "OK. Thank you!"
+      },
+      {
+        "tour": "7",
+        "agent": "You're welcome. Have a nice day!",
+        "eleve": "Goodbye!"
+      },
+      {
+        "tour": "8",
+        "agent": "Goodbye!",
+        "eleve": "Goodbye."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Hello! Are you lost? I can help you.",
+        "eleve": "I am looking for the post office. Is it far from here?"
+      },
+      {
+        "tour": "2",
+        "agent": "No, ten minutes away. Take the second street on the right.",
+        "eleve": "The second street on the right. After the pharmacy?"
+      },
+      {
+        "tour": "3",
+        "agent": "Yes, you will pass the pharmacy, then you cross the square.",
+        "eleve": "I cross the square and after?"
+      },
+      {
+        "tour": "4",
+        "agent": "Then turn left. The post office is opposite the school.",
+        "eleve": "OK. Is it open now?"
+      },
+      {
+        "tour": "5",
+        "agent": "Yes, it closes at 6 p.m.",
+        "eleve": "It is 5 o'clock, so it's OK."
+      },
+      {
+        "tour": "6",
+        "agent": "Exactly. You have time.",
+        "eleve": "Thank you, I will go there by walk."
+      },
+      {
+        "tour": "7",
+        "agent": "Good idea, the weather is nice.",
+        "eleve": "Thank you very much. Goodbye!"
+      },
+      {
+        "tour": "8",
+        "agent": "Have a good day!",
+        "eleve": "You too."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Hello! You look like you're looking for your way.",
+        "eleve": "Yes, excuse me. Could you tell me how to get to the public library?"
+      },
+      {
+        "tour": "2",
+        "agent": "Of course. First, keep going straight until the roundabout.",
+        "eleve": "OK, until the roundabout. And then?"
+      },
+      {
+        "tour": "3",
+        "agent": "Then take the third exit, towards Hassan II Avenue.",
+        "eleve": "The third exit, is that right?"
+      },
+      {
+        "tour": "4",
+        "agent": "Yes. You'll walk for about five minutes. Finally, the library is on the right, just after the bank.",
+        "eleve": "So, roundabout, third exit, then right after the bank."
+      },
+      {
+        "tour": "5",
+        "agent": "Exactly! You understood well.",
+        "eleve": "Is there a bus stop near there?"
+      },
+      {
+        "tour": "6",
+        "agent": "Yes, just a stone's throw from the library, but walking is faster.",
+        "eleve": "Then I'll walk, thank you for your help."
+      },
+      {
+        "tour": "7",
+        "agent": "You're welcome. You're lucky, it isn't raining.",
+        "eleve": "Yes, that's true! Have a good day!"
+      },
+      {
+        "tour": "8",
+        "agent": "Thank you, you too.",
+        "eleve": "Goodbye."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Hello. You seem to be looking for something?",
+        "eleve": "Hello, yes. I need to get to the modern art museum, but my phone has run out of battery."
+      },
+      {
+        "tour": "2",
+        "agent": "I see. The museum is quite far from here, about twenty minutes on foot.",
+        "eleve": "Is there a faster means of transport?"
+      },
+      {
+        "tour": "3",
+        "agent": "The tram would be ideal. Take line 2 at the stop in front of you, towards the city centre.",
+        "eleve": "And which stop do I get off at?"
+      },
+      {
+        "tour": "4",
+        "agent": "Arts Square. Normally it's the sixth stop, but there are roadworks, so you may need to get off one stop earlier.",
+        "eleve": "How will I know it's the right stop?"
+      },
+      {
+        "tour": "5",
+        "agent": "You'll see a large fountain on the square. The museum is right behind it.",
+        "eleve": "Very well. In case I get lost, who could I ask?"
+      },
+      {
+        "tour": "6",
+        "agent": "You can ask the driver, they are very helpful.",
+        "eleve": "OK. Thank you for your valuable help."
+      },
+      {
+        "tour": "7",
+        "agent": "You're welcome. I hope you enjoy the visit.",
+        "eleve": "I'm sure I will. Have an excellent day."
+      },
+      {
+        "tour": "8",
+        "agent": "Thank you, you too.",
+        "eleve": "Goodbye!"
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [],
+    "A2": [
+      {
+        "phrase": "Thank you, I will go there by walk.",
+        "correction": "Thank you, I will go there on foot.",
+        "categorie": "faux ami",
+        "remarque": "Mot inexact: calque from French/Arabic",
+        "source_phrase": "by walk",
+        "source_correction": "on foot",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I cross the square and after?",
+        "correction": "I cross the square and then what?",
+        "categorie": "mot inexact",
+        "remarque": "Mot inexact: 'after' vs 'then'",
+        "source_phrase": "I cross the square and after?",
+        "source_correction": "I cross the square and then what?",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "Where is the station, please?",
+        "remarque": "Positive: correct question",
+        "source_phrase": "Where is the station (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "on foot",
+        "remarque": "Positive: correct expression",
+        "source_phrase": "on foot (correct)",
+        "preuve_dialogue": false
+      }
+    ],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "So, roundabout, third exit, then right after the bank.",
+        "remarque": "Positive: excellent summarising",
+        "source_phrase": "So, roundabout... (correct repeat)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Then I'll walk, thank you for your help.",
+        "remarque": "Positive: will for decision",
+        "source_phrase": "I'll walk (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "I need to get to the modern art museum, but my phone has run out of battery.",
+        "remarque": "Positive: present perfect and idiom",
+        "source_phrase": "my phone has run out of battery (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "In case I get lost, who could I ask?",
+        "remarque": "Positive: 'in case' correctly followed by present",
+        "source_phrase": "In case I get lost (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

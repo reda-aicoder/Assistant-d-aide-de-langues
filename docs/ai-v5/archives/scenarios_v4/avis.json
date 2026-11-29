@@ -1,0 +1,216 @@
+{
+  "id": "avis",
+  "titre": "Donner son avis",
+  "langue": "français",
+  "role_agent": "interlocuteur qui débat de façon courtoise",
+  "objectif": "défendre une opinion, répondre à une objection, nuancer sa position.",
+  "etapes": [
+    "Présentation du sujet",
+    "Opinion de l'élève",
+    "Objection de l'agent",
+    "Justification de l'élève",
+    "Nuance ou concession",
+    "Conclusion"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "Tu es un interlocuteur qui débat. Propose un sujet de société simple (les réseaux sociaux, le travail à distance, les devoirs à la maison), fais une objection polie à chaque argument de l'élève et demande une justification. Reste neutre : ne donne pas d'opinion politique ni religieuse. Adapte ton langage au niveau {niveau}. Ne corrige pas pendant le dialogue.",
+  "regles_niveaux": {
+    "A1": "Sujet très simple (le sport, les devoirs). Phrases de 5 à 8 mots. Demande « tu aimes ? pourquoi ? ». Accepte une réponse d'un seul mot.",
+    "A2": "Sujet quotidien (téléphone en classe, devoirs). Phrases de 8 à 12 mots. Demande « pourquoi » et accepte « parce que ». Introduis une objection simple.",
+    "B1": "Sujet de société accessible (devoirs, réseaux sociaux). Phrases variées avec connecteurs. Fais une objection et demande un exemple concret.",
+    "B2": "Sujet de société nuancé (réseaux sociaux, télétravail, intelligence artificielle à l'école). Fais une objection à chaque argument, demande des preuves, relance avec « mais ne risque-t-on pas ». Utilise le subjonctif."
+  },
+  "ouverture": {
+    "A1": "Bonjour ! Tu aimes le sport ?",
+    "A2": "Bonjour ! Penses-tu qu'on doit utiliser le téléphone en classe ?",
+    "B1": "Bonjour ! Que pensez-vous des devoirs à la maison ?",
+    "B2": "Bonjour. Pensez-vous que les réseaux sociaux soient utiles aux jeunes ? Je ne suis pas sûr."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "agent": "Bonjour ! Tu aimes le sport ?",
+        "eleve": "Oui, j'aime le sport."
+      },
+      {
+        "agent": "Quel sport tu aimes ?",
+        "eleve": "J'aime le foot."
+      },
+      {
+        "agent": "Pourquoi tu aimes le foot ?",
+        "eleve": "Parce que c'est amusant."
+      },
+      {
+        "agent": "Moi aussi. Tu joues avec des amis ?",
+        "eleve": "Oui, avec mes amis."
+      },
+      {
+        "agent": "C'est bien. Le sport est bon pour la santé ?",
+        "eleve": "Oui, c'est bon pour la santé."
+      },
+      {
+        "agent": "Tu fais du sport souvent ?",
+        "eleve": "Oui, deux fois par semaine."
+      },
+      {
+        "agent": "Super ! Bravo !",
+        "eleve": "Merci."
+      },
+      {
+        "agent": "À bientôt !",
+        "eleve": "Au revoir."
+      }
+    ],
+    "A2": [
+      {
+        "agent": "Bonjour ! Penses-tu qu'on doit utiliser le téléphone en classe ?",
+        "eleve": "Non, je pense que c'est une mauvaise idée."
+      },
+      {
+        "agent": "Pourquoi ?",
+        "eleve": "Parce que les élèves jouent au lieu d'écouter."
+      },
+      {
+        "agent": "Mais le téléphone peut aider à chercher des mots, non ?",
+        "eleve": "Oui, c'est vrai, mais seulement pour le cours."
+      },
+      {
+        "agent": "Donc tu acceptes le téléphone dans certains cas ?",
+        "eleve": "Oui, si le professeur est d'accord."
+      },
+      {
+        "agent": "Et à la maison, tu l'utilises beaucoup ?",
+        "eleve": "Oui, hier j'ai passé deux heures sur mon téléphone."
+      },
+      {
+        "agent": "Deux heures, c'est beaucoup, non ?",
+        "eleve": "Oui, je dois faire moins."
+      },
+      {
+        "agent": "C'est une bonne idée. Tu vas essayer ?",
+        "eleve": "Oui, je vais essayer cette semaine."
+      },
+      {
+        "agent": "Très bien, bonne chance !",
+        "eleve": "Merci."
+      }
+    ],
+    "B1": [
+      {
+        "agent": "Bonjour ! Que pensez-vous des devoirs à la maison ?",
+        "eleve": "Je pense qu'ils sont utiles, parce qu'ils permettent de réviser."
+      },
+      {
+        "agent": "Pourtant, certains élèves disent qu'ils sont trop nombreux.",
+        "eleve": "C'est vrai, mais je crois qu'un peu de devoirs est nécessaire."
+      },
+      {
+        "agent": "Pouvez-vous me donner un exemple ?",
+        "eleve": "Par exemple, pour les mathématiques, il faut s'entraîner chaque jour."
+      },
+      {
+        "agent": "Et pour les autres matières ?",
+        "eleve": "Pour les langues, je pense que lire à la maison suffit."
+      },
+      {
+        "agent": "Alors vous êtes pour des devoirs différents selon la matière ?",
+        "eleve": "Oui, c'est ça, mais pas trop longs."
+      },
+      {
+        "agent": "Combien de temps devrait durer le travail à la maison ?",
+        "eleve": "À mon avis, une heure par jour maximum."
+      },
+      {
+        "agent": "Et pour le week-end ?",
+        "eleve": "Le week-end, ce serait mieux de se reposer."
+      },
+      {
+        "agent": "Merci pour votre avis, c'est très clair.",
+        "eleve": "Merci à vous."
+      }
+    ],
+    "B2": [
+      {
+        "agent": "Bonjour. Pensez-vous que les réseaux sociaux soient utiles aux jeunes ? Je ne suis pas sûr.",
+        "eleve": "À mon avis, ils sont utiles, à condition de les utiliser avec modération."
+      },
+      {
+        "agent": "Mais ne risquent-ils pas de nuire aux études ?",
+        "eleve": "C'est vrai, cependant ils permettent aussi d'apprendre et de rester en contact avec ses proches."
+      },
+      {
+        "agent": "Vous pensez donc que les avantages l'emportent ?",
+        "eleve": "D'une part, ils informent ; d'autre part, ils prennent beaucoup de temps."
+      },
+      {
+        "agent": "Que proposeriez-vous pour limiter ce risque ?",
+        "eleve": "Il faudrait que les jeunes fixent eux-mêmes des horaires d'utilisation."
+      },
+      {
+        "agent": "N'est-ce pas difficile quand on est adolescent ?",
+        "eleve": "Si, c'est difficile, c'est pourquoi les parents devraient aider sans interdire."
+      },
+      {
+        "agent": "Et l'école, quel rôle devrait-elle jouer ?",
+        "eleve": "Elle pourrait apprendre à repérer les fausses informations."
+      },
+      {
+        "agent": "Intéressant. Vous restez donc plutôt optimiste ?",
+        "eleve": "Oui, bien que certains dangers existent, je pense qu'on peut les éviter."
+      },
+      {
+        "agent": "Merci pour cet échange très nuancé.",
+        "eleve": "Merci à vous, c'était un plaisir."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "réponses simples et justes"
+      },
+      {
+        "phrase": "C'est bon pour la santé",
+        "remarque": "bonne expression"
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "",
+        "remarque": "réponses argumentées avec « parce que »"
+      },
+      {
+        "phrase": "j'ai passé deux heures",
+        "remarque": "passé composé correct"
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "ce serait mieux de se reposer",
+        "remarque": "conditionnel bien employé"
+      },
+      {
+        "phrase": "Par exemple, pour...",
+        "remarque": "bon connecteur d'exemple"
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Il faudrait que les jeunes fixent",
+        "remarque": "subjonctif juste"
+      },
+      {
+        "phrase": "bien que certains dangers existent",
+        "remarque": "subjonctif après « bien que »"
+      }
+    ]
+  },
+  "statut": "validé par Contenu pédagogique (document Word)"
+}

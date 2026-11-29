@@ -1,0 +1,48 @@
+{
+  "id": "nouveau_scenario",
+  "titre": "Titre du scénario",
+  "langue": "français",
+  "role_agent": "personnage joué par l'agent",
+  "objectif": "Objectif concret que l'élève doit réussir",
+  "etapes": [
+    "Étape 1",
+    "Étape 2",
+    "Étape 3"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "Tu es ... Adapte ta langue au niveau {niveau}.",
+  "regles_niveaux": {
+    "A1": "Règles pédagogiques spécifiques à A1",
+    "A2": "Règles pédagogiques spécifiques à A2",
+    "B1": "Règles pédagogiques spécifiques à B1",
+    "B2": "Règles pédagogiques spécifiques à B2"
+  },
+  "ouverture": {
+    "A1": "Première réplique adaptée au niveau A1",
+    "A2": "Première réplique adaptée au niveau A2",
+    "B1": "Première réplique adaptée au niveau B1",
+    "B2": "Première réplique adaptée au niveau B2"
+  },
+  "dialogues_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [],
+    "B2": []
+  },
+  "corrections_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [],
+    "B2": []
+  },
+  "statut": "proposition à valider par Contenu pédagogique",
+  "code_langue": "fr",
+  "locale": "fr-FR",
+  "source_document": "nom-du-document-word.docx"
+}

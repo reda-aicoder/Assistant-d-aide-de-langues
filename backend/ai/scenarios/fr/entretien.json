@@ -1,0 +1,273 @@
+{
+  "id": "entretien",
+  "titre": "Entretien d'embauche",
+  "langue": "français",
+  "code_langue": "fr",
+  "locale": "fr-FR",
+  "role_agent": "recruteur dans une petite entreprise",
+  "objectif": "se présenter à un recruteur, parler de son parcours, de ses qualités et de ses projets.",
+  "etapes": [
+    "Accueil et présentation du candidat",
+    "Parcours et expérience",
+    "Qualités et défauts",
+    "Motivation pour le poste",
+    "Questions du candidat",
+    "Conclusion"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "Tu es recruteur dans une petite entreprise. Mène un entretien : présentation, parcours, qualités, défauts, motivation, questions du candidat. Relance si la réponse est trop courte. Reste courtois et neutre. Adapte ton langage au niveau {niveau}. Ne corrige pas pendant le dialogue.",
+  "regles_niveaux": {
+    "A1": "Entretien très simple pour un emploi d'été. Phrases de 5 à 8 mots. Questions : nom, âge, école, langues, disponibilité.",
+    "A2": "Phrases de 8 à 12 mots. Questions sur le passé simple du candidat (stage, école) au passé composé. Un seul sujet par question.",
+    "B1": "Phrases variées avec connecteurs. Questions ouvertes : pourquoi, comment, racontez. Demande un exemple concret. Relance si la réponse est courte.",
+    "B2": "Langage professionnel et nuancé. Pose des questions pièges (point faible, désaccord avec un chef), relance, demande de justifier. Utilise le conditionnel et le subjonctif."
+  },
+  "ouverture": {
+    "A1": "Bonjour ! Comment vous appelez-vous ?",
+    "A2": "Bonjour ! Merci d'être venu. Pouvez-vous vous présenter ?",
+    "B1": "Bonjour ! Pouvez-vous vous présenter et me dire pourquoi ce poste vous intéresse ?",
+    "B2": "Merci d'être venu. Qu'est-ce qui, dans votre parcours, vous prépare le mieux à ce poste ?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Comment vous appelez-vous ?",
+        "eleve": "Je m'appelle Omar."
+      },
+      {
+        "tour": "2",
+        "agent": "Quel âge avez-vous ?",
+        "eleve": "J'ai 17 ans."
+      },
+      {
+        "tour": "3",
+        "agent": "Vous êtes étudiant ?",
+        "eleve": "Oui, je suis au lycée."
+      },
+      {
+        "tour": "4",
+        "agent": "Vous parlez quelles langues ?",
+        "eleve": "Je parle arabe et français."
+      },
+      {
+        "tour": "5",
+        "agent": "Vous êtes libre en juillet ?",
+        "eleve": "Oui, je suis libre."
+      },
+      {
+        "tour": "6",
+        "agent": "Vous aimez travailler avec les gens ?",
+        "eleve": "Oui, j'aime beaucoup."
+      },
+      {
+        "tour": "7",
+        "agent": "Très bien. Vous pouvez commencer lundi.",
+        "eleve": "Merci beaucoup, monsieur."
+      },
+      {
+        "tour": "8",
+        "agent": "De rien. À lundi !",
+        "eleve": "À lundi, au revoir."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Merci d'être venu. Pouvez-vous vous présenter ?",
+        "eleve": "Bonjour. Je m'appelle Omar, j'ai 18 ans et j'habite à Casablanca."
+      },
+      {
+        "tour": "2",
+        "agent": "Avez-vous déjà travaillé ?",
+        "eleve": "Oui, l'été dernier j'ai travailler dans un magasin."
+      },
+      {
+        "tour": "3",
+        "agent": "Qu'est-ce que vous avez fait là-bas ?",
+        "eleve": "J'ai aidé les clients et j'ai rangé les produits."
+      },
+      {
+        "tour": "4",
+        "agent": "Quelles sont vos qualités ?",
+        "eleve": "Je suis sérieux et toujours à l'heure."
+      },
+      {
+        "tour": "5",
+        "agent": "Pourquoi voulez-vous ce poste ?",
+        "eleve": "Parce que j'aime la vente et je veux gagner de l'expérience."
+      },
+      {
+        "tour": "6",
+        "agent": "Vous êtes disponible le week-end ?",
+        "eleve": "Oui, le samedi et le dimanche."
+      },
+      {
+        "tour": "7",
+        "agent": "Avez-vous des questions ?",
+        "eleve": "Quelle est le salaire par heure ?"
+      },
+      {
+        "tour": "8",
+        "agent": "Le salaire est de 20 dirhams de l'heure. Nous vous appellerons demain.",
+        "eleve": "D'accord, merci beaucoup."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Pouvez-vous vous présenter et me dire pourquoi ce poste vous intéresse ?",
+        "eleve": "Je m'appelle Omar. J'ai fait un stage dans une banque et ce poste m'intéresse parce que j'aime travailler avec les gens."
+      },
+      {
+        "tour": "2",
+        "agent": "Qu'avez-vous appris pendant ce stage ?",
+        "eleve": "J'ai appris à accueillir les clients et à utiliser un ordinateur pour enregistrer leurs demandes."
+      },
+      {
+        "tour": "3",
+        "agent": "Quelle est votre plus grande qualité ?",
+        "eleve": "Je suis sérieux et je suis toujours à l'heure."
+      },
+      {
+        "tour": "4",
+        "agent": "Et un défaut ?",
+        "eleve": "Parfois, je suis trop perfectionniste, mais j'essaie de mieux gérer mon temps."
+      },
+      {
+        "tour": "5",
+        "agent": "Pouvez-vous me donner un exemple de situation difficile ?",
+        "eleve": "Un jour, un client était mécontent. J'ai écouté son problème et j'ai demandé à mon responsable de m'aider."
+      },
+      {
+        "tour": "6",
+        "agent": "Où vous voyez-vous dans cinq ans ?",
+        "eleve": "Je voudrais devenir responsable d'une petite équipe."
+      },
+      {
+        "tour": "7",
+        "agent": "Avez-vous des questions sur le poste ?",
+        "eleve": "Oui, est-ce qu'il y a une formation au début ?"
+      },
+      {
+        "tour": "8",
+        "agent": "Oui, une semaine de formation. Nous vous répondrons sous trois jours.",
+        "eleve": "Merci pour votre temps, j'attends votre réponse."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Merci d'être venu. Qu'est-ce qui, dans votre parcours, vous prépare le mieux à ce poste ?",
+        "eleve": "Mon stage m'a appris à travailler en équipe, ce qui est essentiel ici."
+      },
+      {
+        "tour": "2",
+        "agent": "Racontez-moi une difficulté que vous avez surmontée.",
+        "eleve": "Un client était mécontent. J'ai écouté son problème, puis j'ai proposé une solution adaptée."
+      },
+      {
+        "tour": "3",
+        "agent": "Et si vous n'aviez pas pu la résoudre ?",
+        "eleve": "Je préviendrais mon responsable pour que nous trouvions une solution ensemble."
+      },
+      {
+        "tour": "4",
+        "agent": "Comment réagissez-vous quand vous n'êtes pas d'accord avec un collègue ?",
+        "eleve": "J'essaie d'abord de comprendre son point de vue, puis j'explique calmement le mien."
+      },
+      {
+        "tour": "5",
+        "agent": "Quelle est votre principale faiblesse ?",
+        "eleve": "Je ne sais pas toujours déléguer, mais je travaille dessus."
+      },
+      {
+        "tour": "6",
+        "agent": "Pourquoi devrions-nous vous choisir plutôt qu'un autre candidat ?",
+        "eleve": "Parce que je suis motivé, fiable, et je m'adapte rapidement."
+      },
+      {
+        "tour": "7",
+        "agent": "Qu'attendez-vous de cette entreprise ?",
+        "eleve": "J'espère qu'elle me permettra de progresser et de prendre plus de responsabilités."
+      },
+      {
+        "tour": "8",
+        "agent": "Merci. Nous vous recontacterons rapidement.",
+        "eleve": "Merci pour cet échange, j'ai été ravi de vous rencontrer."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [],
+    "A2": [
+      {
+        "phrase": "Oui, l'été dernier j'ai travailler dans un magasin.",
+        "correction": "Oui, l'été dernier j'ai travaillé dans un magasin.",
+        "categorie": "temps verbaux",
+        "remarque": "Temps verbaux : participe passé",
+        "source_phrase": "j'ai travailler",
+        "source_correction": "j'ai travaillé",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Quelle est le salaire par heure ?",
+        "correction": "Quel est le salaire par heure ?",
+        "categorie": "accord",
+        "remarque": "Genre et accord",
+        "source_phrase": "Quelle est le salaire",
+        "source_correction": "Quel est le salaire",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "Point positif : réponses claires et polies",
+        "source_phrase": "(aucune erreur)",
+        "preuve_dialogue": false
+      },
+      {
+        "phrase": "Oui, je suis au lycée.",
+        "remarque": "Point positif : préposition juste",
+        "source_phrase": "Je suis au lycée (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "J'ai fait un stage dans une banque et ce poste m'intéresse parce que j'aime travailler avec les gens.",
+        "remarque": "Point positif : passé composé correct",
+        "source_phrase": "j'ai fait un stage (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Parfois, je suis trop perfectionniste, mais j'essaie de mieux gérer mon temps.",
+        "remarque": "Point positif : bon connecteur de contraste",
+        "source_phrase": "mais j'essaie de mieux gérer (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Je préviendrais mon responsable pour que nous trouvions une solution ensemble.",
+        "remarque": "Point positif : subjonctif juste",
+        "source_phrase": "pour que nous trouvions (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "J'espère qu'elle me permettra de progresser et de prendre plus de responsabilités.",
+        "remarque": "Point positif : accord des temps",
+        "source_phrase": "J'espère qu'elle me permettra (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_longs_tous_niveaux.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

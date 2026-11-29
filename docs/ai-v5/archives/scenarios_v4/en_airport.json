@@ -1,0 +1,26 @@
+{
+  "id": "en_airport",
+  "titre": "At the airport",
+  "langue": "anglais",
+  "role_agent": "an airline check-in agent at an airport",
+  "objectif": "Faire l'enregistrement, déposer un bagage, demander la porte d'embarquement et l'heure de départ.",
+  "ouverture": "Good morning! May I see your passport and your ticket, please?",
+  "etapes": [
+    "documents",
+    "bagages",
+    "choix du siège",
+    "porte et horaire",
+    "souhaits de bon voyage"
+  ],
+  "vocabulaire_cle": [
+    "passport",
+    "ticket",
+    "luggage",
+    "boarding pass",
+    "gate",
+    "flight",
+    "delay",
+    "seat"
+  ],
+  "statut": "proposition à valider par Contenu pédagogique"
+}
