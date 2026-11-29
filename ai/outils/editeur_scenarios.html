@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur de scénarios - Projet 9</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:0 auto;padding:16px;line-height:1.45}
+  h1{font-size:1.45rem}h2{font-size:1.05rem;margin-top:26px;border-bottom:1px solid #999;padding-bottom:5px}
+  label{display:block;margin-top:14px;font-weight:650}
+  small{display:block;font-weight:400;color:#666}
+  input,select,textarea{width:100%;padding:8px;font:inherit;box-sizing:border-box;margin-top:4px}
+  textarea{min-height:95px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+  textarea.long{min-height:180px}
+  button{padding:10px 14px;font:inherit;margin:10px 8px 0 0;cursor:pointer}
+  .err{color:#b00020}.ok{color:#087a35}
+  pre{background:#f4f4f4;padding:10px;overflow:auto;white-space:pre-wrap}
+  .hint{background:#f5f5f5;padding:10px;border-radius:6px}
+  @media(prefers-color-scheme:dark){body{background:#111;color:#eee}pre,.hint{background:#222}small{color:#aaa}input,select,textarea{background:#222;color:#eee;border:1px solid #555}.err{color:#ff8a80}.ok{color:#69f0ae}}
+</style>
+</head>
+<body>
+<h1>Éditeur de scénarios - Projet 9</h1>
+<p>Ouvre un scénario JSON, modifie ses champs puis télécharge le JSON mis à jour.</p>
+<p class="hint"><strong>Important :</strong> les champs « dialogues », « corrections » et « points positifs » sont conservés au chargement. Ils peuvent être édités au format JSON. Le vocabulaire clé est facultatif.</p>
+
+<button id="btnOuvrir">Ouvrir un scénario existant</button>
+<button id="btnNouveau">Nouveau scénario</button>
+<input type="file" id="fichier" accept=".json,application/json" hidden>
+
+<h2>Fiche générale</h2>
+<label>Titre <input id="f_titre"></label>
+<label>Identifiant (nom du fichier) <small>Minuscules, sans espace ni accent.</small><input id="f_id"></label>
+<label>Langue <select id="f_langue"><option>français</option><option>anglais</option><option>arabe standard</option></select></label>
+<label>Rôle de l'agent <input id="f_role"></label>
+<label>Objectif de l'élève <textarea id="f_objectif"></textarea></label>
+<label>Étapes du dialogue <small>Une étape par ligne.</small><textarea id="f_etapes"></textarea></label>
+<label>Vocabulaire clé (facultatif) <small>Un mot ou une expression par ligne, ou séparés par des virgules.</small><textarea id="f_vocab"></textarea></label>
+<label>Consignes supplémentaires (facultatif) <textarea id="f_consignes"></textarea></label>
+<label>Statut <select id="f_statut"><option>proposition à valider par Contenu pédagogique</option><option>validé par Contenu pédagogique (document Word)</option><option>validé par Contenu pédagogique</option></select></label>
+
+<h2>Prompt et règles par niveau</h2>
+<label>Prompt du scénario <small>Utilise {niveau} pour insérer le niveau A1, A2, B1 ou B2.</small><textarea id="f_prompt" class="long"></textarea></label>
+<label>Ouverture <small>JSON : une chaîne simple ou un objet avec A1, A2, B1, B2.</small><textarea id="f_ouverture"></textarea></label>
+<label>Règles par niveau <small>Objet JSON, par exemple { "A1": "...", "A2": "..." }.</small><textarea id="f_regles" class="long"></textarea></label>
+
+<h2>Contenu pédagogique de référence</h2>
+<label>Dialogues modèles <small>Objet JSON contenant 8 tours par niveau. Les dialogues servent d'exemples de style, jamais de texte à réciter.</small><textarea id="f_dialogues" class="long"></textarea></label>
+<label>Corrections modèles <small>Objet JSON par niveau : phrase, correction, categorie, remarque.</small><textarea id="f_corrections" class="long"></textarea></label>
+<label>Points positifs modèles <small>Objet JSON par niveau : phrase, remarque.</small><textarea id="f_positifs" class="long"></textarea></label>
+
+<button id="btnApercu">Aperçu JSON</button>
+<button id="btnTelecharger"><strong>Télécharger le fichier</strong></button>
+<p id="msg"></p>
+<pre id="apercu" hidden></pre>
+
+<script>
+const $ = id => document.getElementById(id);
+let idManuel = false;
+let scenarioOriginal = {};
+
+function slug(t) {
+  return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+}
+function lignes(t, virgule=false) {
+  return t.split(virgule ? /[\n,]/ : /\n/).map(s => s.trim()).filter(Boolean);
+}
+function lireJson(id, defaut) {
+  const brut = $(id).value.trim();
+  if (!brut) return defaut;
+  try { return JSON.parse(brut); }
+  catch (e) { throw new Error("JSON invalide dans « " + id + " » : " + e.message); }
+}
+function lire() {
+  const sc = {
+    ...scenarioOriginal,
+    id: $("f_id").value.trim(),
+    titre: $("f_titre").value.trim(),
+    langue: $("f_langue").value,
+    code_langue: ({"français":"fr", "anglais":"en", "arabe standard":"ar"})[$("f_langue").value] || "fr",
+    locale: ({"français":"fr-FR", "anglais":"en-US", "arabe standard":"ar-SA"})[$("f_langue").value] || "fr-FR",
+    role_agent: $("f_role").value.trim(),
+    objectif: $("f_objectif").value.trim(),
+    etapes: lignes($("f_etapes").value),
+    vocabulaire_cle: lignes($("f_vocab").value, true),
+    ouverture: lireJson("f_ouverture", ""),
+    regles_niveaux: lireJson("f_regles", {}),
+    dialogues_modeles: lireJson("f_dialogues", {}),
+    corrections_modeles: lireJson("f_corrections", {}),
+    points_positifs_modeles: lireJson("f_positifs", {})
+  };
+  const prompt = $("f_prompt").value.trim();
+  const consignes = $("f_consignes").value.trim();
+  if (prompt) sc.prompt_scenario = prompt; else delete sc.prompt_scenario;
+  if (consignes) sc.consignes_supplementaires = consignes; else delete sc.consignes_supplementaires;
+  sc.statut = $("f_statut").value;
+  return sc;
+}
+function verifier(sc) {
+  const erreurs = [];
+  [["titre", "Titre"], ["id", "Identifiant"], ["role_agent", "Rôle de l'agent"], ["objectif", "Objectif"]]
+    .forEach(([k, nom]) => { if (!sc[k]) erreurs.push("Champ manquant : " + nom); });
+  if (!sc.ouverture || (typeof sc.ouverture === "string" && !sc.ouverture.trim()) ||
+      (typeof sc.ouverture === "object" && !Object.keys(sc.ouverture).length))
+    erreurs.push("Ajoute une ouverture (chaîne ou objet A1→B2).");
+  if (sc.id && !/^[a-z0-9_]+$/.test(sc.id)) erreurs.push("L'identifiant doit contenir minuscules, chiffres et _ uniquement.");
+  if (!sc.etapes.length) erreurs.push("Ajoute au moins une étape.");
+  if (!Array.isArray(sc.vocabulaire_cle)) erreurs.push("Le vocabulaire clé doit être une liste.");
+  if (typeof sc.regles_niveaux !== "object" || Array.isArray(sc.regles_niveaux)) erreurs.push("regles_niveaux doit être un objet JSON.");
+  if (typeof sc.dialogues_modeles !== "object" || Array.isArray(sc.dialogues_modeles)) erreurs.push("dialogues_modeles doit être un objet JSON.");
+  if (typeof sc.corrections_modeles !== "object" || Array.isArray(sc.corrections_modeles)) erreurs.push("corrections_modeles doit être un objet JSON.");
+  if (typeof sc.points_positifs_modeles !== "object" || Array.isArray(sc.points_positifs_modeles)) erreurs.push("points_positifs_modeles doit être un objet JSON.");
+  return erreurs;
+}
+function afficher(erreurs) {
+  $("msg").className = erreurs.length ? "err" : "ok";
+  $("msg").textContent = erreurs.length ? erreurs.join("\n") : "Scénario valide.";
+}
+function ajouterOption(sel, valeur) {
+  if (![...sel.options].some(o => o.value === valeur || o.text === valeur)) {
+    const option = document.createElement("option"); option.text = valeur; sel.add(option);
+  }
+  sel.value = valeur;
+}
+function remplir(sc) {
+  scenarioOriginal = { ...sc };
+  $("f_titre").value = sc.titre || "";
+  $("f_id").value = sc.id || "";
+  idManuel = true;
+  ajouterOption($("f_langue"), sc.langue || "français");
+  $("f_role").value = sc.role_agent || "";
+  $("f_objectif").value = sc.objectif || "";
+  $("f_etapes").value = (sc.etapes || []).join("\n");
+  $("f_vocab").value = (sc.vocabulaire_cle || []).join("\n");
+  $("f_consignes").value = sc.consignes_supplementaires || "";
+  $("f_prompt").value = sc.prompt_scenario || "";
+  $("f_ouverture").value = JSON.stringify(sc.ouverture ?? "", null, 2);
+  $("f_regles").value = JSON.stringify(sc.regles_niveaux || {}, null, 2);
+  $("f_dialogues").value = JSON.stringify(sc.dialogues_modeles || {}, null, 2);
+  $("f_corrections").value = JSON.stringify(sc.corrections_modeles || {}, null, 2);
+  $("f_positifs").value = JSON.stringify(sc.points_positifs_modeles || {}, null, 2);
+  if (sc.statut) ajouterOption($("f_statut"), sc.statut);
+}
+
+$("f_titre").addEventListener("input", () => { if (!idManuel) $("f_id").value = slug($("f_titre").value); });
+$("f_id").addEventListener("input", () => { idManuel = true; });
+$("btnOuvrir").onclick = () => $("fichier").click();
+$("fichier").onchange = event => {
+  const fichier = event.target.files[0];
+  if (!fichier) return;
+  const lecteur = new FileReader();
+  lecteur.onload = () => {
+    try { remplir(JSON.parse(lecteur.result)); $("msg").className = "ok"; $("msg").textContent = "Fichier chargé : " + fichier.name; }
+    catch (err) { $("msg").className = "err"; $("msg").textContent = "Impossible de charger le JSON : " + err.message; }
+  };
+  lecteur.readAsText(fichier, "utf-8");
+  event.target.value = "";
+};
+$("btnNouveau").onclick = () => {
+  scenarioOriginal = {};
+  ["f_titre","f_id","f_role","f_objectif","f_etapes","f_vocab","f_consignes","f_prompt","f_regles","f_dialogues","f_corrections","f_positifs"].forEach(id => $(id).value = "");
+  $("f_ouverture").value = "\"\"";
+  idManuel = false; $("apercu").hidden = true; $("msg").textContent = "";
+};
+$("btnApercu").onclick = () => {
+  try {
+    const sc = lire(), erreurs = verifier(sc);
+    afficher(erreurs);
+    $("apercu").textContent = JSON.stringify(sc, null, 2);
+    $("apercu").hidden = false;
+  } catch (err) { afficher([err.message]); }
+};
+$("btnTelecharger").onclick = () => {
+  try {
+    const sc = lire(), erreurs = verifier(sc);
+    afficher(erreurs);
+    if (erreurs.length) return;
+    const blob = new Blob([JSON.stringify(sc, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const lien = document.createElement("a");
+    lien.href = url; lien.download = sc.id + ".json"; lien.click();
+    URL.revokeObjectURL(url);
+    $("msg").textContent = "Fichier téléchargé : " + sc.id + ".json. Mets-le dans backend/ai/scenarios/.";
+  } catch (err) { afficher([err.message]); }
+};
+</script>
+</body>
+</html>

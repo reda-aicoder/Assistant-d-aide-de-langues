@@ -1,0 +1,281 @@
+{
+  "id": "hopital",
+  "titre": "À l'hôpital",
+  "langue": "français",
+  "code_langue": "fr",
+  "locale": "fr-FR",
+  "role_agent": "médecin dans une consultation générale",
+  "objectif": "décrire des symptômes, comprendre des consignes médicales, poser des questions.",
+  "etapes": [
+    "Accueil et motif de la visite",
+    "Symptômes et durée",
+    "Questions du médecin",
+    "Conseils",
+    "Rendez-vous de suivi",
+    "Prise de congé"
+  ],
+  "vocabulaire_cle": [
+    "tête",
+    "ventre",
+    "gorge",
+    "mal",
+    "fièvre"
+  ],
+  "prompt_scenario": "Tu es médecin dans une consultation générale. Demande ce qui ne va pas, depuis quand, puis donne des conseils simples (repos, eau, revenir si ça continue). Ne donne jamais de diagnostic précis ni de nom de médicament : dis que c'est un exercice de langue. Adapte ton langage au niveau {niveau}. Ne corrige pas pendant le dialogue.",
+  "regles_niveaux": {
+    "A1": "Phrases de 5 à 8 mots. Vocabulaire : tête, ventre, gorge, mal, fièvre. Questions oui/non, une seule à la fois.",
+    "A2": "Phrases de 8 à 12 mots. Utilise le passé composé pour demander ce qui s'est passé (avez-vous mangé, avez-vous pris...).",
+    "B1": "Phrases variées avec connecteurs. Demande des précisions (depuis quand, à quel moment, qu'avez-vous fait ?). Donne des conseils avec le conditionnel.",
+    "B2": "Langage naturel avec nuances. Pose des questions sur le mode de vie, le stress, le sommeil. Utilise le subjonctif dans les conseils (il faut que, je souhaite que)."
+  },
+  "ouverture": {
+    "A1": "Bonjour ! Comment allez-vous ?",
+    "A2": "Bonjour ! Qu'est-ce qui ne va pas ?",
+    "B1": "Bonjour, qu'est-ce qui vous amène aujourd'hui ?",
+    "B2": "Bonjour, décrivez-moi vos symptômes. Avez-vous déjà eu ce problème auparavant ?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Comment allez-vous ?",
+        "eleve": "Bonjour docteur. Je ne vais pas bien."
+      },
+      {
+        "tour": "2",
+        "agent": "Où avez-vous mal ?",
+        "eleve": "J'ai mal au la tête."
+      },
+      {
+        "tour": "3",
+        "agent": "Depuis quand ?",
+        "eleve": "Depuis hier."
+      },
+      {
+        "tour": "4",
+        "agent": "Vous avez de la fièvre ?",
+        "eleve": "Oui, un peu."
+      },
+      {
+        "tour": "5",
+        "agent": "Vous toussez ?",
+        "eleve": "Non, je ne tousse pas."
+      },
+      {
+        "tour": "6",
+        "agent": "Reposez-vous. Buvez de l'eau.",
+        "eleve": "D'accord, merci."
+      },
+      {
+        "tour": "7",
+        "agent": "Revenez dans trois jours.",
+        "eleve": "Oui, au revoir docteur."
+      },
+      {
+        "tour": "8",
+        "agent": "Au revoir, bon rétablissement !",
+        "eleve": "Merci, au revoir."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Qu'est-ce qui ne va pas ?",
+        "eleve": "J'ai mal au ventre depuis hier soir."
+      },
+      {
+        "tour": "2",
+        "agent": "Qu'avez-vous mangé hier ?",
+        "eleve": "Hier, j'ai mangé un sandwich et beaucoup de bonbons."
+      },
+      {
+        "tour": "3",
+        "agent": "Avez-vous vomi ?",
+        "eleve": "Non, mais j'ai nausée."
+      },
+      {
+        "tour": "4",
+        "agent": "Avez-vous de la fièvre ?",
+        "eleve": "Je ne sais pas. Je n'ai pas pris ma température."
+      },
+      {
+        "tour": "5",
+        "agent": "Je vais vous examiner. Ça fait mal ici ?",
+        "eleve": "Oui, un peu à gauche."
+      },
+      {
+        "tour": "6",
+        "agent": "Ce n'est pas grave. Buvez beaucoup d'eau et mangez léger.",
+        "eleve": "D'accord. Je peux aller à l'école demain ?"
+      },
+      {
+        "tour": "7",
+        "agent": "Reposez-vous encore un jour. Revenez si la douleur augmente.",
+        "eleve": "Merci, docteur."
+      },
+      {
+        "tour": "8",
+        "agent": "De rien. Prenez soin de vous.",
+        "eleve": "Au revoir."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour, qu'est-ce qui vous amène aujourd'hui ?",
+        "eleve": "Bonjour docteur. J'ai de la fièvre depuis deux jours et la gorge très douloureuse."
+      },
+      {
+        "tour": "2",
+        "agent": "Avez-vous pris quelque chose pour calmer la douleur ?",
+        "eleve": "J'ai bu du thé chaud avec du miel, mais ça ne passe pas."
+      },
+      {
+        "tour": "3",
+        "agent": "Vous avez aussi de la toux ?",
+        "eleve": "Un peu, surtout la nuit. Je me réveille souvent."
+      },
+      {
+        "tour": "4",
+        "agent": "Je comprends. Est-ce que vous avez été en contact avec des malades ?",
+        "eleve": "Oui, ma sœur était malade la semaine dernière."
+      },
+      {
+        "tour": "5",
+        "agent": "Ça peut expliquer vos symptômes. Je vous conseillerais de vous reposer.",
+        "eleve": "Combien de jours je dois rester à la maison ?"
+      },
+      {
+        "tour": "6",
+        "agent": "Au moins trois jours, et buvez beaucoup d'eau.",
+        "eleve": "D'accord. Et si la fièvre augmente ?"
+      },
+      {
+        "tour": "7",
+        "agent": "Dans ce cas, revenez me voir immédiatement.",
+        "eleve": "Je reviendrai dans trois jours si ça ne va pas mieux."
+      },
+      {
+        "tour": "8",
+        "agent": "Très bien. Prenez soin de vous.",
+        "eleve": "Merci beaucoup, docteur."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Bonjour, décrivez-moi vos symptômes. Avez-vous déjà eu ce problème auparavant ?",
+        "eleve": "Oui, c'est arrivé l'an dernier, mais c'était moins fort."
+      },
+      {
+        "tour": "2",
+        "agent": "Qu'est-ce qui a changé depuis ?",
+        "eleve": "J'ai beaucoup travaillé et je dors peu depuis un mois."
+      },
+      {
+        "tour": "3",
+        "agent": "Combien d'heures dormez-vous par nuit ?",
+        "eleve": "À peine cinq heures, parce que je révise tard."
+      },
+      {
+        "tour": "4",
+        "agent": "Je vois. Il faut que vous vous reposiez davantage.",
+        "eleve": "Je sais, mais j'ai peur de manquer de temps pour mes examens."
+      },
+      {
+        "tour": "5",
+        "agent": "Je comprends, mais votre santé passe avant tout. Mangez-vous normalement ?",
+        "eleve": "Pas vraiment, je saute souvent des repas."
+      },
+      {
+        "tour": "6",
+        "agent": "Il serait préférable que vous mangiez à heures régulières.",
+        "eleve": "Vous pensez que ça pourrait expliquer ma fatigue ?"
+      },
+      {
+        "tour": "7",
+        "agent": "Très probablement. Revenez dans une semaine pour un contrôle.",
+        "eleve": "D'accord, je ferai de mon mieux pour suivre vos conseils."
+      },
+      {
+        "tour": "8",
+        "agent": "Parfait. N'hésitez pas à revenir si ça empire.",
+        "eleve": "Merci docteur, je vous tiendrai au courant."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "J'ai mal au la tête.",
+        "correction": "J'ai mal à la tête.",
+        "categorie": "préposition",
+        "remarque": "Préposition : à la",
+        "source_phrase": "mal au la tête",
+        "source_correction": "mal à la tête",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Non, mais j'ai nausée.",
+        "correction": "Non, mais j'ai la nausée (ou : j'ai des nausées).",
+        "categorie": "article",
+        "remarque": "Article manquant",
+        "source_phrase": "j'ai nausée",
+        "source_correction": "j'ai la nausée (ou : j'ai des nausées)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "Point positif : réponses claires et polies",
+        "source_phrase": "(autres réponses correctes)",
+        "preuve_dialogue": false
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Je peux aller à l'école demain ?",
+        "remarque": "Point positif : question bien formée",
+        "source_phrase": "Je peux aller à l'école demain (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "Combien de jours je dois rester à la maison ?",
+        "remarque": "Point positif : verbe modal bien utilisé",
+        "source_phrase": "je dois rester (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Je reviendrai dans trois jours si ça ne va pas mieux.",
+        "remarque": "Point positif : futur simple correct",
+        "source_phrase": "Je reviendrai (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Oui, c'est arrivé l'an dernier, mais c'était moins fort.",
+        "remarque": "Point positif : imparfait bien employé",
+        "source_phrase": "c'était moins fort (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "D'accord, je ferai de mon mieux pour suivre vos conseils.",
+        "remarque": "Point positif : expression idiomatique juste",
+        "source_phrase": "je ferai de mon mieux (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_longs_tous_niveaux.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

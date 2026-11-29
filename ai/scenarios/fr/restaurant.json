@@ -1,0 +1,304 @@
+{
+  "id": "restaurant",
+  "titre": "Au restaurant",
+  "langue": "français",
+  "code_langue": "fr",
+  "locale": "fr-FR",
+  "role_agent": "serveur poli et patient",
+  "objectif": "commander un repas complet, demander des précisions, régler l'addition.",
+  "etapes": [
+    "Accueil et installation",
+    "Boissons",
+    "Commande du plat",
+    "Remarque ou question (allergie, cuisson, prix)",
+    "Dessert",
+    "Addition et paiement"
+  ],
+  "vocabulaire_cle": [
+    "table",
+    "menu",
+    "eau",
+    "pizza",
+    "soupe",
+    "dessert",
+    "addition"
+  ],
+  "prompt_scenario": "Tu es serveur dans un restaurant. Suis les étapes : accueil, boissons, plat, dessert, addition. Pose une seule question à la fois. Adapte ton langage au niveau {niveau} selon les règles ci-dessous. Ne corrige pas pendant le dialogue : note les erreurs et donne-les à la fin. Si le client sort du sujet, ramène-le poliment au restaurant.",
+  "regles_niveaux": {
+    "A1": "Phrases de 5 à 8 mots. Vocabulaire : table, menu, eau, pizza, soupe, dessert, addition. Une question simple à la fois. Parle lentement et répète si besoin.",
+    "A2": "Phrases de 8 à 12 mots. Utilise le passé composé et le futur proche dans tes questions. Propose deux choix. Reformule si l'élève ne comprend pas.",
+    "B1": "Phrases variées avec connecteurs (mais, parce que, ensuite). Pose des questions ouvertes. Fais une remarque personnelle (conseil du chef). Accepte une petite plainte et réponds-y poliment.",
+    "B2": "Langage naturel avec nuances et expressions. Fais des suggestions, des objections polies, utilise le conditionnel et le subjonctif. Relance si la réponse est courte."
+  },
+  "ouverture": {
+    "A1": "Bonjour ! Bienvenue. Vous êtes combien ?",
+    "A2": "Bonsoir ! Vous avez réservé ?",
+    "B1": "Bonsoir ! Avez-vous réservé, ou cherchez-vous une table ?",
+    "B2": "Bonsoir, que puis-je vous proposer ? Le plat du jour contient des fruits de mer."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Bienvenue. Vous êtes combien ?",
+        "eleve": "Bonjour. Nous sommes deux."
+      },
+      {
+        "tour": "2",
+        "agent": "Voici une table. Voici le menu.",
+        "eleve": "Merci."
+      },
+      {
+        "tour": "3",
+        "agent": "Vous voulez boire quelque chose ?",
+        "eleve": "Oui, de l'eau, s'il vous plaît."
+      },
+      {
+        "tour": "4",
+        "agent": "Très bien. Vous mangez quoi ?",
+        "eleve": "Je veux une pizza."
+      },
+      {
+        "tour": "5",
+        "agent": "Et votre ami ?",
+        "eleve": "Il prend une soupe."
+      },
+      {
+        "tour": "6",
+        "agent": "Voilà la pizza et la soupe. Bon appétit !",
+        "eleve": "Merci. C'est très bon."
+      },
+      {
+        "tour": "7",
+        "agent": "Vous voulez un dessert ?",
+        "eleve": "Non, merci. L'addition, s'il vous plaît."
+      },
+      {
+        "tour": "8",
+        "agent": "Voilà. C'est 25 euros.",
+        "eleve": "Voilà 30 euro. Au revoir !"
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Bonsoir ! Vous avez réservé ?",
+        "eleve": "Oui, au nom de Karim."
+      },
+      {
+        "tour": "2",
+        "agent": "Ah oui, une table pour trois. Que voulez-vous boire ?",
+        "eleve": "Je voudrais un jus d'orange et deux café."
+      },
+      {
+        "tour": "3",
+        "agent": "Très bien. Vous avez choisi votre plat ?",
+        "eleve": "Oui. Je prends le poulet avec du riz."
+      },
+      {
+        "tour": "4",
+        "agent": "Et pour vos amis ?",
+        "eleve": "Mon ami prend le poisson, et ma sœur une salade."
+      },
+      {
+        "tour": "5",
+        "agent": "Nous avons du saumon ou du thon. Lequel préférez-vous ?",
+        "eleve": "Du thon, s'il vous plaît. Il est frais ?"
+      },
+      {
+        "tour": "6",
+        "agent": "Oui, il est arrivé ce matin. Tout va bien ?",
+        "eleve": "Oui, mais hier le service est lent ici."
+      },
+      {
+        "tour": "7",
+        "agent": "Désolé pour hier. Vous allez prendre un dessert ?",
+        "eleve": "Oui, je veux une glace à la vanille."
+      },
+      {
+        "tour": "8",
+        "agent": "Voilà l'addition. Vous payez comment ?",
+        "eleve": "Par carte, s'il vous plaît."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Bonsoir ! Avez-vous réservé, ou cherchez-vous une table ?",
+        "eleve": "Non, mais nous sommes deux. Vous avez une table libre ?"
+      },
+      {
+        "tour": "2",
+        "agent": "Oui, près de la fenêtre. Voici la carte. Que puis-je vous servir pour commencer ?",
+        "eleve": "Qu'est-ce que vous nous conseillez comme entrée ?"
+      },
+      {
+        "tour": "3",
+        "agent": "La soupe de légumes est très appréciée, mais la salade est plus légère.",
+        "eleve": "Alors je prendrai la soupe, et ma femme prendra la salade."
+      },
+      {
+        "tour": "4",
+        "agent": "Très bien. Et comme plat, qu'est-ce qui vous ferait plaisir ?",
+        "eleve": "Je vais prendre le tajine d'agneau. Est-ce qu'il est piquant ?"
+      },
+      {
+        "tour": "5",
+        "agent": "Pas du tout, mais je peux vous apporter de la harissa à part.",
+        "eleve": "Oui, volontiers. Ma femme est allergique aux fruits à coque, il n'y a pas de noix dans la salade ?"
+      },
+      {
+        "tour": "6",
+        "agent": "Je vérifie auprès de la cuisine... Non, aucune noix. Vous pouvez la manger sans problème.",
+        "eleve": "Merci beaucoup, c'est très gentil."
+      },
+      {
+        "tour": "7",
+        "agent": "Un dessert pour terminer, ou un café ?",
+        "eleve": "Un café pour moi, et ma femme veux une glace."
+      },
+      {
+        "tour": "8",
+        "agent": "Voici l'addition. Le service est compris.",
+        "eleve": "Merci. Le repas était délicieux, on reviendra sûrement."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Bonsoir, que puis-je vous proposer ? Le plat du jour contient des fruits de mer.",
+        "eleve": "Je suis allergique, auriez-vous une alternative sans poisson ?"
+      },
+      {
+        "tour": "2",
+        "agent": "Bien sûr : un tajine de poulet ou des pâtes aux légumes. Je vous conseille le tajine.",
+        "eleve": "Le tajine me tente, mais pourrait-on réduire le piment ?"
+      },
+      {
+        "tour": "3",
+        "agent": "Je préviens la cuisine. Souhaitez-vous un vin ou plutôt une boisson fraîche ?",
+        "eleve": "Plutôt une boisson fraîche. Qu'est-ce que vous avez comme jus maison ?"
+      },
+      {
+        "tour": "4",
+        "agent": "Citron-menthe ou orange-gingembre.",
+        "eleve": "Citron-menthe, merci. Il faudrait que vous m'apportez aussi du pain."
+      },
+      {
+        "tour": "5",
+        "agent": "Tout de suite. Votre plat est servi. Est-il à votre goût ?",
+        "eleve": "Il est excellent, quoique légèrement salé."
+      },
+      {
+        "tour": "6",
+        "agent": "Je transmettrai vos remarques au chef. Un dessert pour terminer ?",
+        "eleve": "Volontiers. Qu'est-ce que vous me conseillez de léger ?"
+      },
+      {
+        "tour": "7",
+        "agent": "Une salade de fruits frais, ou un sorbet.",
+        "eleve": "Un sorbet, alors. Et l'addition, s'il vous plaît."
+      },
+      {
+        "tour": "8",
+        "agent": "Voilà. Souhaitez-vous régler ensemble ou séparément ?",
+        "eleve": "Ensemble, je vous prie. Merci pour ce très bon service."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "Je veux une pizza.",
+        "correction": "Je voudrais une pizza.",
+        "categorie": "registre",
+        "remarque": "Registre : forme polie",
+        "source_phrase": "Je veux une pizza",
+        "source_correction": "Je voudrais une pizza",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Voilà 30 euro.",
+        "correction": "Voilà 30 euros.",
+        "categorie": "accord",
+        "remarque": "Accord : pluriel",
+        "source_phrase": "30 euro",
+        "source_correction": "30 euros",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Je voudrais un jus d'orange et deux café.",
+        "correction": "Je voudrais un jus d'orange et deux cafés.",
+        "categorie": "accord",
+        "remarque": "Accord : pluriel",
+        "source_phrase": "deux café",
+        "source_correction": "deux cafés",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Oui, mais hier le service est lent ici.",
+        "correction": "Oui, mais hier le service était lent ici.",
+        "categorie": "temps verbaux",
+        "remarque": "Temps verbaux : imparfait",
+        "source_phrase": "hier le service est lent",
+        "source_correction": "hier le service était lent",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Oui, je veux une glace à la vanille.",
+        "correction": "Oui, je voudrais une glace à la vanille.",
+        "categorie": "registre",
+        "remarque": "Registre : forme polie",
+        "source_phrase": "je veux une glace",
+        "source_correction": "je voudrais une glace",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "Un café pour moi, et ma femme veux une glace.",
+        "correction": "Un café pour moi, et ma femme veut une glace.",
+        "categorie": "accord",
+        "remarque": "Accord sujet-verbe",
+        "source_phrase": "ma femme veux une glace",
+        "source_correction": "ma femme veut une glace",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Il faudrait que vous m'apportez aussi du pain.",
+        "correction": "Il faudrait que vous m'apportiez aussi du pain.",
+        "categorie": "subjonctif",
+        "remarque": "Subjonctif",
+        "source_phrase": "Il faudrait que vous m'apportez",
+        "source_correction": "Il faudrait que vous m'apportiez",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "points_positifs_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "Est-ce qu'il est piquant ?",
+        "remarque": "Point positif : question polie bien formée",
+        "source_phrase": "Est-ce qu'il est piquant (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Il est excellent, quoique légèrement salé.",
+        "remarque": "Point positif : connecteur de concession bien utilisé",
+        "source_phrase": "quoique légèrement salé (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_longs_tous_niveaux.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

@@ -1,0 +1,294 @@
+{
+  "id": "hopital",
+  "titre": "At the hospital",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a doctor in a general consultation",
+  "objectif": "describe symptoms, understand medical advice, ask questions.",
+  "etapes": [
+    "Welcome and reason for the visit",
+    "Symptoms and duration",
+    "Doctor's questions",
+    "Advice",
+    "Follow-up appointment",
+    "Saying goodbye"
+  ],
+  "vocabulaire_cle": [
+    "head",
+    "stomach",
+    "throat",
+    "pain",
+    "fever"
+  ],
+  "prompt_scenario": "You are a doctor in a general consultation. Ask what is wrong and since when, then give simple advice (rest, drink water, come back if it continues). Never give a precise diagnosis or name a medicine: say this is a language exercise. Adapt your language to level {level}. Do not correct during the conversation.",
+  "regles_niveaux": {
+    "A1": "Sentences of 5 to 8 words. Vocabulary: head, stomach, throat, pain, fever. Yes/no questions, one at a time.",
+    "A2": "Sentences of 8 to 12 words. Use the past simple to ask what happened (Did you eat..., Did you take...).",
+    "B1": "Varied sentences with linking words. Ask for details (since when, at what time, what did you do?). Give advice with 'should' and 'would'.",
+    "B2": "Natural language with nuance. Ask about lifestyle, stress and sleep. Use modals and conditionals in advice (you ought to, it would be better if)."
+  },
+  "ouverture": {
+    "A1": "Hello! How are you?",
+    "A2": "Hello! What's the matter?",
+    "B1": "Hello, what brings you here today?",
+    "B2": "Hello, please describe your symptoms. Have you had this problem before?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hello! How are you?",
+        "eleve": "Hello doctor. I am not good."
+      },
+      {
+        "tour": "2",
+        "agent": "Where does it hurt?",
+        "eleve": "I have pain in the head."
+      },
+      {
+        "tour": "3",
+        "agent": "Since when?",
+        "eleve": "Since yesterday."
+      },
+      {
+        "tour": "4",
+        "agent": "Do you have a fever?",
+        "eleve": "Yes, a little."
+      },
+      {
+        "tour": "5",
+        "agent": "Do you cough?",
+        "eleve": "No, I don't cough."
+      },
+      {
+        "tour": "6",
+        "agent": "Rest, please. Drink water.",
+        "eleve": "OK, thank you."
+      },
+      {
+        "tour": "7",
+        "agent": "Come back in three days.",
+        "eleve": "Yes, goodbye doctor."
+      },
+      {
+        "tour": "8",
+        "agent": "Goodbye, get well soon!",
+        "eleve": "Thank you, goodbye."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Hello! What's the matter?",
+        "eleve": "I have a stomach ache since last night."
+      },
+      {
+        "tour": "2",
+        "agent": "What did you eat yesterday?",
+        "eleve": "Yesterday I eat a sandwich and many sweets."
+      },
+      {
+        "tour": "3",
+        "agent": "Did you vomit?",
+        "eleve": "No, but I feel nausea."
+      },
+      {
+        "tour": "4",
+        "agent": "Do you have a fever?",
+        "eleve": "I don't know. I didn't take my temperature."
+      },
+      {
+        "tour": "5",
+        "agent": "I'm going to examine you. Does it hurt here?",
+        "eleve": "Yes, a little on the left."
+      },
+      {
+        "tour": "6",
+        "agent": "It isn't serious. Drink plenty of water and eat light food.",
+        "eleve": "OK. Can I go to school tomorrow?"
+      },
+      {
+        "tour": "7",
+        "agent": "Rest one more day. Come back if the pain gets worse.",
+        "eleve": "Thank you, doctor."
+      },
+      {
+        "tour": "8",
+        "agent": "You're welcome. Take care.",
+        "eleve": "Goodbye."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Hello, what brings you here today?",
+        "eleve": "Hello doctor. I've had a fever for two days and a very sore throat."
+      },
+      {
+        "tour": "2",
+        "agent": "Have you taken anything to ease the pain?",
+        "eleve": "I drank hot tea with honey, but it doesn't help."
+      },
+      {
+        "tour": "3",
+        "agent": "Do you also have a cough?",
+        "eleve": "A little, especially at night. I wake up often."
+      },
+      {
+        "tour": "4",
+        "agent": "I see. Have you been in contact with sick people?",
+        "eleve": "Yes, my sister was ill last week."
+      },
+      {
+        "tour": "5",
+        "agent": "That may explain your symptoms. I would advise you to rest.",
+        "eleve": "How many days must I stay home?"
+      },
+      {
+        "tour": "6",
+        "agent": "At least three days, and drink plenty of water.",
+        "eleve": "OK. And if the fever goes up?"
+      },
+      {
+        "tour": "7",
+        "agent": "In that case, come back immediately.",
+        "eleve": "I'll come back in three days if I don't feel better."
+      },
+      {
+        "tour": "8",
+        "agent": "Very well. Take care.",
+        "eleve": "Thank you very much, doctor."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Hello, please describe your symptoms. Have you had this problem before?",
+        "eleve": "Yes, it happened last year, but it was less severe."
+      },
+      {
+        "tour": "2",
+        "agent": "What has changed since then?",
+        "eleve": "I've been working a lot and sleeping very little for a month."
+      },
+      {
+        "tour": "3",
+        "agent": "How many hours do you sleep per night?",
+        "eleve": "Barely five, because I revise late."
+      },
+      {
+        "tour": "4",
+        "agent": "I see. You should really rest more.",
+        "eleve": "I know, but I'm afraid of not having enough time for my exams."
+      },
+      {
+        "tour": "5",
+        "agent": "I understand, but your health comes first. Do you eat normally?",
+        "eleve": "Not really, I often skip meals."
+      },
+      {
+        "tour": "6",
+        "agent": "It would be better if you ate at regular times.",
+        "eleve": "Do you think that could explain my tiredness?"
+      },
+      {
+        "tour": "7",
+        "agent": "Very probably. Come back in a week for a check-up.",
+        "eleve": "OK, I'll do my best to follow your advice."
+      },
+      {
+        "tour": "8",
+        "agent": "Perfect. Don't hesitate to come back if it gets worse.",
+        "eleve": "Thank you doctor, I'll keep you posted."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "I have pain in the head.",
+        "correction": "I have a headache / My head hurts.",
+        "categorie": "mot inexact",
+        "remarque": "Mot inexact: natural expression",
+        "source_phrase": "I have pain in the head",
+        "source_correction": "I have a headache / My head hurts",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I am not good.",
+        "correction": "I don't feel well.",
+        "categorie": "mot inexact",
+        "remarque": "Mot inexact",
+        "source_phrase": "I am not good",
+        "source_correction": "I don't feel well",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "I have a stomach ache since last night.",
+        "correction": "I have had a stomachache since last night.",
+        "categorie": "temps verbaux",
+        "remarque": "Present perfect with 'since'",
+        "source_phrase": "I have a stomach ache since last night",
+        "source_correction": "I have had a stomachache since last night",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Yesterday I eat a sandwich and many sweets.",
+        "correction": "Yesterday I ate a sandwich and many sweets.",
+        "categorie": "temps verbaux",
+        "remarque": "Verb tense: past simple (irregular)",
+        "source_phrase": "Yesterday I eat",
+        "source_correction": "Yesterday I ate",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "No, but I feel nausea.",
+        "correction": "No, but I feel sick.",
+        "categorie": "mot inexact",
+        "remarque": "Mot inexact: natural expression",
+        "source_phrase": "I feel nausea",
+        "source_correction": "I feel sick",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "I've had a fever for two days and a very sore throat.",
+        "remarque": "Positive: present perfect with 'for'",
+        "source_phrase": "I've had a fever for two days (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I'll come back in three days if I don't feel better.",
+        "remarque": "Positive: future with will",
+        "source_phrase": "I'll come back (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "I've been working a lot and sleeping very little for a month.",
+        "remarque": "Positive: present perfect continuous",
+        "source_phrase": "I've been working a lot (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "OK, I'll do my best to follow your advice.",
+        "remarque": "Positive: idiom used correctly",
+        "source_phrase": "I'll do my best (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

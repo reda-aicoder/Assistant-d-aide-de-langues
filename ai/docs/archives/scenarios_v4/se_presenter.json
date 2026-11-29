@@ -1,0 +1,223 @@
+{
+  "id": "se_presenter",
+  "titre": "Se présenter",
+  "langue": "français",
+  "role_agent": "un nouvel élève qui rencontre l'élève pour la première fois",
+  "objectif": "se présenter, parler de sa famille, de ses goûts et de ses projets.",
+  "etapes": [
+    "Salutations et prénoms",
+    "Âge et ville",
+    "Famille",
+    "Goûts et loisirs",
+    "Projets ou week-end",
+    "Prise de congé"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "Tu es un nouvel élève dans la classe, nommé Sami. Présente-toi, pose des questions sur l'élève et réponds à ses questions. Adapte ton langage au niveau {niveau}. Ne corrige pas pendant le dialogue. Ne pose pas de questions trop personnelles (adresse précise, argent).",
+  "regles_niveaux": {
+    "A1": "Phrases de 5 à 8 mots. Présent uniquement. Questions : comment tu t'appelles, quel âge, où tu habites, tu aimes quoi.",
+    "A2": "Phrases de 8 à 12 mots. Utilise le passé composé et le futur proche. Pose des questions sur le week-end.",
+    "B1": "Phrases variées avec connecteurs. Demande des raisons (pourquoi, comment). Parle de ton passé (imparfait) et de tes projets (futur).",
+    "B2": "Langage naturel et nuancé. Pose des questions ouvertes sur les valeurs, les projets, les opinions. Utilise des hypothèses (si + imparfait + conditionnel)."
+  },
+  "ouverture": {
+    "A1": "Salut ! Je m'appelle Sami. Et toi ?",
+    "A2": "Salut ! Je suis Sami, je viens d'arriver dans la classe. Et toi ?",
+    "B1": "Bonjour ! Je m'appelle Sami, j'ai changé d'école parce que mes parents ont déménagé. Et toi, tu es ici depuis longtemps ?",
+    "B2": "Bonjour, je m'appelle Sami. Je suis nouveau, alors je suis un peu perdu. Et toi, comment se passe ton année ?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "agent": "Salut ! Je m'appelle Sami. Et toi ?",
+        "eleve": "Je m'appelle Karim."
+      },
+      {
+        "agent": "Enchanté, Karim. Tu as quel âge ?",
+        "eleve": "J'ai 15 an."
+      },
+      {
+        "agent": "Moi, j'ai 14 ans. Tu habites où ?",
+        "eleve": "J'habite à Casablanca."
+      },
+      {
+        "agent": "Moi, j'habite à Rabat. Tu as des frères ?",
+        "eleve": "Oui, j'ai un frère."
+      },
+      {
+        "agent": "Il s'appelle comment ?",
+        "eleve": "Il s'appelle Omar."
+      },
+      {
+        "agent": "Tu aimes le foot ?",
+        "eleve": "Oui, j'aime le foot. Et toi ?"
+      },
+      {
+        "agent": "Moi aussi ! Mon joueur préféré est Hakimi.",
+        "eleve": "Moi, j'aime Ziyech."
+      },
+      {
+        "agent": "À demain, Karim !",
+        "eleve": "À demain, Sami !"
+      }
+    ],
+    "A2": [
+      {
+        "agent": "Salut ! Je suis Sami, je viens d'arriver dans la classe. Et toi ?",
+        "eleve": "Salut ! Je m'appelle Karim. Bienvenue !"
+      },
+      {
+        "agent": "Merci ! Tu habites où ? Tu as des frères et sœurs ?",
+        "eleve": "J'habite à Rabat. J'ai une sœur et un frère."
+      },
+      {
+        "agent": "Qu'est-ce que tu fais le week-end ?",
+        "eleve": "Je joue au foot avec mes amis."
+      },
+      {
+        "agent": "Moi aussi ! Tu as joué hier ?",
+        "eleve": "Oui, hier j'ai jouer avec mon cousin."
+      },
+      {
+        "agent": "Super ! Et qu'est-ce que tu vas faire samedi ?",
+        "eleve": "Je vais allé au cinéma avec ma famille."
+      },
+      {
+        "agent": "Quel film vous allez voir ?",
+        "eleve": "Un film d'aventure. Tu veux venir ?"
+      },
+      {
+        "agent": "Oui, avec plaisir. À quelle heure ?",
+        "eleve": "À six heures, devant le cinéma."
+      },
+      {
+        "agent": "Parfait, à samedi alors !",
+        "eleve": "À samedi, Sami !"
+      }
+    ],
+    "B1": [
+      {
+        "agent": "Bonjour ! Je m'appelle Sami, j'ai changé d'école parce que mes parents ont déménagé. Et toi, tu es ici depuis longtemps ?",
+        "eleve": "Salut ! Moi, je suis ici depuis trois ans. Où habitiez-vous avant ?"
+      },
+      {
+        "agent": "À Marrakech. J'adorais cette ville, mais ici c'est plus calme. Tu aimes ton quartier ?",
+        "eleve": "Oui, parce que tous mes amis habitent près de chez moi."
+      },
+      {
+        "agent": "Quelle chance ! Qu'est-ce que tu fais pendant ton temps libre ?",
+        "eleve": "Je fais du sport et je lis beaucoup. Quand j'étais petit, je ne lisais jamais."
+      },
+      {
+        "agent": "Ah oui ? Qu'est-ce qui t'a donné envie de lire ?",
+        "eleve": "Mon professeur m'a prêté un roman d'aventure."
+      },
+      {
+        "agent": "Quel métier tu voudrais faire plus tard ?",
+        "eleve": "Je voudrais être ingénieur parce que j'aime les maths."
+      },
+      {
+        "agent": "Moi, je rêve de devenir médecin, mais c'est long. Tu penses voyager un jour ?",
+        "eleve": "Oui, j'irai en France pour étudier si possible."
+      },
+      {
+        "agent": "Bonne idée ! On pourrait réviser ensemble, non ?",
+        "eleve": "Avec plaisir, on peut commencer la semaine prochaine."
+      },
+      {
+        "agent": "Super, merci pour cette discussion !",
+        "eleve": "Merci à toi, à bientôt !"
+      }
+    ],
+    "B2": [
+      {
+        "agent": "Bonjour, je m'appelle Sami. Je suis nouveau, alors je suis un peu perdu. Et toi, comment se passe ton année ?",
+        "eleve": "Bonjour Sami ! Plutôt bien, même si les examens approchent. Tu viens d'où ?"
+      },
+      {
+        "agent": "De Marrakech. Ça change beaucoup de rythme ici. Qu'est-ce qui te plaît le plus dans cette école ?",
+        "eleve": "L'ambiance entre les élèves, et les clubs après les cours."
+      },
+      {
+        "agent": "Il y a des clubs ? Lequel me conseillerais-tu ?",
+        "eleve": "Si j'étais à ta place, je choisirais le club de théâtre, parce que ça aide à prendre confiance."
+      },
+      {
+        "agent": "Tu y vas depuis longtemps ?",
+        "eleve": "Depuis deux ans. Au début, j'étais très timide, mais maintenant je ne regrette rien."
+      },
+      {
+        "agent": "Impressionnant. Qu'est-ce que tu aimerais faire plus tard ?",
+        "eleve": "J'aimerais travailler dans la communication, bien que ce soit un domaine difficile."
+      },
+      {
+        "agent": "Pourquoi dis-tu que c'est difficile ?",
+        "eleve": "Parce qu'il faut se démarquer, et je ne sais pas encore comment."
+      },
+      {
+        "agent": "Je comprends. Si tu avais le choix, tu étudierais où ?",
+        "eleve": "Si j'avais le choix, j'étudierais à l'étranger pour apprendre une autre langue."
+      },
+      {
+        "agent": "Belle ambition. Merci pour tes conseils !",
+        "eleve": "Avec plaisir. N'hésite pas si tu as besoin d'aide."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "J'ai 15 an",
+        "correction": "J'ai 15 ans",
+        "categorie": "accord",
+        "remarque": "pluriel"
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "j'ai jouer",
+        "correction": "j'ai joué",
+        "categorie": "temps verbaux",
+        "remarque": "participe passé"
+      },
+      {
+        "phrase": "je vais allé",
+        "correction": "je vais aller",
+        "categorie": "temps verbaux",
+        "remarque": "futur proche + infinitif"
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "bon enchaînement des questions"
+      }
+    ],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "j'irai en France pour étudier si possible",
+        "remarque": "futur simple bien utilisé"
+      },
+      {
+        "phrase": "ma ville est plus calme que",
+        "remarque": "comparatif correct"
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "bien que ce soit",
+        "remarque": "subjonctif après « bien que »"
+      },
+      {
+        "phrase": "Si j'étais à ta place, je choisirais",
+        "remarque": "hypothèse bien construite"
+      }
+    ]
+  },
+  "statut": "validé par Contenu pédagogique (document Word)"
+}

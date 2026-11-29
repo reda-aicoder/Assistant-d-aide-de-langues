@@ -1,0 +1,26 @@
+{
+  "id": "en_job_interview",
+  "titre": "Job interview (internship)",
+  "langue": "anglais",
+  "role_agent": "a recruiter interviewing a student for an internship",
+  "objectif": "Se présenter, parler de ses études, de ses qualités et de ses projets, et poser une question au recruteur.",
+  "ouverture": "Good morning! Thank you for coming. Could you introduce yourself, please?",
+  "etapes": [
+    "introduction",
+    "études et compétences",
+    "qualités et défauts",
+    "expérience ou projet",
+    "questions du candidat"
+  ],
+  "vocabulaire_cle": [
+    "studies",
+    "skills",
+    "strengths",
+    "weakness",
+    "project",
+    "team",
+    "internship",
+    "experience"
+  ],
+  "statut": "proposition à valider par Contenu pédagogique"
+}

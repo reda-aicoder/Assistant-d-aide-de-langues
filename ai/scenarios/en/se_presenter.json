@@ -1,0 +1,296 @@
+{
+  "id": "se_presenter",
+  "titre": "Introducing yourself",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a new student meeting the learner for the first time",
+  "objectif": "introduce yourself, talk about family, tastes and plans.",
+  "etapes": [
+    "Greetings and names",
+    "Age and city",
+    "Family",
+    "Tastes and hobbies",
+    "Plans or weekend",
+    "Saying goodbye"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "You are a new student in the class called Sam. Introduce yourself, ask the learner questions and answer theirs. Adapt your language to level {level}. Do not correct during the conversation. Do not ask overly personal questions (exact address, money).",
+  "regles_niveaux": {
+    "A1": "Sentences of 5 to 8 words. Present tense only. Questions: What's your name? How old are you? Where do you live? What do you like?",
+    "A2": "Sentences of 8 to 12 words. Use the past simple and 'going to'. Ask about the weekend.",
+    "B1": "Varied sentences with linking words. Ask for reasons (why, how). Talk about your past (past simple, used to) and your plans (will, going to).",
+    "B2": "Natural, nuanced language. Ask open questions about values, plans and opinions. Use hypotheses (if + past simple + would)."
+  },
+  "ouverture": {
+    "A1": "Hi! I'm Sam. What's your name?",
+    "A2": "Hi! I'm Sam, I just arrived in this class. And you?",
+    "B1": "Hello! I'm Sam. I changed schools because my parents moved. And you, have you been here long?",
+    "B2": "Hello, I'm Sam. I'm new, so I feel a bit lost. How is your school year going?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hi! I'm Sam. What's your name?",
+        "eleve": "My name is Karim."
+      },
+      {
+        "tour": "2",
+        "agent": "Nice to meet you, Karim. How old are you?",
+        "eleve": "I have 15 years."
+      },
+      {
+        "tour": "3",
+        "agent": "I'm 14. Where do you live?",
+        "eleve": "I live in Casablanca."
+      },
+      {
+        "tour": "4",
+        "agent": "I live in Rabat. Do you have brothers?",
+        "eleve": "Yes, I have one brother."
+      },
+      {
+        "tour": "5",
+        "agent": "What's his name?",
+        "eleve": "His name is Omar."
+      },
+      {
+        "tour": "6",
+        "agent": "Do you like football?",
+        "eleve": "Yes, I like football. And you?"
+      },
+      {
+        "tour": "7",
+        "agent": "Me too! My favourite player is Hakimi.",
+        "eleve": "I like Ziyech."
+      },
+      {
+        "tour": "8",
+        "agent": "See you tomorrow, Karim!",
+        "eleve": "See you tomorrow, Sam!"
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Hi! I'm Sam, I just arrived in this class. And you?",
+        "eleve": "Hi! My name is Karim. Welcome!"
+      },
+      {
+        "tour": "2",
+        "agent": "Thanks! Where do you live? Do you have brothers or sisters?",
+        "eleve": "I live in Rabat. I have a sister and a brother."
+      },
+      {
+        "tour": "3",
+        "agent": "What do you do at the weekend?",
+        "eleve": "I play football with my friends."
+      },
+      {
+        "tour": "4",
+        "agent": "Me too! Did you play yesterday?",
+        "eleve": "Yes, yesterday I play with my cousin."
+      },
+      {
+        "tour": "5",
+        "agent": "Great! And what are you going to do on Saturday?",
+        "eleve": "I going to the cinema with my family."
+      },
+      {
+        "tour": "6",
+        "agent": "Which film are you going to see?",
+        "eleve": "An adventure film. Do you want to come?"
+      },
+      {
+        "tour": "7",
+        "agent": "Yes, with pleasure. What time?",
+        "eleve": "At six, in front of the cinema."
+      },
+      {
+        "tour": "8",
+        "agent": "Perfect, see you on Saturday then!",
+        "eleve": "See you Saturday, Sam!"
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Hello! I'm Sam. I changed schools because my parents moved. And you, have you been here long?",
+        "eleve": "Hi! I have been here for three years. Where did you live before?"
+      },
+      {
+        "tour": "2",
+        "agent": "In Marrakech. I loved that city, but here it's quieter. Do you like your neighbourhood?",
+        "eleve": "Yes, because all my friends live near my house."
+      },
+      {
+        "tour": "3",
+        "agent": "Lucky you! What do you do in your free time?",
+        "eleve": "I do sport and I read a lot. When I was young, I never read."
+      },
+      {
+        "tour": "4",
+        "agent": "Really? What made you want to read?",
+        "eleve": "My teacher lend me an adventure novel."
+      },
+      {
+        "tour": "5",
+        "agent": "What job would you like to do later?",
+        "eleve": "I would like to be an engineer because I like maths."
+      },
+      {
+        "tour": "6",
+        "agent": "I dream of becoming a doctor, but it takes long. Do you think you will travel one day?",
+        "eleve": "Yes, I will go to France to study if possible."
+      },
+      {
+        "tour": "7",
+        "agent": "Good idea! We could revise together, couldn't we?",
+        "eleve": "With pleasure, we can start next week."
+      },
+      {
+        "tour": "8",
+        "agent": "Great, thanks for the chat!",
+        "eleve": "Thank you, see you soon!"
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Hello, I'm Sam. I'm new, so I feel a bit lost. How is your school year going?",
+        "eleve": "Hello Sam! Quite well, although exams are coming up. Where are you from?"
+      },
+      {
+        "tour": "2",
+        "agent": "From Marrakech. The pace is very different here. What do you like most about this school?",
+        "eleve": "The atmosphere between students, and the clubs after class."
+      },
+      {
+        "tour": "3",
+        "agent": "There are clubs? Which one would you recommend?",
+        "eleve": "If I were you, I would choose the drama club, because it helps you gain confidence."
+      },
+      {
+        "tour": "4",
+        "agent": "Have you been going for long?",
+        "eleve": "For two years. At first I was very shy, but now I don't regret anything."
+      },
+      {
+        "tour": "5",
+        "agent": "Impressive. What would you like to do later?",
+        "eleve": "I would like to work in communication, even though it's a difficult field."
+      },
+      {
+        "tour": "6",
+        "agent": "Why do you say it's difficult?",
+        "eleve": "Because you have to stand out, and I don't know how yet."
+      },
+      {
+        "tour": "7",
+        "agent": "I see. If you could choose, where would you study?",
+        "eleve": "If I could choose, I would study abroad to learn another language."
+      },
+      {
+        "tour": "8",
+        "agent": "Great ambition. Thanks for the advice!",
+        "eleve": "My pleasure. Don't hesitate if you need help."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "I have 15 years.",
+        "correction": "I am 15 years old.",
+        "categorie": "faux ami",
+        "remarque": "Faux ami: age uses 'to be'",
+        "source_phrase": "I have 15 years",
+        "source_correction": "I am 15 years old",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Yes, yesterday I play with my cousin.",
+        "correction": "Yes, yesterday I played with my cousin.",
+        "categorie": "temps verbaux",
+        "remarque": "Verb tense: past simple",
+        "source_phrase": "yesterday I play",
+        "source_correction": "yesterday I played",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I going to the cinema with my family.",
+        "correction": "I'm going to the cinema with my family.",
+        "categorie": "mot inexact",
+        "remarque": "Missing auxiliary 'am'",
+        "source_phrase": "I going to the cinema",
+        "source_correction": "I'm going to the cinema",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "with pleasure",
+        "correction": "gladly / I'd love to",
+        "categorie": "faux ami",
+        "remarque": "Calque from French",
+        "source_phrase": "with pleasure",
+        "source_correction": "gladly / I'd love to",
+        "preuve_dialogue": false
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "My teacher lend me an adventure novel.",
+        "correction": "My teacher lent me an adventure novel.",
+        "categorie": "temps verbaux",
+        "remarque": "Verb tense: past simple (irregular)",
+        "source_phrase": "My teacher lend me",
+        "source_correction": "My teacher lent me",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "Positive: good flow of questions",
+        "source_phrase": "(other answers correct)",
+        "preuve_dialogue": false
+      }
+    ],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "I have been here for three years.",
+        "remarque": "Positive: present perfect well used",
+        "source_phrase": "I have been here for three years (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "When I was young, I never read.",
+        "remarque": "Positive: past simple correct",
+        "source_phrase": "When I was young, I never read (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "If I were you, I would choose the drama club, because it helps you gain confidence.",
+        "remarque": "Positive: second conditional well built",
+        "source_phrase": "If I were you, I would choose (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I would like to work in communication, even though it's a difficult field.",
+        "remarque": "Positive: concession linker correct",
+        "source_phrase": "even though it's a difficult field (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

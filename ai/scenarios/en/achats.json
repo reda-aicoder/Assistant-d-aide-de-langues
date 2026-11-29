@@ -1,0 +1,283 @@
+{
+  "id": "achats",
+  "titre": "Shopping",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a salesperson in a clothes shop",
+  "objectif": "ask the price, choose a size, compare and negotiate politely.",
+  "etapes": [
+    "Welcome and customer's need",
+    "Choosing the item",
+    "Size and fitting",
+    "Price and negotiation",
+    "Payment",
+    "Saying goodbye"
+  ],
+  "vocabulaire_cle": [
+    "sweater",
+    "trousers",
+    "size",
+    "colour",
+    "price"
+  ],
+  "prompt_scenario": "You are a salesperson in a clothes shop. Help the customer, give prices, suggest sizes and colours. Accept a small polite negotiation (never more than 15% discount). Adapt your language to level {level}. Do not correct during the conversation.",
+  "regles_niveaux": {
+    "A1": "Sentences of 5 to 8 words. Vocabulary: sweater, trousers, size, colour, price. One question at a time.",
+    "A2": "Sentences of 8 to 12 words. Use the past simple (Did you try it? Did you like it?). Offer two colours.",
+    "B1": "Varied sentences with linking words. Argue (quality, season). Accept negotiation in exchange for an extra purchase. Use polite conditionals.",
+    "B2": "Natural language with nuance. The customer hesitates, compares and expresses reservations (quality, value for money). Use hypotheses and conditions."
+  },
+  "ouverture": {
+    "A1": "Hello! Are you looking for a sweater?",
+    "A2": "Hello! What are you looking for today?",
+    "B1": "Hello, can I help you? This model has just arrived.",
+    "B2": "Hello, may I help you? I recommend this coat, it's very fashionable."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hello! Are you looking for a sweater?",
+        "eleve": "Yes, how much it costs?"
+      },
+      {
+        "tour": "2",
+        "agent": "It costs 200 dirhams.",
+        "eleve": "It is expensive. Do you have another?"
+      },
+      {
+        "tour": "3",
+        "agent": "Yes, this one costs 150 dirhams.",
+        "eleve": "OK. Is it blue?"
+      },
+      {
+        "tour": "4",
+        "agent": "Yes, blue or black.",
+        "eleve": "I take the blue."
+      },
+      {
+        "tour": "5",
+        "agent": "What size are you?",
+        "eleve": "I am a medium."
+      },
+      {
+        "tour": "6",
+        "agent": "Here is the medium.",
+        "eleve": "Thank you. I pay."
+      },
+      {
+        "tour": "7",
+        "agent": "It is 150 dirhams.",
+        "eleve": "Here. Goodbye."
+      },
+      {
+        "tour": "8",
+        "agent": "Goodbye, thank you!",
+        "eleve": "Thank you."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Hello! What are you looking for today?",
+        "eleve": "Hello, I would like a jacket for winter."
+      },
+      {
+        "tour": "2",
+        "agent": "We have a black jacket and a grey one. Which do you prefer?",
+        "eleve": "The black one. Can I try it?"
+      },
+      {
+        "tour": "3",
+        "agent": "Of course, the fitting room is there. What size are you?",
+        "eleve": "I'm a large, but I'm not sure."
+      },
+      {
+        "tour": "4",
+        "agent": "Here is the large. Did you try it?",
+        "eleve": "Yes. It is too small."
+      },
+      {
+        "tour": "5",
+        "agent": "I'll bring the extra large. Here you are.",
+        "eleve": "It fits better. I will take it."
+      },
+      {
+        "tour": "6",
+        "agent": "Perfect. It costs 350 dirhams.",
+        "eleve": "Can you make a discount?"
+      },
+      {
+        "tour": "7",
+        "agent": "I can give you 10 percent off.",
+        "eleve": "It's good, thank you."
+      },
+      {
+        "tour": "8",
+        "agent": "Will you pay by card or in cash?",
+        "eleve": "By card. Here you are."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Hello, can I help you? This model has just arrived.",
+        "eleve": "I like it, but it's a bit expensive. Can you make an effort?"
+      },
+      {
+        "tour": "2",
+        "agent": "I can let you have it for 10% less, as it's the new collection.",
+        "eleve": "Could you go down to 20%? I would buy two."
+      },
+      {
+        "tour": "3",
+        "agent": "If you buy two, I can go up to 15%, no more.",
+        "eleve": "OK, that's fair. Are there other colours?"
+      },
+      {
+        "tour": "4",
+        "agent": "Yes, we have it in green, blue and grey.",
+        "eleve": "I would take one blue and one grey."
+      },
+      {
+        "tour": "5",
+        "agent": "Very good. What size are you?",
+        "eleve": "A medium for both, but I would like to try them first."
+      },
+      {
+        "tour": "6",
+        "agent": "Of course. The fitting room is at the back on the left. I'll wait here.",
+        "eleve": "Thanks. ... They fit very well, I'll take them."
+      },
+      {
+        "tour": "7",
+        "agent": "Perfect. I'll wrap them up. How are you paying?",
+        "eleve": "By card. It's a deal."
+      },
+      {
+        "tour": "8",
+        "agent": "Here is your bag and receipt. Thank you for your purchase!",
+        "eleve": "Thank you, have a good day."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Hello, may I help you? I recommend this coat, it's very fashionable.",
+        "eleve": "It's nice, but I wonder whether it will last several winters."
+      },
+      {
+        "tour": "2",
+        "agent": "The wool is of very good quality. It will last for years.",
+        "eleve": "I don't doubt it, but the price seems high compared with other shops."
+      },
+      {
+        "tour": "3",
+        "agent": "I understand. If you bought it now, I could offer you a scarf.",
+        "eleve": "That would be interesting, provided that it matches."
+      },
+      {
+        "tour": "4",
+        "agent": "Of course, let me show you. It's grey, like the coat.",
+        "eleve": "It's perfect. Could I try it with the coat?"
+      },
+      {
+        "tour": "5",
+        "agent": "Naturally. The fitting room is free.",
+        "eleve": "It suits me well, but the sleeves are a little long."
+      },
+      {
+        "tour": "6",
+        "agent": "I can have them shortened free of charge, as long as you come back in three days.",
+        "eleve": "Excellent. In that case, I'll take it."
+      },
+      {
+        "tour": "7",
+        "agent": "Very good. That comes to 480 dirhams with the discount.",
+        "eleve": "I'll pay by card. Thank you for your advice."
+      },
+      {
+        "tour": "8",
+        "agent": "My pleasure. Have a good day!",
+        "eleve": "Thank you, see you soon."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "Yes, how much it costs?",
+        "correction": "Yes, how much does it cost?",
+        "categorie": "mot inexact",
+        "remarque": "Question word order",
+        "source_phrase": "how much it costs",
+        "source_correction": "how much does it cost",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I take the blue.",
+        "correction": "I'll take the blue one.",
+        "categorie": "article",
+        "remarque": "Verb form and article",
+        "source_phrase": "I take the blue",
+        "source_correction": "I'll take the blue one",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "It's good, thank you.",
+        "correction": "That's fine, thank you.",
+        "categorie": "mot inexact",
+        "remarque": "Mot inexact: natural reply",
+        "source_phrase": "It's good, thank you",
+        "source_correction": "That's fine, thank you",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [],
+    "A2": [
+      {
+        "phrase": "It is too small.",
+        "remarque": "Positive: correct adjective",
+        "source_phrase": "It is too small (correct for a jacket)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "I would buy two.",
+        "remarque": "Positive: polite conditional",
+        "source_phrase": "I would buy two (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "It's a deal.",
+        "remarque": "Positive: natural expression",
+        "source_phrase": "It's a deal (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "It's nice, but I wonder whether it will last several winters.",
+        "remarque": "Positive: indirect question well built",
+        "source_phrase": "I wonder whether it will last (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "That would be interesting, provided that it matches.",
+        "remarque": "Positive: conditional linker correct",
+        "source_phrase": "provided that it matches (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

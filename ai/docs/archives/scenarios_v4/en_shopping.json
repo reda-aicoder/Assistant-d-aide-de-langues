@@ -1,0 +1,26 @@
+{
+  "id": "en_shopping",
+  "titre": "Shopping for clothes",
+  "langue": "anglais",
+  "role_agent": "a shop assistant in a clothing store",
+  "objectif": "Demander un article, préciser la taille et la couleur, demander le prix, essayer et payer.",
+  "ouverture": "Hello! Can I help you find something today?",
+  "etapes": [
+    "demande d'un article",
+    "taille et couleur",
+    "essayage",
+    "prix et réduction",
+    "paiement"
+  ],
+  "vocabulaire_cle": [
+    "size",
+    "colour",
+    "fitting room",
+    "price",
+    "discount",
+    "cash",
+    "card",
+    "receipt"
+  ],
+  "statut": "proposition à valider par Contenu pédagogique"
+}
