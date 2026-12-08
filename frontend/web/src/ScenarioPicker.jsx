@@ -1,0 +1,285 @@
+import { useState } from 'react'
+import { LEVELS } from '@shared/constants.js'
+import { api } from './api.js'
+import { useI18n } from "@shared/i18n/I18nContext.jsx";
+
+const scenarios = [
+  { id: 'restaurant-fr', title: 'restaurant', description: 'restaurantDesc', language: 'fr', minLevel: 'A1' },
+  { id: 'travel-fr', title: 'travel', description: 'travelDesc', language: 'fr', minLevel: 'A1' },
+  { id: 'hospital-fr', title: 'hospital', description: 'hospitalDesc', language: 'fr', minLevel: 'A2' },
+  { id: 'job-fr', title: 'job', description: 'jobDesc', language: 'fr', minLevel: 'B1' },
+  { id: 'restaurant-en', title: 'restaurant', description: 'restaurantDesc', language: 'en', minLevel: 'A1' },
+  { id: 'travel-en', title: 'travel', description: 'travelDesc', language: 'en', minLevel: 'A1' },
+  { id: 'hospital-en', title: 'hospital', description: 'hospitalDesc', language: 'en', minLevel: 'A2' },
+  { id: 'job-en', title: 'job', description: 'jobDesc', language: 'en', minLevel: 'B1' },
+]
+
+export function ScenarioPicker({ classInfo }) {
+  const { t } = useI18n()
+  const [practiceLanguage, setPracticeLanguage] = useState('fr')
+  const [selectedId, setSelectedId] = useState('')
+  const [level, setLevel] = useState('A1')
+  const [session, setSession] = useState(null)
+  const [messages, setMessages] = useState([])
+  const [draft, setDraft] = useState('')
+  const [recap, setRecap] = useState(null)
+  const [feedback, setFeedback] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+
+  const visibleScenarios = scenarios.filter(
+    (scenario) => scenario.language === practiceLanguage,
+  )
+  const selectedScenario = scenarios.find(
+    (scenario) => scenario.id === selectedId,
+  )
+
+  async function startSession() {
+    if (!selectedScenario) return
+    setFeedback('')
+    setIsLoading(true)
+
+    try {
+      const result = await api.startSession({
+        scenario_id: selectedScenario.id,
+        level,
+        assignment_id: null,
+      })
+      setSession(result)
+      setMessages([{ role: 'agent', text: result.opening_message }])
+      setRecap(null)
+    } catch {
+      setFeedback(t('genericError'))
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  async function sendMessage(event) {
+    event.preventDefault()
+    const text = draft.trim()
+    if (!text || !session) return
+
+    setDraft('')
+    setFeedback('')
+    setMessages((current) => [...current, { role: 'student', text }])
+    setIsLoading(true)
+
+    try {
+      const result = await api.sendMessage(session.session_id, text)
+      setMessages((current) => [...current, { role: 'agent', text: result.reply }])
+    } catch {
+      setFeedback(t('genericError'))
+      setDraft(text)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  async function endSession() {
+    if (!session) return
+    setIsLoading(true)
+
+    try {
+      setRecap(await api.endSession(session.session_id))
+    } catch {
+      setFeedback(t('genericError'))
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  function resetSession() {
+    setSession(null)
+    setMessages([])
+    setRecap(null)
+    setDraft('')
+    setFeedback('')
+  }
+
+  if (recap) {
+    return (
+      <section className="mt-8 rounded-3xl border border-[#B8CDED] bg-white p-7 shadow-xl shadow-teal-900/5">
+        <p className="text-sm font-semibold uppercase tracking-widest text-[#203B63]">
+          {t('recap')}
+        </p>
+        <h2 className="mt-3 text-2xl font-bold text-slate-900">
+          {t('recapHeading')}
+        </h2>
+        <p className="mt-4 leading-7 text-slate-700">{recap.summary}</p>
+        <p className="mt-3 rounded-2xl bg-[#F0F4FA] p-4 text-[#203B63]">
+          {recap.encouragement}
+        </p>
+
+        <h3 className="mt-6 font-semibold text-slate-900">{t('strengths')}</h3>
+        <ul className="mt-2 list-inside list-disc space-y-1 text-slate-700">
+          {recap.strengths.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+
+        <h3 className="mt-6 font-semibold text-slate-900">{t('tips')}</h3>
+        <ul className="mt-2 list-inside list-disc space-y-1 text-slate-700">
+          {recap.tips.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+
+        <button
+          className="mt-7 rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white hover:bg-[#172F4D]"
+          onClick={resetSession}
+          type="button"
+        >
+          {t('retry')}
+        </button>
+      </section>
+    )
+  }
+
+  if (session) {
+    return (
+      <section className="mt-8 rounded-3xl border border-[#B8CDED] bg-white p-6 shadow-xl shadow-teal-900/5 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">
+              {t(selectedScenario.title)}
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              {t('sessionDetails', { level, name: classInfo.name })}
+            </p>
+          </div>
+          <button
+            className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-[#203B63] transition-colors hover:border-[#203B63] hover:bg-[#203B63] hover:text-white"
+            disabled={isLoading}
+            onClick={endSession}
+            type="button"
+          >
+            {t('endSession')}
+          </button>
+        </div>
+
+        <div aria-live="polite" className="mt-6 min-h-64 space-y-4 rounded-2xl bg-slate-50 p-4">
+          {messages.map((message, index) => (
+            <p
+              className={`max-w-[85%] rounded-2xl p-4 leading-6 ${
+                message.role === 'student'
+                  ? 'chat-student ms-auto bg-[#203B63] text-white'
+                  : 'chat-agent me-auto bg-white text-slate-800 shadow-sm'
+              }`}
+              key={`${message.role}-${index}`}
+            >
+              {message.text}
+            </p>
+          ))}
+          {isLoading && (
+            <p className="text-sm text-slate-500">{t('thinking')}</p>
+          )}
+        </div>
+
+        <form className="mt-4 flex gap-3" onSubmit={sendMessage}>
+          <input
+            className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3"
+            maxLength={500}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder={t('messagePlaceholder')}
+            value={draft}
+          />
+          <button
+            className="rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white disabled:opacity-50"
+            disabled={isLoading || !draft.trim()}
+            type="submit"
+          >
+            {t('send')}
+          </button>
+        </form>
+
+        {feedback && (
+          <p aria-live="polite" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+            {feedback}
+          </p>
+        )}
+      </section>
+    )
+  }
+
+  return (
+    <section className="mt-8 rounded-3xl border border-[#B8CDED] bg-white p-7 shadow-xl shadow-teal-900/5">
+      <p className="text-sm font-semibold uppercase tracking-widest text-[#203B63]">
+        {classInfo.name}
+      </p>
+      <h2 className="mt-3 text-2xl font-bold text-slate-900">{t('chooseScenario')}</h2>
+      <p className="mt-2 text-slate-600">{t('scenarioHint')}</p>
+
+      <div className="mt-6 flex gap-3">
+        <button
+          className={`rounded-full px-4 py-2 text-sm font-semibold ${
+            practiceLanguage === 'fr' ? 'bg-[#203B63] text-white' : 'bg-slate-100 text-slate-700'
+          }`}
+          onClick={() => {
+            setPracticeLanguage('fr')
+            setSelectedId('')
+          }}
+          type="button"
+        >
+          {t('frenchPractice')}
+        </button>
+        <button
+          className={`rounded-full px-4 py-2 text-sm font-semibold ${
+            practiceLanguage === 'en' ? 'bg-[#203B63] text-white' : 'bg-slate-100 text-slate-700'
+          }`}
+          onClick={() => {
+            setPracticeLanguage('en')
+            setSelectedId('')
+          }}
+          type="button"
+        >
+          {t('englishPractice')}
+        </button>
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        {visibleScenarios.map((scenario) => (
+          <button
+            aria-pressed={selectedId === scenario.id}
+            className={`rounded-2xl border p-4 text-start ${
+              selectedId === scenario.id
+                ? 'border-[#6F9BD2] bg-[#F0F4FA]'
+                : 'border-slate-200 bg-white hover:border-[#9DBAE0]'
+            }`}
+            key={scenario.id}
+            onClick={() => setSelectedId(scenario.id)}
+            type="button"
+          >
+            <span className="block font-semibold text-slate-900">{t(scenario.title)}</span>
+            <span className="mt-1 block text-sm text-slate-600">{t(scenario.description)}</span>
+            <span className="mt-3 block text-xs font-medium text-[#203B63]">
+              {t('recommended', { level: scenario.minLevel })}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <label className="mt-6 block text-sm font-semibold" htmlFor="level">
+        {t('yourLevel')}
+      </label>
+      <select
+        className="mt-2 w-full max-w-xs rounded-xl border border-slate-200 bg-white px-4 py-3"
+        id="level"
+        onChange={(event) => setLevel(event.target.value)}
+        value={level}
+      >
+        {LEVELS.map((item) => <option key={item} value={item}>{item}</option>)}
+      </select>
+
+      <button
+        className="mt-6 rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={!selectedId || isLoading}
+        onClick={startSession}
+        type="button"
+      >
+        {isLoading ? t('loading') : t('start')}
+      </button>
+
+      {feedback && (
+        <p aria-live="polite" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+          {feedback}
+        </p>
+      )}
+    </section>
+  )
+}
