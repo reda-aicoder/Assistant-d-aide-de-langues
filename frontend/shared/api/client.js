@@ -76,7 +76,7 @@ export function createApiClient({ baseUrl, getToken, useMock, mockRequest }) {
         method: 'POST',
         body: { text },
       }),
-
+      
     endSession: (sessionId) =>
       request(`/sessions/${sessionId}/end`, { method: 'POST' }),
   }
