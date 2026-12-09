@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { api } from './api.js'
-import { LanguageSelector, useI18n } from "@shared/i18n/I18nContext.jsx";
+import { LanguageSelector, useI18n } from '@shared/i18n/I18nContext.jsx'
 import { ScenarioPicker } from './ScenarioPicker.jsx'
+import { TeacherDashboard } from './TeacherDashboard.jsx'
 
 function App() {
   const { t } = useI18n()
@@ -33,6 +34,7 @@ function App() {
     }
 
     setIsLoading(true)
+
     try {
       const result = isRegistering
         ? await api.register({
@@ -60,11 +62,13 @@ function App() {
 
     try {
       const result = await api.createClass({ name: className })
+
       const created = {
         id: result.id,
         name: className,
         join_code: result.join_code,
       }
+
       setClassInfo(created)
       setStudents(await api.getStudents(result.id))
     } catch {
@@ -80,7 +84,10 @@ function App() {
     setIsLoading(true)
 
     try {
-      await api.joinClass({ join_code: joinCode.trim().toUpperCase() })
+      await api.joinClass({
+        join_code: joinCode.trim().toUpperCase(),
+      })
+
       const classes = await api.listClasses()
       setClassInfo(classes[0] || { name: '' })
     } catch (error) {
@@ -109,8 +116,10 @@ function App() {
         <div className="mx-auto max-w-5xl">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <p className="font-bold text-[#203B63]">{t('brand')}</p>
+
             <div className="flex items-center gap-3">
               <LanguageSelector />
+
               <button
                 className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#203B63] transition-colors hover:border-[#203B63] hover:bg-[#203B63] hover:text-white"
                 onClick={handleLogout}
@@ -123,53 +132,79 @@ function App() {
 
           <section className="mt-10 rounded-3xl border border-[#B8CDED] bg-white p-7 shadow-xl shadow-teal-900/5 sm:p-9">
             <p className="text-sm font-semibold uppercase tracking-widest text-[#203B63]">
-              {user.role === 'teacher' ? t('teacherSpace') : t('studentSpace')}
+              {user.role === 'teacher'
+                ? t('teacherSpace')
+                : t('studentSpace')}
             </p>
+
             <h1 className="mt-3 text-3xl font-bold text-slate-900">
               {t('greeting', { name: user.name })}
             </h1>
 
             {user.role === 'teacher' ? (
-              <form className="mt-8" onSubmit={handleCreateClass}>
-                <label className="block text-sm font-semibold" htmlFor="className">
-                  {t('className')}
-                </label>
-                <input
-                  className={fieldClass}
-                  id="className"
-                  onChange={(event) => setClassName(event.target.value)}
-                  placeholder={t('classPlaceholder')}
-                  required
-                  value={className}
-                />
-                <button
-                  className="mt-4 rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white hover:bg-[#172F4D] disabled:opacity-60"
-                  disabled={isLoading}
-                  type="submit"
-                >
-                  {isLoading ? t('loading') : t('createClass')}
-                </button>
+              <>
+                <form className="mt-8" onSubmit={handleCreateClass}>
+                  <label
+                    className="block text-sm font-semibold"
+                    htmlFor="className"
+                  >
+                    {t('className')}
+                  </label>
 
-                {classInfo && (
-                  <div className="mt-6 rounded-2xl bg-[#F0F4FA] p-5">
-                    <p className="font-semibold text-[#203B63]">{classInfo.name}</p>
-                    <p className="mt-2 text-sm text-slate-700">{t('shareCode')}</p>
-                    <p className="mt-1 text-2xl font-bold tracking-widest text-[#203B63]">
-                      {classInfo.join_code}
-                    </p>
-                    <p className="mt-3 text-sm text-slate-600">
-                      {t('studentsCount', { count: students.length })}
-                    </p>
-                  </div>
-                )}
-              </form>
+                  <input
+                    className={fieldClass}
+                    id="className"
+                    onChange={(event) => setClassName(event.target.value)}
+                    placeholder={t('classPlaceholder')}
+                    required
+                    value={className}
+                  />
+
+                  <button
+                    className="mt-4 rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white hover:bg-[#172F4D] disabled:opacity-60"
+                    disabled={isLoading}
+                    type="submit"
+                  >
+                    {isLoading ? t('loading') : t('createClass')}
+                  </button>
+
+                  {classInfo && (
+                    <div className="mt-6 rounded-2xl bg-[#F0F4FA] p-5">
+                      <p className="font-semibold text-[#203B63]">
+                        {classInfo.name}
+                      </p>
+
+                      <p className="mt-2 text-sm text-slate-700">
+                        {t('shareCode')}
+                      </p>
+
+                      <p className="mt-1 text-2xl font-bold tracking-widest text-[#203B63]">
+                        {classInfo.join_code}
+                      </p>
+
+                      <p className="mt-3 text-sm text-slate-600">
+                        {t('studentsCount', { count: students.length })}
+                      </p>
+                    </div>
+                  )}
+                </form>
+
+                <TeacherDashboard
+                  classInfo={classInfo}
+                  students={students}
+                />
+              </>
             ) : classInfo ? (
               <ScenarioPicker classInfo={classInfo} />
             ) : (
               <form className="mt-8" onSubmit={handleJoinClass}>
-                <label className="block text-sm font-semibold" htmlFor="joinCode">
+                <label
+                  className="block text-sm font-semibold"
+                  htmlFor="joinCode"
+                >
                   {t('classCode')}
                 </label>
+
                 <input
                   className={`${fieldClass} max-w-sm uppercase tracking-widest`}
                   id="joinCode"
@@ -179,6 +214,7 @@ function App() {
                   required
                   value={joinCode}
                 />
+
                 <button
                   className="mt-4 block rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white hover:bg-[#172F4D] disabled:opacity-60"
                   disabled={isLoading}
@@ -216,6 +252,7 @@ function App() {
             <p className="font-semibold uppercase tracking-widest text-[#203B63]">
               {t('hero')}
             </p>
+
             <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
               {t('heroText')}
             </p>
@@ -248,15 +285,20 @@ function App() {
             <h2 className="text-2xl font-bold text-slate-900">
               {isRegistering ? t('createAccount') : t('welcomeBack')}
             </h2>
+
             <p className="mt-2 text-sm leading-6 text-slate-600">
               {isRegistering ? t('registerHint') : t('loginHint')}
             </p>
 
             {isRegistering && (
               <>
-                <label className="mt-5 block text-sm font-semibold" htmlFor="name">
+                <label
+                  className="mt-5 block text-sm font-semibold"
+                  htmlFor="name"
+                >
                   {t('name')}
                 </label>
+
                 <input
                   className={fieldClass}
                   id="name"
@@ -265,9 +307,13 @@ function App() {
                   value={name}
                 />
 
-                <label className="mt-5 block text-sm font-semibold" htmlFor="role">
+                <label
+                  className="mt-5 block text-sm font-semibold"
+                  htmlFor="role"
+                >
                   {t('role')}
                 </label>
+
                 <select
                   className={fieldClass}
                   id="role"
@@ -280,9 +326,13 @@ function App() {
               </>
             )}
 
-            <label className="mt-5 block text-sm font-semibold" htmlFor="email">
+            <label
+              className="mt-5 block text-sm font-semibold"
+              htmlFor="email"
+            >
               {t('email')}
             </label>
+
             <input
               className={fieldClass}
               id="email"
@@ -292,9 +342,13 @@ function App() {
               value={email}
             />
 
-            <label className="mt-5 block text-sm font-semibold" htmlFor="password">
+            <label
+              className="mt-5 block text-sm font-semibold"
+              htmlFor="password"
+            >
               {t('password')}
             </label>
+
             <input
               className={fieldClass}
               id="password"
@@ -310,15 +364,21 @@ function App() {
                 <input
                   checked={consentConfirmed}
                   className="mt-1 accent-[#203B63]"
-                  onChange={(event) => setConsentConfirmed(event.target.checked)}
+                  onChange={(event) =>
+                    setConsentConfirmed(event.target.checked)
+                  }
                   type="checkbox"
                 />
+
                 <span>{t('consent')}</span>
               </label>
             )}
 
             {feedback && (
-              <p aria-live="polite" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+              <p
+                aria-live="polite"
+                className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900"
+              >
                 {feedback}
               </p>
             )}
