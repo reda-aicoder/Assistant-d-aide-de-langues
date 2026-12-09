@@ -66,6 +66,16 @@ export const messages = {
     genericError: 'Une erreur est survenue. Réessaie.',
     consentRequired: 'Confirme l’autorisation pour continuer.',
     invalidCode: 'Code introuvable. Vérifie-le et réessaie.',
+    helpMe: 'Aide-moi',
+    voiceOn: 'Activer la lecture vocale',
+    voiceOff: 'Désactiver la lecture vocale',
+    replay: 'Réécouter',
+    grammarErrors: 'Erreurs de grammaire',
+    vocabularyErrors: 'Erreurs de vocabulaire',
+    original: 'Phrase originale',
+    correction: 'Correction',
+    explanation: 'Explication',
+    noErrors: 'Aucune erreur dans cette catégorie.',
   },
 
   en: {
@@ -133,6 +143,17 @@ export const messages = {
     genericError: 'Something went wrong. Please try again.',
     consentRequired: 'Confirm permission to continue.',
     invalidCode: 'We could not find that code. Check it and try again.',
+    helpMe: 'Help me',
+    voiceOn: 'Enable voice',
+    voiceOff: 'Disable voice',
+    replay: 'Replay',
+    grammarErrors: 'Grammar errors',
+    vocabularyErrors: 'Vocabulary errors',
+    original: 'Original sentence',
+    correction: 'Correction',
+    explanation: 'Explanation',
+    noErrors: 'No errors in this category.',
+
   },
 
   ar: {
@@ -200,7 +221,18 @@ export const messages = {
     genericError: 'حدث خطأ. حاول مرة أخرى.',
     consentRequired: 'أكد الإذن للمتابعة.',
     invalidCode: 'لم نعثر على هذا الرمز. تحقق منه وحاول مرة أخرى.',
+    helpMe: 'ساعدني',
+    voiceOn: 'تفعيل القراءة الصوتية',
+    voiceOff: 'إيقاف القراءة الصوتية',
+    replay: 'إعادة الاستماع',
+    grammarErrors: 'أخطاء القواعد',
+    vocabularyErrors: 'أخطاء المفردات',
+    original: 'الجملة الأصلية',
+    correction: 'التصحيح',
+    explanation: 'الشرح',
+    noErrors: 'لا توجد أخطاء في هذا التصنيف.',
   },
+  
 }
 
 export function translate(locale, key, variables = {}) {

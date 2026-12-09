@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { LEVELS } from '@shared/constants.js'
 import { api } from './api.js'
 import { useI18n } from "@shared/i18n/I18nContext.jsx";
@@ -14,6 +14,11 @@ const scenarios = [
   { id: 'job-en', title: 'job', description: 'jobDesc', language: 'en', minLevel: 'B1' },
 ]
 
+const SpeechRecognition =
+  typeof window !== 'undefined'
+    ? window.SpeechRecognition || window.webkitSpeechRecognition
+    : null
+
 export function ScenarioPicker({ classInfo }) {
   const { t } = useI18n()
   const [practiceLanguage, setPracticeLanguage] = useState('fr')
@@ -25,6 +30,12 @@ export function ScenarioPicker({ classInfo }) {
   const [recap, setRecap] = useState(null)
   const [feedback, setFeedback] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [helpSuggestions, setHelpSuggestions] = useState([])
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
+  const [isListening, setIsListening] = useState(false)
+  const [speechError, setSpeechError] = useState('')
+  const recognitionRef = useRef(null)
+  const [isVoiceEnabled, setIsVoiceEnabled] = useState(false)
 
   const visibleScenarios = scenarios.filter(
     (scenario) => scenario.language === practiceLanguage,
@@ -54,6 +65,100 @@ export function ScenarioPicker({ classInfo }) {
     }
   }
 
+  function showHelpSuggestions() {
+    const isEnglish = selectedScenario?.language === 'en'
+
+    setHelpSuggestions(
+      isEnglish
+        ? [
+            'Could you say that more slowly, please?',
+            'Can you give me an example?',
+            'I would like to know more about this.',
+          ]
+        : [
+            'Pourriez-vous parler plus lentement, s’il vous plaît ?',
+            'Pouvez-vous me donner un exemple ?',
+            'J’aimerais en savoir plus.',
+          ],
+    )
+  }
+
+  function chooseHelpSuggestion(suggestion) {
+    setDraft(suggestion)
+    setHelpSuggestions([])
+  }
+
+  function toggleSpeechRecognition() {
+    if (isListening) {
+      recognitionRef.current?.stop()
+      setIsListening(false)
+      return
+    }
+
+    if (!SpeechRecognition) {
+      setSpeechError(
+        practiceLanguage === 'fr'
+          ? 'La reconnaissance vocale n’est pas prise en charge par ce navigateur.'
+          : 'Speech recognition is not supported by this browser.',
+      )
+      return
+    }
+
+    setSpeechError('')
+
+    const recognition = new SpeechRecognition()
+    recognition.lang = practiceLanguage === 'fr' ? 'fr-FR' : 'en-US'
+    recognition.continuous = false
+    recognition.interimResults = false
+
+    recognition.onresult = (event) => {
+      let transcript = ''
+
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        if (event.results[i].isFinal) {
+          transcript += event.results[i][0].transcript
+        }
+      }
+
+      if (!transcript.trim()) return
+
+      setDraft((currentDraft) => {
+        const existingText = currentDraft.trim()
+
+        return existingText
+          ? `${existingText} ${transcript.trim()}`
+          : transcript.trim()
+      })
+    }
+    
+
+    recognition.onerror = (event) => {
+      console.error('Speech recognition error:', event.error)
+
+      setSpeechError(`Erreur microphone : ${event.error}`)
+      setIsListening(false)
+    }
+
+    recognition.onend = () => {
+      setIsListening(false)
+    }
+
+    recognitionRef.current = recognition
+    recognition.start()
+  }
+
+  function speakText(text) {
+    if (!text || !('speechSynthesis' in window)) return
+
+    window.speechSynthesis.cancel()
+
+    const utterance = new SpeechSynthesisUtterance(text)
+
+    utterance.lang = selectedScenario?.language === 'en' ? 'en-US' : 'fr-FR'
+
+    window.speechSynthesis.speak(utterance)
+  }
+
   async function sendMessage(event) {
     event.preventDefault()
     const text = draft.trim()
@@ -67,6 +172,10 @@ export function ScenarioPicker({ classInfo }) {
     try {
       const result = await api.sendMessage(session.session_id, text)
       setMessages((current) => [...current, { role: 'agent', text: result.reply }])
+      
+      if (isVoiceEnabled) {
+        speakText(result.reply)
+      }
     } catch {
       setFeedback(t('genericError'))
       setDraft(text)
@@ -93,8 +202,19 @@ export function ScenarioPicker({ classInfo }) {
     setMessages([])
     setRecap(null)
     setDraft('')
+    setHelpSuggestions([])
     setFeedback('')
   }
+
+  const recapErrors = recap?.errors ?? []
+
+  const grammarErrors = recapErrors.filter(
+    (error) => error.type === 'grammar',
+  )
+
+  const vocabularyErrors = recapErrors.filter(
+    (error) => error.type === 'vocabulary',
+  )
 
   if (recap) {
     return (
@@ -102,26 +222,109 @@ export function ScenarioPicker({ classInfo }) {
         <p className="text-sm font-semibold uppercase tracking-widest text-[#203B63]">
           {t('recap')}
         </p>
+
         <h2 className="mt-3 text-2xl font-bold text-slate-900">
           {t('recapHeading')}
         </h2>
-        <p className="mt-4 leading-7 text-slate-700">{recap.summary}</p>
+
+        <p className="mt-4 leading-7 text-slate-700">
+          {recap.summary}
+        </p>
+
         <p className="mt-3 rounded-2xl bg-[#F0F4FA] p-4 text-[#203B63]">
           {recap.encouragement}
         </p>
 
-        <h3 className="mt-6 font-semibold text-slate-900">{t('strengths')}</h3>
+        <h3 className="mt-6 font-semibold text-slate-900">
+          {t('strengths')}
+        </h3>
+
         <ul className="mt-2 list-inside list-disc space-y-1 text-slate-700">
-          {recap.strengths.map((item) => <li key={item}>{item}</li>)}
+          {(recap.strengths ?? []).map((item, index) => (
+            <li key={`${item}-${index}`}>{item}</li>
+          ))}
         </ul>
 
-        <h3 className="mt-6 font-semibold text-slate-900">{t('tips')}</h3>
+        <h3 className="mt-6 font-semibold text-slate-900">
+          {t('grammarErrors')}
+        </h3>
+
+        {grammarErrors.length === 0 ? (
+          <p className="mt-2 text-sm text-slate-600">
+            {t('noErrors')}
+          </p>
+        ) : (
+          <div className="mt-3 space-y-3">
+            {grammarErrors.map((error, index) => (
+              <article
+                className="rounded-2xl border border-slate-200 p-4"
+                key={`grammar-${index}`}
+              >
+                <p className="text-sm font-semibold text-slate-800">
+                  {t('original')}
+                </p>
+                <p className="mt-1 text-slate-700">{error.original}</p>
+
+                <p className="mt-3 text-sm font-semibold text-slate-800">
+                  {t('correction')}
+                </p>
+                <p className="mt-1 text-slate-700">{error.correction}</p>
+
+                <p className="mt-3 text-sm font-semibold text-slate-800">
+                  {t('explanation')}
+                </p>
+                <p className="mt-1 text-slate-600">{error.explanation}</p>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <h3 className="mt-6 font-semibold text-slate-900">
+          {t('vocabularyErrors')}
+        </h3>
+
+        {vocabularyErrors.length === 0 ? (
+          <p className="mt-2 text-sm text-slate-600">
+            {t('noErrors')}
+          </p>
+        ) : (
+          <div className="mt-3 space-y-3">
+            {vocabularyErrors.map((error, index) => (
+              <article
+                className="rounded-2xl border border-slate-200 p-4"
+                key={`vocabulary-${index}`}
+              >
+                <p className="text-sm font-semibold text-slate-800">
+                  {t('original')}
+                </p>
+                <p className="mt-1 text-slate-700">{error.original}</p>
+
+                <p className="mt-3 text-sm font-semibold text-slate-800">
+                  {t('correction')}
+                </p>
+                <p className="mt-1 text-slate-700">{error.correction}</p>
+
+                <p className="mt-3 text-sm font-semibold text-slate-800">
+                  {t('explanation')}
+                </p>
+                <p className="mt-1 text-slate-600">{error.explanation}</p>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <h3 className="mt-6 font-semibold text-slate-900">
+          {t('tips')}
+        </h3>
+
         <ul className="mt-2 list-inside list-disc space-y-1 text-slate-700">
-          {recap.tips.map((item) => <li key={item}>{item}</li>)}
+          {(recap.tips ?? []).map((item, index) => (
+            <li key={`${item}-${index}`}>{item}</li>
+          ))}
         </ul>
 
         <button
-          className="mt-7 rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white hover:bg-[#172F4D]"
+          className="mt-7 rounded-xl border border-[#203B63] bg-white px-5 py-3 font-semibold text-[#203B63] transition-colors hover:bg-[#203B63] hover:text-white"
           onClick={resetSession}
           type="button"
         >
@@ -171,6 +374,71 @@ export function ScenarioPicker({ classInfo }) {
           )}
         </div>
 
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button
+            className="rounded-xl border border-[#203B63] bg-white px-4 py-2 text-sm font-semibold text-[#203B63] transition-colors hover:bg-[#203B63] hover:text-white"
+            onClick={() => {
+              if (isVoiceEnabled) {
+                window.speechSynthesis.cancel()
+              }
+
+              setIsVoiceEnabled((enabled) => !enabled)
+            }}
+            type="button"
+          >
+            {isVoiceEnabled ? t('voiceOff') : t('voiceOn')}
+          </button>
+
+          <button
+            className="rounded-xl border border-[#203B63] bg-white px-4 py-2 text-sm font-semibold text-[#203B63] transition-colors hover:bg-[#203B63] hover:text-white"
+            disabled={!messages.some((message) => message.role === 'agent')}
+            onClick={() => {
+              const lastAgentMessage = [...messages]
+                .reverse()
+                .find((message) => message.role === 'agent')
+
+              if (lastAgentMessage) {
+                speakText(lastAgentMessage.text)
+              }
+            }}
+            type="button"
+          >
+            {t('replay')}
+          </button>
+        </div>
+
+        <div className="mt-4">
+          <button
+            className="rounded-xl border border-[#203B63] bg-white px-4 py-2 text-sm font-semibold text-[#203B63] transition-colors hover:bg-[#203B63] hover:text-white"
+            disabled={isLoading}
+            onClick={() => {
+              showHelpSuggestions()
+              setIsHelpOpen(true)
+            }}
+            type="button"
+          >
+            {t('helpMe')}
+          </button>
+
+          {isHelpOpen && helpSuggestions.length > 0 && (
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              {helpSuggestions.map((suggestion) => (
+                <button
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-left text-sm text-slate-700 transition-colors hover:border-[#203B63] hover:bg-[#203B63] hover:text-white"
+                  key={suggestion}
+                  onClick={() => {
+                    chooseHelpSuggestion(suggestion)
+                    setIsHelpOpen(false)
+                  }}
+                  type="button"
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
         <form className="mt-4 flex gap-3" onSubmit={sendMessage}>
           <input
             className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3"
@@ -179,6 +447,29 @@ export function ScenarioPicker({ classInfo }) {
             placeholder={t('messagePlaceholder')}
             value={draft}
           />
+
+          <button
+            className={`rounded-xl border px-4 py-3 font-semibold transition-colors ${
+              isListening
+                ? 'border-[#203B63] bg-[#203B63] text-white'
+                : 'border-slate-200 bg-white text-[#203B63] hover:border-[#203B63] hover:bg-[#203B63] hover:text-white'
+            }`}
+            disabled={isLoading}
+            onClick={toggleSpeechRecognition}
+            title={
+              isListening
+                ? practiceLanguage === 'fr'
+                  ? 'Arrêter le microphone'
+                  : 'Stop microphone'
+                : practiceLanguage === 'fr'
+                  ? 'Utiliser le microphone'
+                  : 'Use microphone'
+            }
+            type="button"
+          >
+            {isListening ? '■' : '🎙️'}
+          </button>
+
           <button
             className="rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white disabled:opacity-50"
             disabled={isLoading || !draft.trim()}
@@ -188,9 +479,9 @@ export function ScenarioPicker({ classInfo }) {
           </button>
         </form>
 
-        {feedback && (
-          <p aria-live="polite" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-            {feedback}
+        {speechError && (
+          <p aria-live="polite" className="mt-2 text-sm text-red-600">
+            {speechError}
           </p>
         )}
       </section>
