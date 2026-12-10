@@ -19,11 +19,11 @@ const SpeechRecognition =
     ? window.SpeechRecognition || window.webkitSpeechRecognition
     : null
 
-export function ScenarioPicker({ classInfo }) {
+export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
   const { t } = useI18n()
   const [practiceLanguage, setPracticeLanguage] = useState('fr')
   const [selectedId, setSelectedId] = useState('')
-  const [level, setLevel] = useState('A1')
+  const [level, setLevel] = useState(initialLevel)
   const [session, setSession] = useState(null)
   const [messages, setMessages] = useState([])
   const [draft, setDraft] = useState('')
