@@ -1,2 +1,0 @@
-LIVRAISON ANFER — M2
-Commencer par backend/README.md. Les fichiers du module IA et du seed sont repris du kit d'Anass sans changement. Les résultats de tests figurent dans tests-resultats.txt. Les contrats originaux et OpenAPI sont dans docs/.

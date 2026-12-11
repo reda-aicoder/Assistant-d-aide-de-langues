@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from './api.js'
 import { LanguageSelector, useI18n } from '@shared/i18n/I18nContext.jsx'
 import { ScenarioPicker } from './ScenarioPicker.jsx'
@@ -22,8 +22,49 @@ function App() {
   const [studentSection, setStudentSection] = useState('home')
   const [studentLevel, setStudentLevel] = useState('A1')
   const [students, setStudents] = useState([])
+  const [teacherClasses, setTeacherClasses] = useState([])
   const [feedback, setFeedback] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [studentAssignments, setStudentAssignments] = useState([])
+  const [studentSessions, setStudentSessions] = useState([])
+  const [activeAssignment, setActiveAssignment] = useState(null)
+  const [historyLoading, setHistoryLoading] = useState(false)
+  const [historyDetail, setHistoryDetail] = useState(null)
+
+  useEffect(() => {
+    const token = localStorage.getItem('access_token')
+    if (!token) return
+    let active = true
+    api.getMe().then(async (currentUser) => {
+      if (!active) return
+      setUser(currentUser)
+      const classes = await api.listClasses()
+      if (!active) return
+      if (currentUser.role === 'teacher') setTeacherClasses(classes)
+      if (classes.length) setClassInfo(classes[0])
+    }).catch(() => localStorage.removeItem('access_token'))
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    function expireSession() {
+      clearAccountState()
+      setFeedback(t('sessionExpired'))
+    }
+    window.addEventListener('api-unauthorized', expireSession)
+    return () => window.removeEventListener('api-unauthorized', expireSession)
+  }, [t])
+
+  useEffect(() => {
+    if (!user || user.role !== 'student' || !classInfo?.id) return
+    let active = true
+    Promise.all([api.getMyAssignments(), api.getMySessions()]).then(([assignments, sessions]) => {
+      if (!active) return
+      setStudentAssignments(assignments)
+      setStudentSessions(sessions)
+    }).catch((error) => { if (active) setFeedback(error.message || t('genericError')) })
+    return () => { active = false }
+  }, [user, classInfo?.id, t])
 
   const isRegistering = mode === 'register'
 
@@ -42,8 +83,12 @@ function App() {
     setStudentSection('home')
     setStudentLevel('A1')
     setStudents([])
+    setTeacherClasses([])
     setFeedback('')
     setIsLoading(false)
+    setStudentAssignments([])
+    setStudentSessions([])
+    setActiveAssignment(null)
   }
 
   async function handleAuth(event) {
@@ -71,8 +116,19 @@ function App() {
       localStorage.setItem('access_token', result.access_token)
       clearAccountState()
       setUser(result.user)
-    } catch {
-      setFeedback(t('genericError'))
+      const classes = await api.listClasses()
+      if (result.user.role === 'teacher') setTeacherClasses(classes)
+      if (classes.length) setClassInfo(classes[0])
+      if (result.user.role === 'teacher') {
+        setStudentSection('home')
+      } else if (classes.length) {
+        setStudentSection('home')
+        const [assignments, sessions] = await Promise.all([api.getMyAssignments(), api.getMySessions()])
+        setStudentAssignments(assignments)
+        setStudentSessions(sessions)
+      }
+    } catch (error) {
+      setFeedback(error.message || t('genericError'))
     } finally {
       setIsLoading(false)
     }
@@ -95,12 +151,13 @@ function App() {
 
       const nextStudents = await api.getStudents(result.id)
       if (requestGeneration !== sessionGeneration.current) return
+      setTeacherClasses((items) => [...items, created])
 
       setClassInfo(created)
       setStudents(nextStudents)
-    } catch {
+    } catch (error) {
       if (requestGeneration === sessionGeneration.current) {
-        setFeedback(t('genericError'))
+        setFeedback(error.message || t('genericError'))
       }
     } finally {
       if (requestGeneration === sessionGeneration.current) setIsLoading(false)
@@ -114,19 +171,15 @@ function App() {
     const requestGeneration = sessionGeneration.current
 
     try {
-      await api.joinClass({
+      const joined = await api.joinClass({
         join_code: joinCode.trim().toUpperCase(),
       })
-
-      const classes = await api.listClasses()
       if (requestGeneration !== sessionGeneration.current) return
-      setClassInfo(classes[0] || { name: '' })
+      setClassInfo(joined)
       setStudentSection('home')
     } catch (error) {
       if (requestGeneration === sessionGeneration.current) {
-        setFeedback(
-          error.code === 'NOT_FOUND' ? t('invalidCode') : t('genericError'),
-        )
+        setFeedback(error.code === 'NOT_FOUND' ? t('invalidCode') : error.message || t('genericError'))
       }
     } finally {
       if (requestGeneration === sessionGeneration.current) setIsLoading(false)
@@ -136,6 +189,30 @@ function App() {
   function handleLogout() {
     localStorage.removeItem('access_token')
     clearAccountState()
+  }
+
+  async function openStudentSection(section) {
+    setHistoryDetail(null)
+    setStudentSection(section)
+    if (section === 'conversations' || section === 'studentRecap') {
+      setHistoryLoading(true)
+      try { setStudentSessions(await api.getMySessions()) }
+      catch (error) { setFeedback(error.message || t('genericError')) }
+      finally { setHistoryLoading(false) }
+    }
+    if (section === 'assignments') {
+      setHistoryLoading(true)
+      try { setStudentAssignments(await api.getMyAssignments()) }
+      catch (error) { setFeedback(error.message || t('genericError')) }
+      finally { setHistoryLoading(false) }
+    }
+  }
+
+  async function openHistoryDetail(id) {
+    setHistoryLoading(true)
+    try { setHistoryDetail(await api.getSession(id)) }
+    catch (error) { setFeedback(error.message || t('genericError')) }
+    finally { setHistoryLoading(false) }
   }
 
   const fieldClass =
@@ -174,6 +251,7 @@ function App() {
 
             {user.role === 'teacher' ? (
               <>
+                {teacherClasses.length > 1 && <label className="mt-6 block text-sm font-semibold">{t('myClass')}<select className={`${fieldClass} max-w-md`} value={classInfo?.id || ''} onChange={(event) => setClassInfo(teacherClasses.find((item) => item.id === event.target.value) || null)}>{teacherClasses.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
                 <form className="mt-8" onSubmit={handleCreateClass}>
                   <label
                     className="block text-sm font-semibold"
@@ -235,7 +313,7 @@ function App() {
                   >
                     {t('backToStudentHome')}
                   </button>
-                  <ScenarioPicker classInfo={classInfo} initialLevel={studentLevel} />
+                  <ScenarioPicker key={activeAssignment?.id || 'practice'} classInfo={classInfo} initialLevel={studentLevel} assignment={activeAssignment} />
                 </div>
               ) : studentSection === 'home' ? (
                 <section className="mt-8 space-y-6">
@@ -276,12 +354,13 @@ function App() {
                       {[
                         ['conversations', 'conversationsDescription'],
                         ['studentRecap', 'recapDescription'],
+                        ['assignments', 'assignmentBackendPending'],
                         ['profile', 'profileDescription'],
                       ].map(([section, description]) => (
                         <button
                           className="rounded-2xl border border-[#B8CDED] bg-white p-5 text-start transition hover:-translate-y-0.5 hover:border-[#5F8CC8] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#5F8CC8]"
                           key={section}
-                          onClick={() => setStudentSection(section)}
+                          onClick={() => openStudentSection(section)}
                           type="button"
                         >
                           <span className="block font-bold text-[#203B63]">{t(section)}</span>
@@ -290,6 +369,15 @@ function App() {
                       ))}
                     </div>
                   </div>
+
+                  {studentAssignments.length > 0 && <div>
+                    <h3 className="mb-3 text-xl font-bold text-slate-900">{t('assignments')}</h3>
+                    <div className="grid gap-3 sm:grid-cols-2">{studentAssignments.map((item) => <article key={item.id} className="rounded-2xl border border-[#B8CDED] bg-white p-4">
+                      <p className="font-semibold text-[#203B63]">{t('assignmentStatus')}: {item.status}</p>
+                      <p className="mt-1 text-sm text-slate-600">{t('dueDate')}: {new Date(item.due_date).toLocaleString()}</p>
+                      <button className="mt-3 rounded-xl bg-[#203B63] px-4 py-2 text-sm font-semibold text-white" onClick={() => { setActiveAssignment(item); setStudentSection('practice') }} type="button">{t('startAssignment')}</button>
+                    </article>)}</div>
+                  </div>}
                 </section>
               ) : (
                 <section className="mt-8 rounded-2xl border border-[#B8CDED] bg-white p-6 sm:p-8">
@@ -309,6 +397,8 @@ function App() {
                       <InfoField label={t('yourLevel')} value={studentLevel} />
                       <InfoField label={t('practiceLanguage')} value={t('optionsComingSoon')} />
                     </div>
+                  ) : studentSection === 'conversations' || studentSection === 'studentRecap' || studentSection === 'assignments' ? (
+                    <div className="mt-5 space-y-3">{historyLoading ? <p>{t('loading')}</p> : studentSection === 'assignments' ? studentAssignments.map((item) => <article key={item.id} className="rounded-xl bg-slate-50 p-4"><p className="font-semibold">{t('assignmentStatus')}: {item.status}</p><p className="mt-1 text-sm text-slate-600">{t('dueDate')}: {new Date(item.due_date).toLocaleString()}</p></article>) : <>{studentSessions.map((item) => <article key={item.session_id} className="rounded-xl bg-slate-50 p-4"><p className="font-semibold">{item.scenario?.title || t('conversations')} · {item.level}</p><p className="mt-1 text-sm text-slate-600">{new Date(item.created_at).toLocaleString()} · {item.status}</p>{item.recap && <><p className="mt-2 text-sm">{item.recap.summary}</p><p className="mt-1 text-sm font-semibold">{item.recap.encouragement}</p></>}<button className="mt-3 text-sm font-semibold text-[#203B63] underline" onClick={() => openHistoryDetail(item.session_id)} type="button">{t('viewConversation')}</button></article>)}{historyDetail && <article className="rounded-xl border border-[#B8CDED] p-4"><h3 className="font-bold">{historyDetail.scenario?.title}</h3>{(historyDetail.history || historyDetail.transcript || []).map((message, index) => <p className="mt-2 text-sm" key={`${message.role}-${index}`}><strong>{message.role}:</strong> {message.text}</p>)}</article>}</>}</div>
                   ) : (
                     <div className="mt-5 rounded-xl bg-slate-50 p-5">
                       <p className="font-semibold text-slate-800">{t('historyUnavailable')}</p>

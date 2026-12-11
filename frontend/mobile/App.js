@@ -1,4 +1,6 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { createApiClient } from '../shared/api/client.js'
+import { mockAuthRequest } from '../shared/mocks/auth.js'
 import {
   Alert,
   KeyboardAvoidingView,
@@ -14,9 +16,20 @@ import {
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2']
 const LocaleContext = createContext('fr')
+let accessToken = null
+let expireMobileSession = () => {}
+const api = createApiClient({
+  baseUrl: process.env.EXPO_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000/api/v1',
+  getToken: () => accessToken,
+  onUnauthorized: () => { accessToken = null; expireMobileSession() },
+  useMock: process.env.EXPO_PUBLIC_USE_MOCK === 'true',
+  mockRequest: mockAuthRequest,
+})
 
 const TRANSLATIONS = {
   en: {
+    'Ta session a expiré. Connecte-toi à nouveau.': 'Your session expired. Please sign in again.',
+    'Chargement…': 'Loading…', 'Nom du groupe': 'Class name', 'Code :': 'Code:', 'Mot à traduire': 'Word to translate', 'Traduire': 'Translate',
     'Apprendre en confiance': 'Learn with confidence',
     'PERSONNALISATION': 'PERSONALIZATION',
     'Prépare ton apprentissage.': 'Get ready to learn.',
@@ -96,6 +109,8 @@ const TRANSLATIONS = {
     'Utiliser le microphone (fonction en préparation)': 'Use the microphone (coming soon)',
   },
   ar: {
+    'Ta session a expiré. Connecte-toi à nouveau.': 'انتهت جلستك. يرجى تسجيل الدخول مجددًا.',
+    'Chargement…': 'جارٍ التحميل…', 'Nom du groupe': 'اسم القسم', 'Code :': 'الرمز:', 'Mot à traduire': 'كلمة للترجمة', 'Traduire': 'ترجم',
     'Apprendre en confiance': 'تعلّم بثقة', 'PERSONNALISATION': 'تخصيص التعلّم',
     'Prépare ton apprentissage.': 'استعد للتعلّم.',
     'Choisis ton niveau. Les langues de pratique seront proposées plus tard.': 'اختر مستواك للبدء. ستتوفر لغات الممارسة قريبًا.',
@@ -192,33 +207,6 @@ function Text({ children, style, ...props }) {
   )
 }
 
-const SCENARIOS = [
-  {
-    id: 'daily',
-    title: 'Vie quotidienne',
-    description: 'Parler de ta journée et de tes habitudes.',
-    prompt: 'Salut ! Comment s’est passée ta journée ?',
-  },
-  {
-    id: 'travel',
-    title: 'Voyage',
-    description: 'Préparer un voyage et demander son chemin.',
-    prompt: 'Bonjour ! Où aimerais-tu voyager et pourquoi ?',
-  },
-  {
-    id: 'school',
-    title: 'Études',
-    description: 'Parler de tes études et de tes projets.',
-    prompt: 'Qu’est-ce que tu étudies en ce moment ?',
-  },
-  {
-    id: 'work',
-    title: 'Travail',
-    description: 'S’entraîner aux conversations professionnelles.',
-    prompt: 'Bonjour ! Peux-tu te présenter en quelques phrases ?',
-  },
-]
-
 const INITIAL_MESSAGES = [
   {
     id: 1,
@@ -249,7 +237,77 @@ export default function App() {
   const [lastAnswer, setLastAnswer] = useState('')
   const [feedback, setFeedback] = useState('')
   const [helpSuggestionsVisible, setHelpSuggestionsVisible] = useState(false)
+  const [helpSuggestions, setHelpSuggestions] = useState([])
+  const [translationWord, setTranslationWord] = useState('')
+  const [translatedWord, setTranslatedWord] = useState('')
+  const [studentAssignments, setStudentAssignments] = useState([])
+  const [practiceLanguage, setPracticeLanguage] = useState('fr')
+  const [sessionsHistory, setSessionsHistory] = useState([])
+  const [selectedHistory, setSelectedHistory] = useState(null)
   const [voiceEnabled, setVoiceEnabled] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [classInfo, setClassInfo] = useState(null)
+  const [sessionId, setSessionId] = useState(null)
+  const [scenarios, setScenarios] = useState([])
+  const [recap, setRecap] = useState(null)
+  const [teacherStats, setTeacherStats] = useState(null)
+  const [teacherClassName, setTeacherClassName] = useState('')
+
+  useEffect(() => {
+    expireMobileSession = () => {
+      setUser(null); setClassInfo(null); setHasJoinedClass(false); setScreen('auth')
+      setFeedback(translate(locale, 'Ta session a expiré. Connecte-toi à nouveau.'))
+    }
+    return () => { expireMobileSession = () => {} }
+  }, [locale])
+
+  async function createTeacherClass() {
+    setBusy(true); setFeedback('')
+    try {
+      const created = await api.createClass({ name: teacherClassName.trim() })
+      setClassInfo(created); setTeacherClassName('')
+      const stats = await api.getDashboard(created.id); setTeacherStats(stats)
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
+  }
+
+  async function loadScenarios(language = practiceLanguage) {
+    setBusy(true); setFeedback('')
+    try {
+      const items = await api.listScenarios({ language, class_id: classInfo?.id })
+      setScenarios(items); showScreen('scenarios')
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
+  }
+
+  async function openHistory() {
+    setBusy(true); setFeedback(''); setSelectedHistory(null)
+    try { setSessionsHistory(await api.getMySessions()); showScreen('history') }
+    catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
+  }
+
+  async function openLatestRecap() {
+    setBusy(true); setFeedback('')
+    try {
+      const history = await api.getMySessions()
+      setSessionsHistory(history)
+      setRecap(history.find((item) => item.recap)?.recap || null)
+      showScreen('recap')
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
+  }
+
+  async function openAssignment(assignment) {
+    setBusy(true); setFeedback('')
+    try {
+      const items = await api.listScenarios({ class_id: assignment.class_id })
+      const chosen = items.find((item) => item.id === assignment.scenario_id)
+      if (!chosen) throw new Error('Scenario for this assignment was not found.')
+      await openScenario(chosen, assignment)
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
+  }
 
   const isRegister = authMode === 'register'
   const isRTL = locale === 'ar'
@@ -259,7 +317,7 @@ export default function App() {
     setScreen(nextScreen)
   }
 
-  function handleAuth() {
+  async function handleAuth() {
     setFeedback('')
 
     if (!email.trim() || !password.trim()) {
@@ -282,21 +340,27 @@ export default function App() {
       return
     }
 
-    // Authentification locale de démonstration : aucun compte n'est créé sur un serveur.
-    const demoUser = {
-      name: isRegister ? name.trim() : email.split('@')[0],
-      email: email.trim(),
-      // Sans backend, une connexion de démonstration utilise le rôle Élève.
-      role: isRegister ? role : 'student',
-    }
-
-    setUser(demoUser)
-    setClassCode('')
-    setHasJoinedClass(false)
-    showScreen(demoUser.role === 'teacher' ? 'teacher' : 'preferences')
+    setBusy(true)
+    try {
+      const result = isRegister
+        ? await api.register({ name: name.trim(), email: email.trim(), password, role, consent_confirmed: role === 'student' ? consent : true })
+        : await api.login({ email: email.trim(), password })
+      accessToken = result.access_token
+      setUser(result.user)
+      setClassCode(''); setHasJoinedClass(false)
+      const classes = await api.listClasses()
+      if (result.user.role === 'teacher') {
+        if (classes.length) { setClassInfo(classes[0]); const stats = await api.getDashboard(classes[0].id); setTeacherStats(stats) }
+        showScreen('teacher')
+      } else if (classes.length) {
+        setClassInfo(classes[0]); setStudentAssignments(await api.getMyAssignments()); setHasJoinedClass(true); showScreen('home')
+      } else showScreen('class-code')
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
   }
 
   function handleLogout() {
+    accessToken = null
     setUser(null)
     setSelectedScenario(null)
     setMessages(INITIAL_MESSAGES)
@@ -316,34 +380,42 @@ export default function App() {
     return hasJoinedClass ? 'home' : 'class-code'
   }
 
-  function openClass() {
+  async function openClass() {
     if (!classCode.trim()) {
       setFeedback('Veuillez saisir le code de votre classe.')
       return
     }
 
-    // Toute valeur non vide est acceptée en mode démo, sans validation serveur.
-    setFeedback('')
-    setHasJoinedClass(true)
-    showScreen('home')
+    setBusy(true)
+    try {
+      const joined = await api.joinClass({ join_code: classCode.trim().toUpperCase() })
+      setClassInfo(joined); setStudentAssignments(await api.getMyAssignments()); setFeedback(''); setHasJoinedClass(true); showScreen('home')
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
   }
 
-  function openScenario(scenario) {
+  async function openScenario(scenario, assignment = null) {
+    setBusy(true)
+    try {
+      const session = await api.startSession({ scenario_id: scenario.id, level, assignment_id: assignment?.id || null })
+      setSessionId(session.session_id)
     setSelectedScenario(scenario)
     setMessages([
       {
         id: 1,
         sender: 'assistant',
-        text: scenario.prompt,
+        text: session.opening_message,
       },
     ])
     setDraft('')
     setHelpSuggestionsVisible(false)
     setVoiceEnabled(false)
     showScreen('conversation')
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
   }
 
-  function sendMessage() {
+  async function sendMessage() {
     const text = draft.trim()
 
     if (!text) return
@@ -354,26 +426,30 @@ export default function App() {
       text,
     }
 
-    setMessages((current) => [...current, userMessage])
-    setLastAnswer(text)
-    setDraft('')
-
-    // Réponse de démonstration : à remplacer par la réponse du backend.
-    setTimeout(() => {
-      setMessages((current) => [
-        ...current,
-        {
-          id: Date.now() + 1,
-          sender: 'assistant',
-          text: 'Merci pour ta réponse ! Continue à développer ton idée avec une ou deux phrases supplémentaires.',
-        },
-      ])
-    }, 350)
+    setBusy(true); setFeedback('')
+    try {
+      const result = await api.sendMessage(sessionId, text)
+      setMessages((current) => [...current, userMessage, { id: Date.now() + 1, sender: 'assistant', text: result.reply }])
+      setLastAnswer(text); setDraft('')
+    } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
   }
 
-  function askForHelp() {
+  async function askForHelp() {
     setFeedback('')
-    setHelpSuggestionsVisible((visible) => !visible)
+    if (helpSuggestionsVisible) { setHelpSuggestionsVisible(false); return }
+    setBusy(true)
+    try { const result = await api.getHelp(sessionId); setHelpSuggestions(result.suggestions); setHelpSuggestionsVisible(true) }
+    catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
+  }
+
+  async function translateWord() {
+    if (!translationWord.trim()) return
+    setBusy(true); setFeedback('')
+    try { const result = await api.translate(sessionId, translationWord.trim(), selectedScenario?.language === 'fr' ? 'en' : 'fr'); setTranslatedWord(result.translation) }
+    catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
   }
 
   function addSuggestionToDraft(suggestion) {
@@ -395,8 +471,11 @@ export default function App() {
     showScreen('scenarios')
   }
 
-  function finishSession() {
-    showScreen('recap')
+  async function finishSession() {
+    setBusy(true)
+    try { setRecap(await api.endSession(sessionId)); showScreen('recap') }
+    catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') }
+    finally { setBusy(false) }
   }
 
   return (
@@ -627,11 +706,8 @@ export default function App() {
                 autoCapitalize="characters"
                 autoCorrect={false}
               />
-              <Text style={styles.demoNotice}>
-                Mode démonstration : tout code non vide est accepté localement. Aucune classe n’est vérifiée sur un serveur.
-              </Text>
               {feedback !== '' && <Feedback text={feedback} />}
-              <PrimaryButton label="Rejoindre la classe" onPress={openClass} />
+              <PrimaryButton label={busy ? 'Chargement…' : 'Rejoindre la classe'} onPress={openClass} />
               <SecondaryButton
                 label="Modifier mes préférences"
                 onPress={() => showScreen('preferences')}
@@ -651,17 +727,17 @@ export default function App() {
               <View style={styles.metricGrid}>
                 <View style={styles.metricCard}>
                   <Text style={styles.infoLabel}>Élèves dans la classe</Text>
-                  <Text style={styles.metricValue}>0</Text>
+                  <Text style={styles.metricValue}>{teacherStats?.students_count ?? 0}</Text>
                   <Text style={styles.metricCaption}>Nombre d’élèves inscrits</Text>
                 </View>
                 <View style={styles.metricCard}>
                   <Text style={styles.infoLabel}>Sessions réalisées</Text>
-                  <Text style={styles.metricValue}>—</Text>
+                  <Text style={styles.metricValue}>{teacherStats?.sessions_count ?? '—'}</Text>
                   <Text style={styles.metricCaption}>Disponible après connexion au backend</Text>
                 </View>
                 <View style={styles.metricCard}>
                   <Text style={styles.infoLabel}>Erreurs fréquentes</Text>
-                  <Text style={styles.metricValue}>—</Text>
+                  <Text style={styles.metricValue}>{teacherStats?.top_errors?.length ?? '—'}</Text>
                   <Text style={styles.metricCaption}>Disponible après analyse des récapitulatifs</Text>
                 </View>
               </View>
@@ -669,16 +745,8 @@ export default function App() {
               <View style={styles.dashboardGrid}>
                 <View style={styles.dashboardPanel}>
                   <Text style={styles.sectionTitle}>Ma classe</Text>
-                  <Text style={styles.placeholderText}>
-                    Créez une classe pour commencer le suivi des élèves.
-                  </Text>
-                  <PrimaryButton
-                    label="Créer une classe"
-                    onPress={() => Alert.alert(
-                      translate(locale, 'Fonction en préparation'),
-                      translate(locale, 'La création et le partage des classes seront disponibles après la connexion au backend.'),
-                    )}
-                  />
+                  {classInfo ? <><Text style={styles.infoValue}>{classInfo.name}</Text><Text style={styles.bodyText}>Code : {classInfo.join_code || '—'}</Text></> : <><Field label="Nom du groupe" value={teacherClassName} onChangeText={setTeacherClassName} placeholder="Français 2A" /><PrimaryButton label={busy ? 'Chargement…' : 'Créer une classe'} onPress={createTeacherClass} /></>}
+                  {feedback !== '' && <Feedback text={feedback} />}
                 </View>
                 <View style={styles.dashboardPanel}>
                   <Text style={styles.sectionTitle}>Activité récente</Text>
@@ -740,22 +808,19 @@ export default function App() {
 
               <PrimaryButton
                 label="Commencer une session"
-                onPress={() => showScreen('scenarios')}
+                onPress={loadScenarios}
               />
+              {studentAssignments.map((assignment) => <MenuCard key={assignment.id} title={`Devoir · ${assignment.status}`} description={`Échéance : ${new Date(assignment.due_date).toLocaleDateString()}`} onPress={() => openAssignment(assignment)} />)}
 
               <Text style={[styles.sectionTitle, styles.sectionSpacing]}>
                 Ton espace
               </Text>
 
-              <MenuCard
-                title="Mes conversations"
-                description="Choisis un scénario et entraîne-toi."
-                onPress={() => showScreen('scenarios')}
-              />
+              <MenuCard title="Mes conversations" description="Choisis un scénario et entraîne-toi." onPress={openHistory} />
               <MenuCard
                 title="Mon récapitulatif"
                 description="Retrouve ta dernière réponse et les conseils."
-                onPress={() => showScreen('recap')}
+                onPress={openLatestRecap}
               />
               <MenuCard
                 title="Mon profil"
@@ -773,7 +838,11 @@ export default function App() {
                 Sélectionne une situation pour commencer à parler.
               </Text>
 
-              {SCENARIOS.map((scenario) => (
+              <View style={styles.languageRow}>
+                {['fr', 'en'].map((language) => <ChoiceButton key={language} label={language === 'fr' ? 'Français' : 'English'} selected={practiceLanguage === language} onPress={() => { setPracticeLanguage(language); loadScenarios(language) }} />)}
+              </View>
+
+              {scenarios.map((scenario) => (
                 <MenuCard
                   key={scenario.id}
                   title={scenario.title}
@@ -781,6 +850,7 @@ export default function App() {
                   onPress={() => openScenario(scenario)}
                 />
               ))}
+              {feedback !== '' && <Feedback text={feedback} />}
 
               <SecondaryButton
                 label="Retour à l’accueil"
@@ -789,13 +859,22 @@ export default function App() {
             </>
           )}
 
+          {screen === 'history' && (
+            <View style={styles.card}>
+              <Text style={styles.eyebrow}>HISTORIQUE</Text>
+              <Text style={styles.pageTitle}>Mes conversations</Text>
+              {sessionsHistory.map((item) => <MenuCard key={item.session_id} title={`${item.scenario?.title || 'Conversation'} · ${item.level}`} description={`${new Date(item.created_at).toLocaleString()} · ${item.status}`} onPress={async () => { try { setSelectedHistory(await api.getSession(item.session_id)) } catch (error) { setFeedback(error.message || 'Une erreur est survenue. Réessaie.') } }} />)}
+              {selectedHistory && <View style={styles.chatBox}>{(selectedHistory.history || []).map((message, index) => <Text key={`${message.role}-${index}`} style={styles.bodyText}>{message.role}: {message.text}</Text>)}</View>}
+              {feedback !== '' && <Feedback text={feedback} />}
+              <SecondaryButton label="Retour à l’accueil" onPress={() => showScreen(getHomeScreen())} />
+            </View>
+          )}
+
           {screen === 'conversation' && selectedScenario && (
             <>
               <Text style={styles.eyebrow}>CONVERSATION GUIDÉE</Text>
               <Text style={styles.pageTitle}>{selectedScenario.title}</Text>
-              <Text style={styles.bodyText}>
-                Niveau {level} · Langue de pratique : à venir
-              </Text>
+                <Text style={styles.bodyText}>Niveau {level} · {selectedScenario.language}</Text>
 
               <View style={styles.chatBox}>
                 {messages.map((message) => (
@@ -846,11 +925,7 @@ export default function App() {
 
               {helpSuggestionsVisible && (
                 <View style={styles.suggestionGrid}>
-                  {[
-                    'Pourriez-vous parler plus lentement, s’il vous plaît ?',
-                    'Pouvez-vous me donner un exemple ?',
-                    'J’aimerais en savoir plus.',
-                  ].map((suggestion) => (
+                  {helpSuggestions.map((suggestion) => (
                     <Pressable
                       key={suggestion}
                       onPress={() => addSuggestionToDraft(suggestion)}
@@ -861,6 +936,12 @@ export default function App() {
                   ))}
                 </View>
               )}
+
+              <View style={styles.inputRow}>
+                <TextInput value={translationWord} onChangeText={setTranslationWord} placeholder="Mot à traduire" style={[styles.chatInput, isRTL && styles.rtlInput]} />
+                <Pressable onPress={translateWord} style={styles.sendButton}><Text style={styles.sendButtonText}>Traduire</Text></Pressable>
+              </View>
+              {translatedWord !== '' && <Text style={styles.bodyText}>{translatedWord}</Text>}
 
               <View style={styles.inputRow}>
                 <TextInput
@@ -883,11 +964,7 @@ export default function App() {
               </View>
 
               {feedback !== '' && <Feedback text={feedback} />}
-
-              <PrimaryButton
-                label="Terminer la session"
-                onPress={finishSession}
-              />
+              <PrimaryButton label={busy ? 'Chargement…' : 'Terminer la session'} onPress={finishSession} />
             </>
           )}
 
@@ -895,38 +972,26 @@ export default function App() {
             <View style={styles.card}>
               <Text style={styles.eyebrow}>RÉCAPITULATIF</Text>
               <Text style={styles.pageTitle}>Bravo, tu as participé !</Text>
-              <Text style={styles.bodyText}>
-                Tu as pratiqué une courte conversation. Bravo pour ta participation !
-              </Text>
+              <Text style={styles.bodyText}>{recap?.summary || 'Tu as pratiqué une courte conversation. Bravo pour ta participation !'}</Text>
 
-              <Text style={styles.placeholderText}>
-                Chaque conversation t’aide à prendre confiance.
-              </Text>
+              <Text style={styles.placeholderText}>{recap?.encouragement || 'Chaque conversation t’aide à prendre confiance.'}</Text>
 
               <View style={styles.recapPanel}>
                 <Text style={styles.sectionTitle}>Tes points forts</Text>
-                <Text style={styles.recapAnswer}>
-                  • Tu as participé et tu as essayé de répondre.
-                </Text>
+                {(recap?.strengths || ['Tu as participé et tu as essayé de répondre.']).map((item, index) => <Text key={`strength-${index}`} style={styles.recapAnswer}>• {item}</Text>)}
 
                 <Text style={[styles.sectionTitle, styles.recapSpacing]}>
                   Erreurs de grammaire
                 </Text>
-                <Text style={styles.recapAnswer}>
-                  L’analyse sera disponible après la connexion au service de correction.
-                </Text>
+                {(recap?.errors || []).filter((item) => item.type === 'grammar').map((item, index) => <Text key={`grammar-${index}`} style={styles.recapAnswer}>{item.original} → {item.correction} · {item.explanation}</Text>)}
 
                 <Text style={[styles.sectionTitle, styles.recapSpacing]}>
                   Erreurs de vocabulaire
                 </Text>
-                <Text style={styles.recapAnswer}>
-                  L’analyse sera disponible après la connexion au service de correction.
-                </Text>
+                {(recap?.errors || []).filter((item) => item.type === 'vocabulary').map((item, index) => <Text key={`vocab-${index}`} style={styles.recapAnswer}>{item.original} → {item.correction} · {item.explanation}</Text>)}
 
                 <Text style={[styles.sectionTitle, styles.recapSpacing]}>Pour continuer</Text>
-                <Text style={styles.recapAnswer}>
-                  • Refais le même scénario pour te sentir plus à l’aise.
-                </Text>
+                {(recap?.tips || ['Refais le même scénario pour te sentir plus à l’aise.']).map((item, index) => <Text key={`tip-${index}`} style={styles.recapAnswer}>• {item}</Text>)}
                 {lastAnswer ? (
                   <Text style={[styles.recapAnswer, styles.answerPreview]}>
                     Ta réponse : {lastAnswer}

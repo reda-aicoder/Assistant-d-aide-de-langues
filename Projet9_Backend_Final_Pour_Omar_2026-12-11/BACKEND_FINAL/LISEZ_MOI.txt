@@ -1,0 +1,10 @@
+PROJET 9 — Backend Anfer M2, révision de validation du 11/12/2026
+1. Lire BACKEND_FINAL_REPORT.md et backend/README.md.
+2. Lire docs/INTEGRATION_OMAR.md, docs/API_DOCUMENTATION.md et docs/BACKUP_RESTORE_GUIDE.md.
+3. Consulter PROOFS/ à la racine de l'archive de livraison.
+135 tests passés, 4 live ignorés, 0 échec dans la revalidation finale. 102 tests IA inclus.
+36 requêtes HTTP locales / SQLite / transport IA simulé, 24 opérations couvertes.
+PostgreSQL réel, n8n/Gemini live, restauration, CORS partagé et PR distante restent à valider.
+Les fichiers .env, secrets, dumps et données réelles ne doivent pas être partagés.
+
+Correction finale : l’URL PostgreSQL locale utilise le port hôte 5433 de Docker Compose. Le ZIP ne contient aucun .env réel, aucun dossier .git ni bundle Git.

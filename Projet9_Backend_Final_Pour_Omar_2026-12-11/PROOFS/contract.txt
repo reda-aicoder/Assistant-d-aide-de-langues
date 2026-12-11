@@ -1,0 +1,4 @@
+Contrat: 20 chemins, 24 opérations; méthodes et routes identiques au handoff.
+Preuve: 36 requêtes; 24/24 opérations couvertes.
+Contrat: 20 chemins, 24 opérations; méthodes et routes identiques au handoff.
+Preuve: 36 requêtes; 24/24 opérations couvertes.

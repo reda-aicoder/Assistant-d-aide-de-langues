@@ -1,0 +1,7 @@
+ERREUR: N8N_WEBHOOK_URL absente/invalide ou configuration d'authentification incomplète
+ERREUR: GEMINI_API_KEY, URL de base ou modèle Gemini manquant
+LLM_PROVIDER: n8n
+LLM_FALLBACK_PROVIDER: gemini
+n8n configuré: non
+Gemini configuré: non
+exit=1

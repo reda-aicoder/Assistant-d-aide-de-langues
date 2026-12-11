@@ -1,0 +1,8 @@
+PROJET 9 — Livraison Backend Anfer M2
+Lire BACKEND_FINAL_REPORT.md en premier. Le code est dans BACKEND_FINAL/ ; lancer depuis BACKEND_FINAL/backend/.
+Les fichiers .env.example et DOCKER_COMPOSE.yml à la racine sont des copies de référence ; utiliser ceux de BACKEND_FINAL/backend/.
+INTEGRATION_OMAR.md et API_DOCUMENTATION.md : contrat et exemples locaux pour le Frontend.
+BACKUP_RESTORE_GUIDE.md : procédure PostgreSQL/backup à exécuter sur une base fictive dédiée.
+PROOFS/ : résultats réellement obtenus, séparés des contrôles externes non exécutés.
+Le bundle Git est local ; ne pas remplacer le dépôt partagé par le bundle.
+134 tests réussis ; 4 tests live ignorés. PostgreSQL 16, n8n/Gemini live et PR distante restent bloqués faute d'accès.

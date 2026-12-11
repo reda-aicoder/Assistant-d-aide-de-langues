@@ -1,0 +1,9 @@
+Local integration branch:
+feature/anfer-m2-validation
+Base:
+4e9d792519e96cc044f2e30891a9651b78e42a36
+Final:
+2aa4b92df89f34e2240b78ee86bdec2999d71903
+Status:
+Remote:
+No shared remote configured; no push/PR.

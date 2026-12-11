@@ -1,0 +1,6 @@
+Text files scanned: 158
+Credential-pattern matches: 0
+Private env / DB / dump / key files or caches: 0
+OpenAPI: 20 paths, 24 operations, copies identical
+Fresh HTTP proof: 36 requests, SQLite, simulated transport
+Note: heuristic scan, not a guarantee against all secret formats.

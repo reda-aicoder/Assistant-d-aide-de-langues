@@ -1,0 +1,18 @@
+11/12/2026 — nouvelle révision de validation (local Linux)
+compileall exit 0
+......................................................................ss [ 52%]
+ss................................................................       [100%]
+=========================== short test summary info ============================
+SKIPPED [4] tests/agent/test_live.py: test live : lancer avec -m live
+134 passed, 4 skipped in 7.23s
+Sous-ensemble IA:
+......................................................................ss [ 67%]
+ss................................                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [4] tests/agent/test_live.py: test live : lancer avec -m live
+102 passed, 4 skipped in 0.13s
+Contrat: 20 chemins, 24 opérations; méthodes et routes identiques au handoff.
+Preuve: 36 requêtes; 24/24 opérations couvertes.
+Contrat: 20 chemins, 24 opérations; méthodes et routes identiques au handoff.
+Preuve: 36 requêtes; 24/24 opérations couvertes.
+11 tests ciblés failover/panne réussis (simulation). PostgreSQL réel / fournisseurs live non exécutés.

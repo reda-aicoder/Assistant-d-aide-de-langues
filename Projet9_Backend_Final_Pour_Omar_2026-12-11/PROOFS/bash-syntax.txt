@@ -1,0 +1,5 @@
+All scripts/*.sh: bash -n exit 0
+Dedicated fictitious DB: --confirm-test-db required.
+validate_postgres.sh without confirmation: exit 2
+Use --confirm-test-db; never run against real pupil data.
+backup_restore.sh without confirmation: exit 2

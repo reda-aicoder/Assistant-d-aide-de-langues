@@ -1,0 +1,2 @@
+N8N TLS CHECK: FAILED — N8N_WEBHOOK_URL absente ou URL HTTPS invalide
+exit=2

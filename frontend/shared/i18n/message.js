@@ -2,6 +2,8 @@ export const languages = ['fr', 'en', 'ar']
 
 export const messages = {
   fr: {
+    activeStudents: 'Élèves actifs cette semaine', studentSessions: '{count} sessions', noActivity: 'Aucune activité récente', needsSupport: 'À accompagner',
+    scenarioTitle: 'Titre du scénario', scenarioOpening: 'Message d’ouverture', scenarioDescription: 'Description', createScenario: 'Créer le scénario', createAssignment: 'Attribuer le devoir', assignmentStatus: 'Statut', dueDate: 'Échéance', startAssignment: 'Commencer le devoir', edit: 'Modifier', delete: 'Supprimer', translateWord: 'Mot à traduire', translate: 'Traduire', viewConversation: 'Voir la conversation', sessionExpired: 'Ta session a expiré. Connecte-toi à nouveau.',
     brand: 'Assistant d’aide en langues',
     language: 'Langue de l’interface',
     langFr: 'Français',
@@ -119,6 +121,8 @@ export const messages = {
   },
 
   en: {
+    activeStudents: 'Active students this week', studentSessions: '{count} sessions', noActivity: 'No recent activity', needsSupport: 'Needs support',
+    scenarioTitle: 'Scenario title', scenarioOpening: 'Opening message', scenarioDescription: 'Description', createScenario: 'Create scenario', createAssignment: 'Assign work', assignmentStatus: 'Status', dueDate: 'Due date', startAssignment: 'Start assignment', edit: 'Edit', delete: 'Delete', translateWord: 'Word to translate', translate: 'Translate', viewConversation: 'View conversation', sessionExpired: 'Your session expired. Please sign in again.',
     brand: 'Language Practice Assistant',
     language: 'Display language',
     langFr: 'French',
@@ -237,6 +241,8 @@ export const messages = {
   },
 
   ar: {
+    activeStudents: 'الطلاب النشطون هذا الأسبوع', studentSessions: '{count} جلسة', noActivity: 'لا يوجد نشاط حديث', needsSupport: 'يحتاج إلى دعم',
+    scenarioTitle: 'عنوان السيناريو', scenarioOpening: 'رسالة البداية', scenarioDescription: 'الوصف', createScenario: 'إنشاء سيناريو', createAssignment: 'إسناد الواجب', assignmentStatus: 'الحالة', dueDate: 'تاريخ التسليم', startAssignment: 'ابدأ الواجب', edit: 'تعديل', delete: 'حذف', translateWord: 'كلمة للترجمة', translate: 'ترجم', viewConversation: 'عرض المحادثة', sessionExpired: 'انتهت جلستك. يرجى تسجيل الدخول مجددًا.',
     brand: 'مساعد التدريب على اللغات',
     language: 'لغة الواجهة',
     langFr: 'الفرنسية',

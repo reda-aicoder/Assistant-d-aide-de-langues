@@ -1,0 +1,17 @@
+[feature/anfer-m2-validation 2aa4b92] Strengthen M2 validation, security and frontend handoff
+ Date: Fri Dec 11 18:28:33 2026 +0000
+ 30 files changed, 1676 insertions(+), 139 deletions(-)
+ create mode 100644 backend/deploy/Caddyfile.example
+ create mode 100644 backend/scripts/check_db_config.py
+ create mode 100644 backend/scripts/db_snapshot.py
+ create mode 100644 backend/scripts/db_transactions.py
+ create mode 100644 backend/scripts/proof_pg_migration.py
+ create mode 100644 backend/scripts/validate_postgres.ps1
+ create mode 100755 backend/scripts/validate_postgres.sh
+ create mode 100644 backend/scripts/verify_live_logs.py
+ create mode 100644 backend/tests/test_delivery_security.py
+ create mode 100644 docs/API_DOCUMENTATION.md
+ create mode 100644 docs/BACKUP_RESTORE_GUIDE.md
+ create mode 100644 docs/GITHUB_HANDOFF.md
+ create mode 100644 docs/SECURITY_REPORT.md
+ create mode 100644 docs/TEST_RESULTS.md

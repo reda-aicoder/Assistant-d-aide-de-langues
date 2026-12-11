@@ -1,0 +1,4 @@
+INFO fn=generate_reply role=dialogue provider=n8n upstream_provider=synthetic model=synthetic-model input_tokens=42 output_tokens=8 latency_ms=0 prompt_version=1.1.0
+INFO fn=suggest_replies role=helper provider=n8n upstream_provider=synthetic model=synthetic-model input_tokens=42 output_tokens=8 latency_ms=0 prompt_version=1.1.0
+INFO fn=translate_word role=helper provider=n8n upstream_provider=synthetic model=synthetic-model input_tokens=42 output_tokens=8 latency_ms=0 prompt_version=1.1.0
+INFO fn=generate_recap role=recap provider=n8n upstream_provider=synthetic model=synthetic-model input_tokens=42 output_tokens=8 latency_ms=0 prompt_version=1.1.0

@@ -1,0 +1,11 @@
+# Example only. Replace with approved public DNS name, install Caddy separately,
+# terminate HTTPS here; keep the single Uvicorn process on 127.0.0.1:8000.
+# Do not use until security review, real DB/IA proof and approval are complete.
+api.example.test {
+    reverse_proxy 127.0.0.1:8000
+    header {
+        -Server
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+    }
+}

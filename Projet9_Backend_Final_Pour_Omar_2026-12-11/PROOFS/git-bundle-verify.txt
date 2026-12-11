@@ -1,0 +1,5 @@
+/mnt/data/Anfer_M2_Validation.bundle is okay
+The bundle contains this ref:
+2aa4b92df89f34e2240b78ee86bdec2999d71903 refs/heads/feature/anfer-m2-validation
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
