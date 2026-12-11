@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: langues
+      POSTGRES_USER: langues
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configurer POSTGRES_PASSWORD dans .env}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - langues_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U langues -d langues']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  langues_data:

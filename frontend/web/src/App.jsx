@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { api } from './api.js'
 import { LanguageSelector, useI18n } from '@shared/i18n/I18nContext.jsx'
 import { ScenarioPicker } from './ScenarioPicker.jsx'
@@ -6,6 +6,7 @@ import { TeacherDashboard } from './TeacherDashboard.jsx'
 
 function App() {
   const { t } = useI18n()
+  const sessionGeneration = useRef(0)
 
   const [mode, setMode] = useState('login')
   const [role, setRole] = useState('student')
@@ -18,11 +19,32 @@ function App() {
   const [className, setClassName] = useState('')
   const [joinCode, setJoinCode] = useState('')
   const [classInfo, setClassInfo] = useState(null)
+  const [studentSection, setStudentSection] = useState('home')
+  const [studentLevel, setStudentLevel] = useState('A1')
   const [students, setStudents] = useState([])
   const [feedback, setFeedback] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 
   const isRegistering = mode === 'register'
+
+  function clearAccountState() {
+    sessionGeneration.current += 1
+    setMode('login')
+    setRole('student')
+    setName('')
+    setEmail('')
+    setPassword('')
+    setConsentConfirmed(false)
+    setUser(null)
+    setClassName('')
+    setJoinCode('')
+    setClassInfo(null)
+    setStudentSection('home')
+    setStudentLevel('A1')
+    setStudents([])
+    setFeedback('')
+    setIsLoading(false)
+  }
 
   async function handleAuth(event) {
     event.preventDefault()
@@ -47,6 +69,7 @@ function App() {
         : await api.login({ email, password })
 
       localStorage.setItem('access_token', result.access_token)
+      clearAccountState()
       setUser(result.user)
     } catch {
       setFeedback(t('genericError'))
@@ -59,6 +82,7 @@ function App() {
     event.preventDefault()
     setFeedback('')
     setIsLoading(true)
+    const requestGeneration = sessionGeneration.current
 
     try {
       const result = await api.createClass({ name: className })
@@ -69,12 +93,17 @@ function App() {
         join_code: result.join_code,
       }
 
+      const nextStudents = await api.getStudents(result.id)
+      if (requestGeneration !== sessionGeneration.current) return
+
       setClassInfo(created)
-      setStudents(await api.getStudents(result.id))
+      setStudents(nextStudents)
     } catch {
-      setFeedback(t('genericError'))
+      if (requestGeneration === sessionGeneration.current) {
+        setFeedback(t('genericError'))
+      }
     } finally {
-      setIsLoading(false)
+      if (requestGeneration === sessionGeneration.current) setIsLoading(false)
     }
   }
 
@@ -82,6 +111,7 @@ function App() {
     event.preventDefault()
     setFeedback('')
     setIsLoading(true)
+    const requestGeneration = sessionGeneration.current
 
     try {
       await api.joinClass({
@@ -89,22 +119,23 @@ function App() {
       })
 
       const classes = await api.listClasses()
+      if (requestGeneration !== sessionGeneration.current) return
       setClassInfo(classes[0] || { name: '' })
+      setStudentSection('home')
     } catch (error) {
-      setFeedback(
-        error.code === 'NOT_FOUND' ? t('invalidCode') : t('genericError'),
-      )
+      if (requestGeneration === sessionGeneration.current) {
+        setFeedback(
+          error.code === 'NOT_FOUND' ? t('invalidCode') : t('genericError'),
+        )
+      }
     } finally {
-      setIsLoading(false)
+      if (requestGeneration === sessionGeneration.current) setIsLoading(false)
     }
   }
 
   function handleLogout() {
     localStorage.removeItem('access_token')
-    setUser(null)
-    setClassInfo(null)
-    setFeedback('')
-    setPassword('')
+    clearAccountState()
   }
 
   const fieldClass =
@@ -195,7 +226,97 @@ function App() {
                 />
               </>
             ) : classInfo ? (
-              <ScenarioPicker classInfo={classInfo} />
+              studentSection === 'practice' ? (
+                <div className="mt-8">
+                  <button
+                    className="mb-5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#203B63] hover:border-[#203B63]"
+                    onClick={() => setStudentSection('home')}
+                    type="button"
+                  >
+                    {t('backToStudentHome')}
+                  </button>
+                  <ScenarioPicker classInfo={classInfo} initialLevel={studentLevel} />
+                </div>
+              ) : studentSection === 'home' ? (
+                <section className="mt-8 space-y-6">
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900">{t('studentHomeTitle')}</h2>
+                    <p className="mt-2 text-slate-600">{t('studentHomeIntro', { className: classInfo.name || t('unnamedClass') })}</p>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="rounded-2xl border border-[#B8CDED] bg-[#F6F9FD] p-5">
+                      <p className="text-sm font-semibold text-slate-600">{t('practiceLanguage')}</p>
+                      <p className="mt-2 text-lg font-bold text-[#203B63]">{t('optionsComingSoon')}</p>
+                    </div>
+                    <div className="rounded-2xl border border-[#B8CDED] bg-[#F6F9FD] p-5">
+                      <label className="text-sm font-semibold text-slate-600" htmlFor="studentLevel">{t('yourLevel')}</label>
+                      <select
+                        className="mt-2 block w-full rounded-xl border border-[#9DBAE0] bg-white px-4 py-3 font-bold text-[#203B63] outline-none focus:border-[#5F8CC8] focus:ring-2 focus:ring-[#5F8CC8]/20"
+                        id="studentLevel"
+                        onChange={(event) => setStudentLevel(event.target.value)}
+                        value={studentLevel}
+                      >
+                        {['A1', 'A2', 'B1', 'B2'].map((level) => <option key={level} value={level}>{level}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    className="w-full rounded-2xl bg-[#203B63] px-6 py-5 text-lg font-bold text-white shadow-lg shadow-[#203B63]/15 transition-colors hover:bg-[#172F4D] sm:w-auto"
+                    onClick={() => setStudentSection('practice')}
+                    type="button"
+                  >
+                    {t('startSession')}
+                  </button>
+
+                  <div>
+                    <h3 className="mb-4 text-xl font-bold text-slate-900">{t('yourSpace')}</h3>
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {[
+                        ['conversations', 'conversationsDescription'],
+                        ['studentRecap', 'recapDescription'],
+                        ['profile', 'profileDescription'],
+                      ].map(([section, description]) => (
+                        <button
+                          className="rounded-2xl border border-[#B8CDED] bg-white p-5 text-start transition hover:-translate-y-0.5 hover:border-[#5F8CC8] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#5F8CC8]"
+                          key={section}
+                          onClick={() => setStudentSection(section)}
+                          type="button"
+                        >
+                          <span className="block font-bold text-[#203B63]">{t(section)}</span>
+                          <span className="mt-2 block text-sm leading-6 text-slate-600">{t(description)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              ) : (
+                <section className="mt-8 rounded-2xl border border-[#B8CDED] bg-white p-6 sm:p-8">
+                  <button
+                    className="mb-6 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-[#203B63] hover:border-[#203B63]"
+                    onClick={() => setStudentSection('home')}
+                    type="button"
+                  >
+                    {t('backToStudentHome')}
+                  </button>
+                  <h2 className="text-2xl font-bold text-slate-900">{t(studentSection)}</h2>
+                  {studentSection === 'profile' ? (
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      <InfoField label={t('name')} value={user.name} />
+                      <InfoField label={t('email')} value={user.email} />
+                      <InfoField label={t('myClass')} value={classInfo.name || t('unnamedClass')} />
+                      <InfoField label={t('yourLevel')} value={studentLevel} />
+                      <InfoField label={t('practiceLanguage')} value={t('optionsComingSoon')} />
+                    </div>
+                  ) : (
+                    <div className="mt-5 rounded-xl bg-slate-50 p-5">
+                      <p className="font-semibold text-slate-800">{t('historyUnavailable')}</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-600">{t(studentSection === 'conversations' ? 'conversationsUnavailable' : 'recapsUnavailable')}</p>
+                    </div>
+                  )}
+                </section>
+              )
             ) : (
               <form className="mt-8" onSubmit={handleJoinClass}>
                 <label
@@ -398,6 +519,15 @@ function App() {
         </section>
       </div>
     </main>
+  )
+}
+
+function InfoField({ label, value }) {
+  return (
+    <div className="rounded-xl bg-slate-50 p-4">
+      <p className="text-sm text-slate-500">{label}</p>
+      <p className="mt-1 break-words font-semibold text-slate-800">{value || '—'}</p>
+    </div>
   )
 }
 
