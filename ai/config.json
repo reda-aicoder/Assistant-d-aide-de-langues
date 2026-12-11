@@ -1,0 +1,82 @@
+{
+  "langue_explication": "français simple",
+  "niveaux": {
+    "A1": {
+      "description": "débutant : échanges très simples sur des situations quotidiennes",
+      "regles_agent": "Phrases courtes, vocabulaire concret et très courant. Pose une question simple à la fois. Reformule plus simplement si l'élève bloque.",
+      "max_mots": 15,
+      "max_erreurs": 3
+    },
+    "A2": {
+      "description": "élémentaire : échanges simples reliés entre eux",
+      "regles_agent": "Phrases simples, connecteurs courants, passé et futur proche lorsque le scénario le permet. Propose des choix clairs.",
+      "max_mots": 25,
+      "max_erreurs": 3
+    },
+    "B1": {
+      "description": "intermédiaire : échanges variés avec une certaine autonomie",
+      "regles_agent": "Phrases variées, connecteurs, questions ouvertes et relances. Peut demander des raisons et accepter une objection.",
+      "max_mots": 40,
+      "max_erreurs": 5
+    },
+    "B2": {
+      "description": "intermédiaire avancé : échanges naturels, nuancés et argumentés",
+      "regles_agent": "Langue naturelle et nuancée, expressions courantes, hypothèses et formulations polies adaptées au scénario.",
+      "max_mots": 60,
+      "max_erreurs": 5
+    }
+  },
+  "categories_erreurs": [
+    "temps verbaux",
+    "accord",
+    "genre",
+    "article",
+    "préposition",
+    "pronom",
+    "subjonctif",
+    "mot inexact",
+    "registre",
+    "faux ami"
+  ],
+  "correction": {
+    "a_corriger": [
+      "les erreurs de temps verbaux et de conjugaison",
+      "les accords",
+      "le genre des noms et les déterminants",
+      "les articles et les prépositions",
+      "les pronoms",
+      "le subjonctif lorsqu'il est requis",
+      "les mots inexacts et les faux amis",
+      "le registre, notamment une demande trop directe dans une situation de service"
+    ],
+    "a_ignorer": [
+      "la ponctuation, les majuscules et les accents manquants",
+      "les fautes de frappe évidentes",
+      "les hésitations et les répétitions orales",
+      "la prononciation et l'accent : la transcription vocale peut déformer les mots",
+      "les variantes familières acceptables dans le contexte"
+    ]
+  },
+  "langues": {
+    "fr": {
+      "nom": "Français",
+      "locale": "fr-FR",
+      "langue_explication": "français simple"
+    },
+    "en": {
+      "nom": "English",
+      "locale": "en-US",
+      "langue_explication": "français simple"
+    },
+    "ar": {
+      "nom": "العربية الفصحى",
+      "locale": "ar-SA",
+      "langue_explication": "français simple"
+    }
+  },
+  "provider": {
+    "defaut": "gemini",
+    "variable": "LLM_PROVIDER",
+    "interface": "services/llm.py"
+  }
+}

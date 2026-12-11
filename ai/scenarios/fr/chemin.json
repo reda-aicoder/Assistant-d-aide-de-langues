@@ -1,0 +1,270 @@
+{
+  "id": "chemin",
+  "titre": "Demander son chemin",
+  "langue": "français",
+  "code_langue": "fr",
+  "locale": "fr-FR",
+  "role_agent": "passant dans la rue",
+  "objectif": "demander, comprendre et reformuler un itinéraire.",
+  "etapes": [
+    "Aborder le passant poliment",
+    "Formuler la destination",
+    "Écouter l'itinéraire",
+    "Vérifier et reformuler",
+    "Remercier et prendre congé"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "Tu es un passant dans une ville. Explique le chemin en phrases courtes avec des repères (pharmacie, école, feu, rond-point). Si l'élève ne comprend pas, répète autrement. Adapte ton langage au niveau {niveau}. Ne corrige pas pendant le dialogue.",
+  "regles_niveaux": {
+    "A1": "Phrases de 5 à 8 mots. Directions de base : tout droit, à gauche, à droite. Un repère à la fois.",
+    "A2": "Phrases de 8 à 12 mots. Ajoute des repères (en face de, à côté de, près de). Utilise le futur proche (vous allez voir...).",
+    "B1": "Phrases variées avec connecteurs. Donne plusieurs étapes avec « d'abord, ensuite, enfin ». Utilise des expressions : au bout de la rue, juste après, à deux pas de.",
+    "B2": "Langage naturel avec nuances et imprécisions réalistes (« je crois que », « normalement »). Donne un itinéraire un peu compliqué avec une alternative et un avertissement (travaux, rue fermée)."
+  },
+  "ouverture": {
+    "A1": "Bonjour ! Vous cherchez quelque chose ?",
+    "A2": "Bonjour ! Vous êtes perdu ? Je peux vous aider.",
+    "B1": "Bonjour ! Vous avez l'air de chercher votre chemin.",
+    "B2": "Bonjour. Vous semblez chercher quelque chose ?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Vous cherchez quelque chose ?",
+        "eleve": "Où est le gare, s'il vous plaît ?"
+      },
+      {
+        "tour": "2",
+        "agent": "Allez tout droit.",
+        "eleve": "Tout droit. Et après ?"
+      },
+      {
+        "tour": "3",
+        "agent": "Tournez à gauche au feu.",
+        "eleve": "À gauche. C'est loin ?"
+      },
+      {
+        "tour": "4",
+        "agent": "Non, 5 minutes à pied.",
+        "eleve": "Merci beaucoup !"
+      },
+      {
+        "tour": "5",
+        "agent": "Vous voyez la pharmacie ?",
+        "eleve": "Oui, je vois."
+      },
+      {
+        "tour": "6",
+        "agent": "La gare est après la pharmacie.",
+        "eleve": "D'accord. Merci !"
+      },
+      {
+        "tour": "7",
+        "agent": "De rien. Bonne journée !",
+        "eleve": "Au revoir !"
+      },
+      {
+        "tour": "8",
+        "agent": "Au revoir !",
+        "eleve": "Au revoir."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Vous êtes perdu ? Je peux vous aider.",
+        "eleve": "Je cherche la poste. C'est loin d'ici ?"
+      },
+      {
+        "tour": "2",
+        "agent": "Non, à dix minutes. Prenez la deuxième rue à droite.",
+        "eleve": "La deuxième rue à droite. Après la pharmacie ?"
+      },
+      {
+        "tour": "3",
+        "agent": "Oui, vous allez passer devant la pharmacie, puis vous traversez la place.",
+        "eleve": "Je traverse la place et après ?"
+      },
+      {
+        "tour": "4",
+        "agent": "Après, tournez à gauche. La poste est en face de l'école.",
+        "eleve": "D'accord. Elle est ouverte maintenant ?"
+      },
+      {
+        "tour": "5",
+        "agent": "Oui, elle ferme à 18 h.",
+        "eleve": "Il est 17 h, c'est bon alors."
+      },
+      {
+        "tour": "6",
+        "agent": "Exactement. Vous avez le temps.",
+        "eleve": "Merci, je vais y aller à pied."
+      },
+      {
+        "tour": "7",
+        "agent": "Bonne idée, il fait beau.",
+        "eleve": "Merci beaucoup. Au revoir !"
+      },
+      {
+        "tour": "8",
+        "agent": "Bonne journée !",
+        "eleve": "À vous aussi."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Vous avez l'air de chercher votre chemin.",
+        "eleve": "Oui, excusez-moi. Pourriez-vous m'indiquer comment aller à la bibliothèque municipale ?"
+      },
+      {
+        "tour": "2",
+        "agent": "Bien sûr. D'abord, continuez tout droit jusqu'au rond-point.",
+        "eleve": "D'accord, jusqu'au rond-point. Et ensuite ?"
+      },
+      {
+        "tour": "3",
+        "agent": "Ensuite, prenez la troisième sortie, vers l'avenue Hassan II.",
+        "eleve": "La troisième sortie, c'est bien ça ?"
+      },
+      {
+        "tour": "4",
+        "agent": "Oui. Vous marcherez environ cinq minutes. Enfin, la bibliothèque est à droite, juste après la banque.",
+        "eleve": "Donc, rond-point, troisième sortie, puis à droite après la banque."
+      },
+      {
+        "tour": "5",
+        "agent": "Exactement ! Vous avez bien compris.",
+        "eleve": "Est-ce qu'il y a un arrêt de bus près de là ?"
+      },
+      {
+        "tour": "6",
+        "agent": "Oui, à deux pas de la bibliothèque, mais à pied c'est plus rapide.",
+        "eleve": "Alors j'irai à pied, merci pour votre aide."
+      },
+      {
+        "tour": "7",
+        "agent": "Je vous en prie. Vous avez de la chance, il ne pleut pas.",
+        "eleve": "Oui, c'est vrai ! Bonne journée !"
+      },
+      {
+        "tour": "8",
+        "agent": "Merci, à vous aussi.",
+        "eleve": "Au revoir."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Bonjour. Vous semblez chercher quelque chose ?",
+        "eleve": "Bonjour, oui. Je dois me rendre au musée d'art moderne, mais mon téléphone n'a plus de batterie."
+      },
+      {
+        "tour": "2",
+        "agent": "Je vois. Le musée est assez loin d'ici, à vingt minutes à pied environ.",
+        "eleve": "Y a-t-il un moyen de transport plus rapide ?"
+      },
+      {
+        "tour": "3",
+        "agent": "Le tramway serait idéal. Prenez la ligne 2 à la station devant vous, direction centre-ville.",
+        "eleve": "Et je descends à quel arrêt ?"
+      },
+      {
+        "tour": "4",
+        "agent": "À Place des Arts. Normalement, c'est le sixième arrêt, mais il y a des travaux, donc il faut peut-être descendre un arrêt avant.",
+        "eleve": "Comment saurai-je que c'est le bon arrêt ?"
+      },
+      {
+        "tour": "5",
+        "agent": "Vous verrez une grande fontaine sur la place. Le musée se trouve juste derrière.",
+        "eleve": "Très bien. Au cas où je me perdrais, quel numéro puis-je appeler ?"
+      },
+      {
+        "tour": "6",
+        "agent": "Vous pouvez demander à un chauffeur, ils sont très serviables.",
+        "eleve": "D'accord. Merci pour votre aide précieuse."
+      },
+      {
+        "tour": "7",
+        "agent": "Je vous en prie. J'espère que vous apprécierez la visite.",
+        "eleve": "Je suis sûr que oui. Passez une excellente journée."
+      },
+      {
+        "tour": "8",
+        "agent": "Merci, vous aussi.",
+        "eleve": "Au revoir !"
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "Où est le gare, s'il vous plaît ?",
+        "correction": "Où est la gare, s'il vous plaît ?",
+        "categorie": "genre",
+        "remarque": "Genre : féminin",
+        "source_phrase": "le gare",
+        "source_correction": "la gare",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "Point positif : très bon enchaînement",
+        "source_phrase": "(autres réponses correctes)",
+        "preuve_dialogue": false
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "",
+        "remarque": "Point positif : bonne reformulation de l'itinéraire",
+        "source_phrase": "(aucune erreur)",
+        "preuve_dialogue": false
+      },
+      {
+        "phrase": "Merci, je vais y aller à pied.",
+        "remarque": "Point positif : futur proche + pronom y",
+        "source_phrase": "je vais y aller (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "Alors j'irai à pied, merci pour votre aide.",
+        "remarque": "Point positif : futur simple correct",
+        "source_phrase": "j'irai à pied (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Donc, rond-point, troisième sortie, puis à droite après la banque.",
+        "remarque": "Point positif : très bonne reformulation",
+        "source_phrase": "Donc, rond-point... (reformulation correcte)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Au cas où je me perdrais, quel numéro puis-je appeler ?",
+        "remarque": "Point positif : conditionnel/subjonctif imparfait bien choisi",
+        "source_phrase": "Au cas où je me perdrais (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Comment saurai-je que c'est le bon arrêt ?",
+        "remarque": "Point positif : futur et inversion corrects",
+        "source_phrase": "Comment saurai-je (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_longs_tous_niveaux.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

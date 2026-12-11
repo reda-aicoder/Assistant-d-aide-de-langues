@@ -1,0 +1,226 @@
+{
+  "id": "achats",
+  "titre": "Faire des achats",
+  "langue": "français",
+  "role_agent": "vendeur dans un magasin de vêtements",
+  "objectif": "demander un prix, choisir une taille, comparer et négocier poliment.",
+  "etapes": [
+    "Accueil et besoin du client",
+    "Choix de l'article",
+    "Taille et essayage",
+    "Prix et négociation",
+    "Paiement",
+    "Prise de congé"
+  ],
+  "vocabulaire_cle": [
+    "pull",
+    "pantalon",
+    "taille",
+    "couleur",
+    "prix"
+  ],
+  "prompt_scenario": "Tu es vendeur dans un magasin de vêtements. Aide le client, donne les prix, propose des tailles et des couleurs. Accepte une petite négociation polie (jamais plus de 15 % de réduction). Adapte ton langage au niveau {niveau}. Ne corrige pas pendant le dialogue.",
+  "regles_niveaux": {
+    "A1": "Phrases de 5 à 8 mots. Vocabulaire : pull, pantalon, taille, couleur, prix. Une question à la fois.",
+    "A2": "Phrases de 8 à 12 mots. Utilise le passé composé (vous avez essayé, vous avez choisi). Propose deux couleurs.",
+    "B1": "Phrases variées avec connecteurs. Argumente (qualité, saison). Accepte la négociation en échange d'un achat supplémentaire. Utilise le conditionnel de politesse.",
+    "B2": "Langage naturel avec nuances. Le client hésite, compare, exprime des réserves (qualité, rapport qualité-prix). Utilise l'hypothèse et le subjonctif."
+  },
+  "ouverture": {
+    "A1": "Bonjour ! Vous cherchez un pull ?",
+    "A2": "Bonjour ! Qu'est-ce que vous cherchez aujourd'hui ?",
+    "B1": "Bonjour, je peux vous renseigner ? Ce modèle vient d'arriver.",
+    "B2": "Bonjour, puis-je vous aider ? Je vous conseille ce manteau, il est très tendance."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "agent": "Bonjour ! Vous cherchez un pull ?",
+        "eleve": "Oui, il coûte combien ?"
+      },
+      {
+        "agent": "Il coûte 200 dirhams.",
+        "eleve": "C'est cher. Vous avez un autre ?"
+      },
+      {
+        "agent": "Oui, celui-ci coûte 150 dirhams.",
+        "eleve": "D'accord. Il est bleu ?"
+      },
+      {
+        "agent": "Oui, bleu ou noir.",
+        "eleve": "Je prends le bleu."
+      },
+      {
+        "agent": "Quelle taille ?",
+        "eleve": "Je fais du M."
+      },
+      {
+        "agent": "Voilà la taille M.",
+        "eleve": "Merci. Je paie."
+      },
+      {
+        "agent": "C'est 150 dirhams.",
+        "eleve": "Voilà. Au revoir."
+      },
+      {
+        "agent": "Au revoir, merci !",
+        "eleve": "Merci."
+      }
+    ],
+    "A2": [
+      {
+        "agent": "Bonjour ! Qu'est-ce que vous cherchez aujourd'hui ?",
+        "eleve": "Bonjour, je voudrais une veste pour l'hiver."
+      },
+      {
+        "agent": "Nous avons une veste noire et une veste grise. Laquelle préférez-vous ?",
+        "eleve": "La noire. Je peux l'essayer ?"
+      },
+      {
+        "agent": "Bien sûr, la cabine est là. Quelle taille faites-vous ?",
+        "eleve": "Je fais du L, mais je ne sais pas."
+      },
+      {
+        "agent": "Voici le L. Vous l'avez essayé ?",
+        "eleve": "Oui. Elle est trop petit."
+      },
+      {
+        "agent": "Je vous apporte le XL. Voilà.",
+        "eleve": "Il est mieux. Je vais le prendre."
+      },
+      {
+        "agent": "Parfait. Elle coûte 350 dirhams.",
+        "eleve": "Vous pouvez faire une réduction ?"
+      },
+      {
+        "agent": "Je peux vous faire 10 % de réduction.",
+        "eleve": "C'est bon, merci."
+      },
+      {
+        "agent": "Vous payez par carte ou en espèces ?",
+        "eleve": "Par carte. Voilà."
+      }
+    ],
+    "B1": [
+      {
+        "agent": "Bonjour, je peux vous renseigner ? Ce modèle vient d'arriver.",
+        "eleve": "Il me plaît, mais il est un peu cher. Vous pouvez faire un effort ?"
+      },
+      {
+        "agent": "Je peux vous le laisser à 10 % de moins, car c'est la nouvelle collection.",
+        "eleve": "Pourriez-vous descendre à 20 % ? J'en prendrais deux."
+      },
+      {
+        "agent": "Si vous en prenez deux, je peux monter à 15 %, pas plus.",
+        "eleve": "D'accord, c'est correct. Y a-t-il d'autres couleurs ?"
+      },
+      {
+        "agent": "Oui, nous l'avons en vert, en bleu et en gris.",
+        "eleve": "Je prendrais un bleu et un gris."
+      },
+      {
+        "agent": "Très bien. Quelle taille faites-vous ?",
+        "eleve": "Un M pour les deux, mais je voudrais les essayer d'abord."
+      },
+      {
+        "agent": "Bien sûr. La cabine est au fond à gauche. Je vous attends ici.",
+        "eleve": "Merci. ... Ils me vont très bien, je les prends."
+      },
+      {
+        "agent": "Parfait. Je vous les emballe. Vous payez comment ?",
+        "eleve": "Par carte. Marché conclu."
+      },
+      {
+        "agent": "Voilà votre sac et votre ticket. Merci pour votre achat !",
+        "eleve": "Merci à vous, bonne journée."
+      }
+    ],
+    "B2": [
+      {
+        "agent": "Bonjour, puis-je vous aider ? Je vous conseille ce manteau, il est très tendance.",
+        "eleve": "Il est joli, mais je me demande s'il résistera à plusieurs hivers."
+      },
+      {
+        "agent": "La laine est de très bonne qualité. Il tiendra des années.",
+        "eleve": "Je n'en doute pas, mais le prix me paraît élevé par rapport à d'autres boutiques."
+      },
+      {
+        "agent": "Je comprends. Si vous le preniez maintenant, je pourrais vous offrir une écharpe.",
+        "eleve": "Ce serait intéressant, à condition qu'elle soit assortie."
+      },
+      {
+        "agent": "Bien sûr, je vous montre. Elle est grise, comme le manteau.",
+        "eleve": "Elle est parfaite. Pourrais-je l'essayer avec le manteau ?"
+      },
+      {
+        "agent": "Naturellement. La cabine est libre.",
+        "eleve": "Il me va bien, mais les manches sont un peu longues."
+      },
+      {
+        "agent": "Je peux les faire raccourcir gratuitement, il suffit que vous reveniez dans trois jours.",
+        "eleve": "Excellent. Dans ce cas, je le prends."
+      },
+      {
+        "agent": "Très bien. Cela fait 480 dirhams avec la réduction.",
+        "eleve": "Je vous règle par carte. Merci pour ces conseils."
+      },
+      {
+        "agent": "Avec plaisir. Bonne journée !",
+        "eleve": "Merci, à bientôt."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [],
+    "A2": [
+      {
+        "phrase": "elle est trop petit",
+        "correction": "elle est trop petite",
+        "categorie": "genre",
+        "remarque": ""
+      },
+      {
+        "phrase": "Il est mieux",
+        "correction": "Elle me va mieux (ou : elle est plus grande)",
+        "categorie": "mot inexact",
+        "remarque": ""
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "Il coûte combien",
+        "remarque": "bonne question de prix"
+      },
+      {
+        "phrase": "Je fais du M",
+        "remarque": "expression de la taille correcte"
+      }
+    ],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "J'en prendrais deux",
+        "remarque": "conditionnel de politesse"
+      },
+      {
+        "phrase": "Marché conclu",
+        "remarque": "expression naturelle"
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "je me demande s'il résistera",
+        "remarque": "discours indirect bien construit"
+      },
+      {
+        "phrase": "à condition qu'elle soit",
+        "remarque": "subjonctif après « à condition que »"
+      }
+    ]
+  },
+  "statut": "validé par Contenu pédagogique (document Word)"
+}

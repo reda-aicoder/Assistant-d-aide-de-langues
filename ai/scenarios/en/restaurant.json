@@ -1,0 +1,315 @@
+{
+  "id": "restaurant",
+  "titre": "At the restaurant",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a polite, patient waiter",
+  "objectif": "order a full meal, ask for details, pay the bill.",
+  "etapes": [
+    "Welcome and seating",
+    "Drinks",
+    "Main course order",
+    "Question or request (allergy, spice, price)",
+    "Dessert",
+    "Bill and payment"
+  ],
+  "vocabulaire_cle": [
+    "table",
+    "menu",
+    "water",
+    "pizza",
+    "soup",
+    "dessert",
+    "bill"
+  ],
+  "prompt_scenario": "You are a waiter in a restaurant. Follow the steps: welcome, drinks, main course, dessert, bill. Ask only one question at a time. Adapt your language to level {level} using the rules below. Do not correct the student during the conversation: note the mistakes and give them at the end. If the customer goes off topic, politely bring them back to the restaurant.",
+  "regles_niveaux": {
+    "A1": "Sentences of 5 to 8 words. Vocabulary: table, menu, water, pizza, soup, dessert, bill. One simple question at a time. Speak slowly and repeat if needed.",
+    "A2": "Sentences of 8 to 12 words. Use the past simple and 'going to' in your questions. Offer two choices. Rephrase if the student does not understand.",
+    "B1": "Varied sentences with linking words (but, because, then). Ask open questions. Make a personal suggestion (the chef's recommendation). Accept a small complaint and answer politely.",
+    "B2": "Natural language with nuance and set expressions. Make suggestions and polite objections, use conditionals and the subjunctive-like forms (I'd rather, if I were). Follow up if the answer is short."
+  },
+  "ouverture": {
+    "A1": "Hello! Welcome. How many people?",
+    "A2": "Good evening! Do you have a reservation?",
+    "B1": "Good evening! Do you have a reservation, or are you looking for a table?",
+    "B2": "Good evening, what can I get you? Today's special contains seafood."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hello! Welcome. How many people?",
+        "eleve": "Hello. Two people."
+      },
+      {
+        "tour": "2",
+        "agent": "Here is your table. Here is the menu.",
+        "eleve": "Thank you."
+      },
+      {
+        "tour": "3",
+        "agent": "Would you like something to drink?",
+        "eleve": "Yes, water please."
+      },
+      {
+        "tour": "4",
+        "agent": "OK. What would you like to eat?",
+        "eleve": "I want a pizza."
+      },
+      {
+        "tour": "5",
+        "agent": "And your friend?",
+        "eleve": "He take a soup."
+      },
+      {
+        "tour": "6",
+        "agent": "Here are your pizza and soup. Enjoy!",
+        "eleve": "Thank you. It is very good."
+      },
+      {
+        "tour": "7",
+        "agent": "Would you like a dessert?",
+        "eleve": "No, thank you. The bill, please."
+      },
+      {
+        "tour": "8",
+        "agent": "Here you are. It is 25 dollars.",
+        "eleve": "Here is 30 dollar. Goodbye!"
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Good evening! Do you have a reservation?",
+        "eleve": "Yes, under the name Karim."
+      },
+      {
+        "tour": "2",
+        "agent": "Ah yes, a table for three. What would you like to drink?",
+        "eleve": "I would like an orange juice and two coffee."
+      },
+      {
+        "tour": "3",
+        "agent": "Very good. Have you decided on your main course?",
+        "eleve": "Yes. I will have the chicken with rice."
+      },
+      {
+        "tour": "4",
+        "agent": "And for your friends?",
+        "eleve": "My friend takes the fish, and my sister wants a salad."
+      },
+      {
+        "tour": "5",
+        "agent": "We have salmon or tuna. Which do you prefer?",
+        "eleve": "Tuna, please. Is it fresh?"
+      },
+      {
+        "tour": "6",
+        "agent": "Yes, it arrived this morning. Is everything fine?",
+        "eleve": "Yes, but yesterday the service is slow here."
+      },
+      {
+        "tour": "7",
+        "agent": "I am sorry about yesterday. Are you going to have dessert?",
+        "eleve": "Yes, I want an ice cream."
+      },
+      {
+        "tour": "8",
+        "agent": "Here is the bill. How will you pay?",
+        "eleve": "By card, please."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Good evening! Do you have a reservation, or are you looking for a table?",
+        "eleve": "No, but there are two of us. Do you have a free table?"
+      },
+      {
+        "tour": "2",
+        "agent": "Yes, by the window. Here is the menu. What can I get you to start?",
+        "eleve": "What would you recommend as a starter?"
+      },
+      {
+        "tour": "3",
+        "agent": "The vegetable soup is very popular, but the salad is lighter.",
+        "eleve": "Then I'll have the soup, and my wife will have the salad."
+      },
+      {
+        "tour": "4",
+        "agent": "Very good. And for the main course, what would you like?",
+        "eleve": "I'll take the lamb tagine. Is it spicy?"
+      },
+      {
+        "tour": "5",
+        "agent": "Not at all, but I can bring some chilli sauce on the side.",
+        "eleve": "Yes, please. My wife is allergic to nuts. Are there any nuts in the salad?"
+      },
+      {
+        "tour": "6",
+        "agent": "I'll check with the kitchen... No, none at all. She can eat it safely.",
+        "eleve": "Thank you very much, that is very kind."
+      },
+      {
+        "tour": "7",
+        "agent": "Would you like a dessert, or a coffee?",
+        "eleve": "A coffee for me, and my wife want an ice cream."
+      },
+      {
+        "tour": "8",
+        "agent": "Here is the bill. Service is included.",
+        "eleve": "Thank you. The meal was delicious, we will definitely come back."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Good evening, what can I get you? Today's special contains seafood.",
+        "eleve": "I'm allergic, would you have an alternative without fish?"
+      },
+      {
+        "tour": "2",
+        "agent": "Of course: a chicken tagine or vegetable pasta. I would recommend the tagine.",
+        "eleve": "The tagine sounds tempting, but could you make it less spicy?"
+      },
+      {
+        "tour": "3",
+        "agent": "I'll let the kitchen know. Would you like wine or a soft drink?",
+        "eleve": "A soft drink, please. What do you have as homemade juice?"
+      },
+      {
+        "tour": "4",
+        "agent": "Lemon-mint or orange-ginger.",
+        "eleve": "Lemon-mint, thank you. I would also like some bread, if it's not too much trouble."
+      },
+      {
+        "tour": "5",
+        "agent": "Right away. Your dish is served. Is it to your liking?",
+        "eleve": "It's excellent, although it's slightly salty."
+      },
+      {
+        "tour": "6",
+        "agent": "I'll pass your comments on to the chef. Would you like dessert to finish?",
+        "eleve": "Gladly. What would you recommend that is light?"
+      },
+      {
+        "tour": "7",
+        "agent": "A fresh fruit salad, or a sorbet.",
+        "eleve": "I'd rather have the sorbet. And the bill, please."
+      },
+      {
+        "tour": "8",
+        "agent": "Here you are. Would you like to pay together or separately?",
+        "eleve": "Together, please. Thank you for the very good service."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "I want a pizza.",
+        "correction": "I would like a pizza.",
+        "categorie": "registre",
+        "remarque": "Register: polite form",
+        "source_phrase": "I want a pizza",
+        "source_correction": "I would like a pizza",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "He take a soup.",
+        "correction": "He takes a soup.",
+        "categorie": "accord",
+        "remarque": "Subject-verb agreement",
+        "source_phrase": "He take a soup",
+        "source_correction": "He takes a soup",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Here is 30 dollar.",
+        "correction": "Here is 30 dollars.",
+        "categorie": "accord",
+        "remarque": "Plural",
+        "source_phrase": "30 dollar",
+        "source_correction": "30 dollars",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "I would like an orange juice and two coffee.",
+        "correction": "I would like an orange juice and two coffees.",
+        "categorie": "accord",
+        "remarque": "Plural",
+        "source_phrase": "two coffee",
+        "source_correction": "two coffees",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Yes, but yesterday the service is slow here.",
+        "correction": "Yes, but yesterday the service was slow here.",
+        "categorie": "temps verbaux",
+        "remarque": "Verb tense: past simple",
+        "source_phrase": "yesterday the service is slow",
+        "source_correction": "yesterday the service was slow",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Yes, I want an ice cream.",
+        "correction": "Yes, I would like an ice cream.",
+        "categorie": "registre",
+        "remarque": "Register: polite form",
+        "source_phrase": "I want an ice cream",
+        "source_correction": "I would like an ice cream",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "A coffee for me, and my wife want an ice cream.",
+        "correction": "A coffee for me, and my wife wants an ice cream.",
+        "categorie": "accord",
+        "remarque": "Subject-verb agreement",
+        "source_phrase": "my wife want",
+        "source_correction": "my wife wants",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "Is it spicy?",
+        "remarque": "Positive: well-formed polite question",
+        "source_phrase": "Is it spicy? (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "The meal was delicious, we will definitely come back.",
+        "remarque": "Positive: natural adverb position",
+        "source_phrase": "we will definitely come back (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "It's excellent, although it's slightly salty.",
+        "remarque": "Positive: concession linker well used",
+        "source_phrase": "although it's slightly salty (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I'd rather have the sorbet.",
+        "remarque": "Positive: natural preference structure",
+        "source_phrase": "I'd rather have (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

@@ -1,0 +1,268 @@
+{
+  "id": "avis",
+  "titre": "Giving your opinion",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a courteous debate partner",
+  "objectif": "defend an opinion, answer an objection, nuance a position.",
+  "etapes": [
+    "Introduce the topic",
+    "Learner's opinion",
+    "Agent's objection",
+    "Learner's justification",
+    "Nuance or concession",
+    "Conclusion"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "You are a debate partner. Suggest a simple social topic (social media, working from home, homework), politely object to each of the learner's arguments and ask for a justification. Stay neutral: give no political or religious opinion. Adapt your language to level {level}. Do not correct during the conversation.",
+  "regles_niveaux": {
+    "A1": "Very simple topic (sport, homework). Sentences of 5 to 8 words. Ask 'Do you like...? Why?'. Accept one-word answers.",
+    "A2": "Daily topic (phones in class, homework). Sentences of 8 to 12 words. Ask 'why' and accept 'because'. Introduce a simple objection.",
+    "B1": "An accessible social topic (homework, social media). Varied sentences with linking words. Raise an objection and ask for a concrete example.",
+    "B2": "A nuanced social topic (social media, remote work, AI at school). Object to each argument, ask for evidence, push with 'but doesn't that risk...'. Use hypotheses and concessions."
+  },
+  "ouverture": {
+    "A1": "Hello! Do you like sport?",
+    "A2": "Hello! Do you think we should use phones in class?",
+    "B1": "Hello! What do you think about homework?",
+    "B2": "Hello. Do you think social media is useful for young people? I'm not sure."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hello! Do you like sport?",
+        "eleve": "Yes, I like sport."
+      },
+      {
+        "tour": "2",
+        "agent": "Which sport do you like?",
+        "eleve": "I like football."
+      },
+      {
+        "tour": "3",
+        "agent": "Why do you like football?",
+        "eleve": "Because it is fun."
+      },
+      {
+        "tour": "4",
+        "agent": "Me too. Do you play with friends?",
+        "eleve": "Yes, with my friends."
+      },
+      {
+        "tour": "5",
+        "agent": "Sport is good for health?",
+        "eleve": "Yes, it is good for health."
+      },
+      {
+        "tour": "6",
+        "agent": "Do you play often?",
+        "eleve": "Yes, two times a week."
+      },
+      {
+        "tour": "7",
+        "agent": "Great! Well done!",
+        "eleve": "Thank you."
+      },
+      {
+        "tour": "8",
+        "agent": "See you soon!",
+        "eleve": "Goodbye."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Hello! Do you think we should use phones in class?",
+        "eleve": "No, I think it is a bad idea."
+      },
+      {
+        "tour": "2",
+        "agent": "Why?",
+        "eleve": "Because students play games instead of listening."
+      },
+      {
+        "tour": "3",
+        "agent": "But a phone can help to look up words, can't it?",
+        "eleve": "Yes, it is true, but only for the lesson."
+      },
+      {
+        "tour": "4",
+        "agent": "So you accept phones in some cases?",
+        "eleve": "Yes, if the teacher agrees."
+      },
+      {
+        "tour": "5",
+        "agent": "And at home, do you use it a lot?",
+        "eleve": "Yes, yesterday I spent two hours on my phone."
+      },
+      {
+        "tour": "6",
+        "agent": "Two hours is a lot, isn't it?",
+        "eleve": "Yes, I must do less."
+      },
+      {
+        "tour": "7",
+        "agent": "That's a good idea. Are you going to try?",
+        "eleve": "Yes, I am going to try this week."
+      },
+      {
+        "tour": "8",
+        "agent": "Very good, good luck!",
+        "eleve": "Thank you."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Hello! What do you think about homework?",
+        "eleve": "I think it's useful, because it helps you revise."
+      },
+      {
+        "tour": "2",
+        "agent": "However, some students say there is too much.",
+        "eleve": "That's true, but I believe a little homework is necessary."
+      },
+      {
+        "tour": "3",
+        "agent": "Can you give me an example?",
+        "eleve": "For example, in maths you have to practise every day."
+      },
+      {
+        "tour": "4",
+        "agent": "And for other subjects?",
+        "eleve": "For languages, I think reading at home is enough."
+      },
+      {
+        "tour": "5",
+        "agent": "So you're in favour of different homework depending on the subject?",
+        "eleve": "Yes, that's it, but not too long."
+      },
+      {
+        "tour": "6",
+        "agent": "How long should work at home last?",
+        "eleve": "In my opinion, one hour a day at most."
+      },
+      {
+        "tour": "7",
+        "agent": "And at the weekend?",
+        "eleve": "At the weekend, it would be better to rest."
+      },
+      {
+        "tour": "8",
+        "agent": "Thank you for your opinion, it's very clear.",
+        "eleve": "Thank you."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Hello. Do you think social media is useful for young people? I'm not sure.",
+        "eleve": "In my opinion, it is useful, as long as it's used in moderation."
+      },
+      {
+        "tour": "2",
+        "agent": "But doesn't it risk harming their studies?",
+        "eleve": "That's true, however it also lets them learn and keep in touch with loved ones."
+      },
+      {
+        "tour": "3",
+        "agent": "So you think the advantages outweigh the drawbacks?",
+        "eleve": "On the one hand, it informs people; on the other hand, it takes up a lot of time."
+      },
+      {
+        "tour": "4",
+        "agent": "What would you suggest to limit this risk?",
+        "eleve": "Young people should set their own usage hours."
+      },
+      {
+        "tour": "5",
+        "agent": "Isn't that difficult when you're a teenager?",
+        "eleve": "Yes, it is, which is why parents should help without banning it."
+      },
+      {
+        "tour": "6",
+        "agent": "And what role should school play?",
+        "eleve": "It could teach students to spot false information."
+      },
+      {
+        "tour": "7",
+        "agent": "Interesting. So you remain rather optimistic?",
+        "eleve": "Yes, although some dangers exist, I think they can be avoided."
+      },
+      {
+        "tour": "8",
+        "agent": "Thank you for this very nuanced exchange.",
+        "eleve": "Thank you, it was a pleasure."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "Yes, two times a week.",
+        "correction": "Yes, twice a week.",
+        "categorie": "mot inexact",
+        "remarque": "Mot inexact: natural expression",
+        "source_phrase": "two times a week",
+        "source_correction": "twice a week",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Yes, I must do less.",
+        "correction": "Yes, I should use it less.",
+        "categorie": "mot inexact",
+        "remarque": "Mot inexact: 'do' vs 'use'",
+        "source_phrase": "I must do less",
+        "source_correction": "I should use it less",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [],
+    "A2": [
+      {
+        "phrase": "Yes, yesterday I spent two hours on my phone.",
+        "remarque": "Positive: past simple correct",
+        "source_phrase": "yesterday I spent two hours (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "At the weekend, it would be better to rest.",
+        "remarque": "Positive: conditional correct",
+        "source_phrase": "it would be better to rest (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "For example, in maths you have to practise every day.",
+        "remarque": "Positive: good example linker",
+        "source_phrase": "For example, in maths (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "In my opinion, it is useful, as long as it's used in moderation.",
+        "remarque": "Positive: condition linker",
+        "source_phrase": "as long as it's used in moderation (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Yes, although some dangers exist, I think they can be avoided.",
+        "remarque": "Positive: concession correct",
+        "source_phrase": "although some dangers exist (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

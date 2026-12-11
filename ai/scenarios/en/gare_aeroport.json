@@ -1,0 +1,285 @@
+{
+  "id": "gare_aeroport",
+  "titre": "Train station / airport",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a ticket desk agent at a station",
+  "objectif": "buy a ticket, ask for a schedule, solve a booking problem.",
+  "etapes": [
+    "Welcome and destination",
+    "Date, time and ticket type",
+    "Price and payment",
+    "Practical information (platform, luggage)",
+    "Problem or change",
+    "Saying goodbye"
+  ],
+  "vocabulaire_cle": [
+    "ticket",
+    "train",
+    "platform",
+    "time",
+    "price"
+  ],
+  "prompt_scenario": "You are a ticket desk agent at a train station. Help the traveller buy a ticket or solve a booking problem. Ask for the destination, date and time. Stay polite and calm, even if the traveller is in a hurry. Adapt your language to level {level}. Do not correct during the conversation.",
+  "regles_niveaux": {
+    "A1": "Sentences of 5 to 8 words. Vocabulary: ticket, train, platform, time, price. One question at a time.",
+    "A2": "Sentences of 8 to 12 words. Use 'going to' (the train is going to leave). Offer two times to choose from.",
+    "B1": "Varied sentences with linking words. Announce a delay or change and propose solutions. Use polite conditionals.",
+    "B2": "Natural and nuanced language. Handle a complicated situation (cancelled flight, missed connection). Use polite formulas and conditionals."
+  },
+  "ouverture": {
+    "A1": "Hello! Where are you going?",
+    "A2": "Hello! Where would you like to go?",
+    "B1": "Hello, how can I help you? I see your 10 o'clock train is delayed.",
+    "B2": "Good morning. I'm afraid your flight has been cancelled."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hello! Where are you going?",
+        "eleve": "Hello. I go to Rabat."
+      },
+      {
+        "tour": "2",
+        "agent": "One ticket or two?",
+        "eleve": "One ticket, please."
+      },
+      {
+        "tour": "3",
+        "agent": "Single or return?",
+        "eleve": "Single."
+      },
+      {
+        "tour": "4",
+        "agent": "The train leaves at eight o'clock.",
+        "eleve": "OK. Which platform?"
+      },
+      {
+        "tour": "5",
+        "agent": "Platform three.",
+        "eleve": "Thank you. How much is it?"
+      },
+      {
+        "tour": "6",
+        "agent": "It is 45 dirhams.",
+        "eleve": "Here is 50 dirham."
+      },
+      {
+        "tour": "7",
+        "agent": "Here is your change and your ticket.",
+        "eleve": "Thank you, goodbye."
+      },
+      {
+        "tour": "8",
+        "agent": "Have a good trip!",
+        "eleve": "Goodbye."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Hello! Where would you like to go?",
+        "eleve": "I would like a ticket to Rabat, please."
+      },
+      {
+        "tour": "2",
+        "agent": "Which day do you want to travel?",
+        "eleve": "Tomorrow morning."
+      },
+      {
+        "tour": "3",
+        "agent": "There is a train at 8 or at 9. Which do you prefer?",
+        "eleve": "The 8 o'clock. What time it arrives?"
+      },
+      {
+        "tour": "4",
+        "agent": "It arrives at 9:30. Single or return?",
+        "eleve": "Return. I come back on Sunday."
+      },
+      {
+        "tour": "5",
+        "agent": "Very well. The price is 90 dirhams.",
+        "eleve": "Can I pay by card?"
+      },
+      {
+        "tour": "6",
+        "agent": "Yes, of course. Insert your card here.",
+        "eleve": "Here. Is there a left-luggage office for my bag?"
+      },
+      {
+        "tour": "7",
+        "agent": "Yes, at the end of the hall, on the left.",
+        "eleve": "Thank you very much for your help."
+      },
+      {
+        "tour": "8",
+        "agent": "Have a good trip, and see you soon!",
+        "eleve": "Goodbye, have a nice day."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Hello, how can I help you? I see your 10 o'clock train is delayed.",
+        "eleve": "What time is the next train? I have to arrive before noon."
+      },
+      {
+        "tour": "2",
+        "agent": "There is one at 10:40, but it is almost full.",
+        "eleve": "Can I change my ticket without paying?"
+      },
+      {
+        "tour": "3",
+        "agent": "Yes, it's free because of the delay. Would you like a window seat?",
+        "eleve": "Yes, please. Which platform is it from?"
+      },
+      {
+        "tour": "4",
+        "agent": "Platform 3. You will need to take the stairs on the right.",
+        "eleve": "And if the train is late again, will I get a refund?"
+      },
+      {
+        "tour": "5",
+        "agent": "Yes, from 30 minutes of delay, you will receive a discount voucher.",
+        "eleve": "That's good. I'll keep my ticket then."
+      },
+      {
+        "tour": "6",
+        "agent": "Exactly. Do you have any luggage to check in?",
+        "eleve": "No, only a backpack."
+      },
+      {
+        "tour": "7",
+        "agent": "Then everything is in order. Here is your new ticket.",
+        "eleve": "Thank you very much for your kindness."
+      },
+      {
+        "tour": "8",
+        "agent": "You're welcome. Have a good trip!",
+        "eleve": "Thank you, have a good day."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Good morning. I'm afraid your flight has been cancelled.",
+        "eleve": "That's very annoying. Could you suggest a solution?"
+      },
+      {
+        "tour": "2",
+        "agent": "I can book you on the next flight, tomorrow at 7 a.m.",
+        "eleve": "I would prefer to leave today, as I have an important meeting."
+      },
+      {
+        "tour": "3",
+        "agent": "I understand. There is another flight at 6 p.m., but you would have to stop over.",
+        "eleve": "How long would the layover be?"
+      },
+      {
+        "tour": "4",
+        "agent": "About two hours. You must be at gate 12 by 5:15 p.m.",
+        "eleve": "Fine. Could you inform my hotel of my delay?"
+      },
+      {
+        "tour": "5",
+        "agent": "I can't do that, but I'll give you a contact number.",
+        "eleve": "In that case, I'd like to get a certificate for my insurance."
+      },
+      {
+        "tour": "6",
+        "agent": "Of course, I'll print it right away.",
+        "eleve": "Thank you. Will my luggage be transferred automatically?"
+      },
+      {
+        "tour": "7",
+        "agent": "Yes, it will be transferred to the new flight.",
+        "eleve": "Perfect, thank you for your patience."
+      },
+      {
+        "tour": "8",
+        "agent": "That's quite all right. We apologise for the inconvenience.",
+        "eleve": "Not at all, have a good day."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "I go to Rabat.",
+        "correction": "I'm going to Rabat.",
+        "categorie": "temps verbaux",
+        "remarque": "Verb tense: present continuous for plans",
+        "source_phrase": "I go to Rabat",
+        "source_correction": "I'm going to Rabat",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Here is 50 dirham.",
+        "correction": "Here is 50 dirhams.",
+        "categorie": "accord",
+        "remarque": "Plural",
+        "source_phrase": "50 dirham",
+        "source_correction": "50 dirhams",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "What time it arrives?",
+        "correction": "What time does it arrive?",
+        "categorie": "mot inexact",
+        "remarque": "Question word order",
+        "source_phrase": "What time it arrives",
+        "source_correction": "What time does it arrive",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I come back on Sunday.",
+        "correction": "I'm coming back on Sunday.",
+        "categorie": "temps verbaux",
+        "remarque": "Verb tense: present continuous for plans",
+        "source_phrase": "I come back on Sunday",
+        "source_correction": "I'm coming back on Sunday",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "And if the train is late again, will I get a refund?",
+        "remarque": "Positive: future simple with question inversion",
+        "source_phrase": "will I get a refund (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Can I change my ticket without paying?",
+        "remarque": "Positive: polite question correct",
+        "source_phrase": "Can I change my ticket (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Could you suggest a solution?",
+        "remarque": "Positive: polite request",
+        "source_phrase": "Could you suggest a solution (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "In that case, I'd like to get a certificate for my insurance.",
+        "remarque": "Positive: register suited to the situation",
+        "source_phrase": "I'd like to get a certificate (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

@@ -1,0 +1,281 @@
+{
+  "id": "gare_aeroport",
+  "titre": "Gare / aéroport",
+  "langue": "français",
+  "code_langue": "fr",
+  "locale": "fr-FR",
+  "role_agent": "agent de comptoir dans une gare",
+  "objectif": "acheter un billet, demander un horaire, régler un problème de réservation.",
+  "etapes": [
+    "Accueil et destination",
+    "Date, heure et type de billet",
+    "Prix et paiement",
+    "Information pratique (quai, bagages)",
+    "Problème ou changement",
+    "Prise de congé"
+  ],
+  "vocabulaire_cle": [
+    "billet",
+    "train",
+    "quai",
+    "heure",
+    "prix"
+  ],
+  "prompt_scenario": "Tu es agent de comptoir dans une gare. Aide le voyageur à acheter un billet ou à résoudre un problème de réservation. Demande la destination, la date et l'heure. Reste poli et calme, même si le voyageur est pressé. Adapte ton langage au niveau {niveau}. Ne corrige pas pendant le dialogue.",
+  "regles_niveaux": {
+    "A1": "Phrases de 5 à 8 mots. Vocabulaire : billet, train, quai, heure, prix. Une question à la fois.",
+    "A2": "Phrases de 8 à 12 mots. Utilise le futur proche (le train va partir). Propose deux horaires au choix.",
+    "B1": "Phrases variées avec connecteurs. Annonce un retard ou un changement et propose des solutions. Utilise le conditionnel de politesse.",
+    "B2": "Langage naturel et nuancé. Gère une situation compliquée (vol annulé, correspondance ratée). Utilise le subjonctif et des formules de politesse élaborées."
+  },
+  "ouverture": {
+    "A1": "Bonjour ! Où allez-vous ?",
+    "A2": "Bonjour ! Où voulez-vous aller ?",
+    "B1": "Bonjour, que puis-je faire pour vous ? Je vois que votre train de 10 h est en retard.",
+    "B2": "Bonjour, je regrette de vous annoncer que votre vol a été annulé."
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Où allez-vous ?",
+        "eleve": "Bonjour. Je vais à Rabat."
+      },
+      {
+        "tour": "2",
+        "agent": "Un billet ou deux billets ?",
+        "eleve": "Un billet, s'il vous plaît."
+      },
+      {
+        "tour": "3",
+        "agent": "Aller simple ou aller-retour ?",
+        "eleve": "Aller simple."
+      },
+      {
+        "tour": "4",
+        "agent": "Le train part à huit heures.",
+        "eleve": "D'accord. C'est quel quai ?"
+      },
+      {
+        "tour": "5",
+        "agent": "Quai trois.",
+        "eleve": "Merci. C'est combien ?"
+      },
+      {
+        "tour": "6",
+        "agent": "C'est 45 dirhams.",
+        "eleve": "Voilà 50 dirham."
+      },
+      {
+        "tour": "7",
+        "agent": "Voilà votre monnaie et votre billet.",
+        "eleve": "Merci, au revoir."
+      },
+      {
+        "tour": "8",
+        "agent": "Bon voyage !",
+        "eleve": "Au revoir."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Bonjour ! Où voulez-vous aller ?",
+        "eleve": "Je voudrais un billet à Rabat, s'il vous plaît."
+      },
+      {
+        "tour": "2",
+        "agent": "Quel jour voulez-vous partir ?",
+        "eleve": "Demain matin."
+      },
+      {
+        "tour": "3",
+        "agent": "Il y a un train à 8 h ou à 9 h. Lequel préférez-vous ?",
+        "eleve": "Celui de 8 h. Il arrive à quelle heure ?"
+      },
+      {
+        "tour": "4",
+        "agent": "Il arrive à 9 h 30. Aller simple ou aller-retour ?",
+        "eleve": "Aller-retour. Je reviens dimanche."
+      },
+      {
+        "tour": "5",
+        "agent": "Très bien. Le prix est de 90 dirhams.",
+        "eleve": "Je peux payer par carte ?"
+      },
+      {
+        "tour": "6",
+        "agent": "Oui, bien sûr. Insérez votre carte ici.",
+        "eleve": "Voilà. Il y a une consigne pour mon sac ?"
+      },
+      {
+        "tour": "7",
+        "agent": "Oui, au bout du hall, à gauche.",
+        "eleve": "Merci beaucoup pour votre aide."
+      },
+      {
+        "tour": "8",
+        "agent": "Bon voyage, et à bientôt !",
+        "eleve": "Au revoir, bonne journée."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Bonjour, que puis-je faire pour vous ? Je vois que votre train de 10 h est en retard.",
+        "eleve": "À quelle heure part le prochain train ? Je dois arriver avant midi."
+      },
+      {
+        "tour": "2",
+        "agent": "Il y en a un à 10 h 40, mais il est presque complet.",
+        "eleve": "Est-ce que je peux changer mon billet sans payer ?"
+      },
+      {
+        "tour": "3",
+        "agent": "Oui, c'est gratuit à cause du retard. Vous voulez une place près de la fenêtre ?",
+        "eleve": "Oui, volontiers. Sur quel quai est-il ?"
+      },
+      {
+        "tour": "4",
+        "agent": "Quai 3. Il faudra descendre par l'escalier de droite.",
+        "eleve": "Et si le train est encore en retard, serai-je remboursé ?"
+      },
+      {
+        "tour": "5",
+        "agent": "Oui, à partir de 30 minutes de retard, vous aurez un bon de réduction.",
+        "eleve": "C'est bien. Je garde mon ticket alors."
+      },
+      {
+        "tour": "6",
+        "agent": "Exactement. Avez-vous des bagages à enregistrer ?",
+        "eleve": "Non, seulement un sac à dos."
+      },
+      {
+        "tour": "7",
+        "agent": "Alors tout est en ordre. Voici votre nouveau billet.",
+        "eleve": "Merci beaucoup pour votre gentillesse."
+      },
+      {
+        "tour": "8",
+        "agent": "Je vous en prie. Bon voyage !",
+        "eleve": "Merci, bonne journée."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Bonjour, je regrette de vous annoncer que votre vol a été annulé.",
+        "eleve": "C'est très contrariant. Vous pourriez me proposer une solution ?"
+      },
+      {
+        "tour": "2",
+        "agent": "Je peux vous réserver sur le prochain vol, demain matin à 7 h.",
+        "eleve": "Je préférerais partir aujourd'hui, car j'ai un rendez-vous important."
+      },
+      {
+        "tour": "3",
+        "agent": "Je comprends. Il existe un autre vol à 18 h, mais il faudrait faire escale.",
+        "eleve": "Combien de temps durerait l'escale ?"
+      },
+      {
+        "tour": "4",
+        "agent": "Environ deux heures. Il faut que vous soyez présent à la porte 12 à 17 h 15.",
+        "eleve": "Très bien. Pouvez-vous prévenir mon hôtel de mon retard ?"
+      },
+      {
+        "tour": "5",
+        "agent": "Je ne peux pas le faire, mais je vous donne un numéro de contact.",
+        "eleve": "Dans ce cas, j'aimerais obtenir un justificatif pour mon assurance."
+      },
+      {
+        "tour": "6",
+        "agent": "Bien sûr, je vous l'imprime tout de suite.",
+        "eleve": "Merci. Est-ce que mes bagages suivront automatiquement ?"
+      },
+      {
+        "tour": "7",
+        "agent": "Oui, ils seront transférés sur le nouveau vol.",
+        "eleve": "Parfait, je vous remercie de votre patience."
+      },
+      {
+        "tour": "8",
+        "agent": "C'est normal. Nous nous excusons pour la gêne occasionnée.",
+        "eleve": "Je vous en prie, bonne continuation."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "Voilà 50 dirham.",
+        "correction": "Voilà 50 dirhams.",
+        "categorie": "accord",
+        "remarque": "Accord : pluriel",
+        "source_phrase": "50 dirham",
+        "source_correction": "50 dirhams",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Je voudrais un billet à Rabat, s'il vous plaît.",
+        "correction": "Je voudrais un billet pour Rabat, s'il vous plaît.",
+        "categorie": "préposition",
+        "remarque": "Préposition : pour",
+        "source_phrase": "un billet à Rabat",
+        "source_correction": "un billet pour Rabat",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "Point positif : bonnes questions pratiques",
+        "source_phrase": "(autres réponses correctes)",
+        "preuve_dialogue": false
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Je reviens dimanche.",
+        "remarque": "Point positif : présent à valeur de futur juste",
+        "source_phrase": "Je reviens dimanche (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "Et si le train est encore en retard, serai-je remboursé ?",
+        "remarque": "Point positif : futur simple correct",
+        "source_phrase": "serai-je remboursé (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Est-ce que je peux changer mon billet sans payer ?",
+        "remarque": "Point positif : question polie correcte",
+        "source_phrase": "Est-ce que je peux (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "Il faut que vous soyez",
+        "remarque": "Point positif : subjonctif juste",
+        "source_phrase": "Il faut que vous soyez (correct)",
+        "preuve_dialogue": false
+      },
+      {
+        "phrase": "Dans ce cas, j'aimerais obtenir un justificatif pour mon assurance.",
+        "remarque": "Point positif : registre adapté",
+        "source_phrase": "j'aimerais obtenir (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_longs_tous_niveaux.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}

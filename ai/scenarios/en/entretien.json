@@ -1,0 +1,287 @@
+{
+  "id": "entretien",
+  "titre": "Job interview",
+  "langue": "anglais",
+  "code_langue": "en",
+  "locale": "en-US",
+  "role_agent": "a recruiter in a small company",
+  "objectif": "introduce yourself to a recruiter, talk about background, strengths and plans.",
+  "etapes": [
+    "Welcome and introduction",
+    "Background and experience",
+    "Strengths and weaknesses",
+    "Motivation for the job",
+    "Candidate's questions",
+    "Conclusion"
+  ],
+  "vocabulaire_cle": [],
+  "prompt_scenario": "You are a recruiter in a small company. Run an interview: introduction, background, strengths, weaknesses, motivation, candidate's questions. Follow up if the answer is too short. Stay courteous and neutral. Adapt your language to level {level}. Do not correct during the conversation.",
+  "regles_niveaux": {
+    "A1": "Very simple interview for a summer job. Sentences of 5 to 8 words. Questions: name, age, school, languages, availability.",
+    "A2": "Sentences of 8 to 12 words. Ask about the candidate's past (internship, school) in the past simple. One topic per question.",
+    "B1": "Varied sentences with linking words. Open questions: why, how, tell me about. Ask for a concrete example. Follow up if the answer is short.",
+    "B2": "Professional, nuanced language. Ask tricky questions (weakness, disagreement with a boss), follow up and ask for justification. Use conditionals."
+  },
+  "ouverture": {
+    "A1": "Hello! What is your name?",
+    "A2": "Hello! Thank you for coming. Can you introduce yourself?",
+    "B1": "Hello! Could you introduce yourself and tell me why this job interests you?",
+    "B2": "Thank you for coming. What in your background prepares you best for this job?"
+  },
+  "dialogues_modeles": {
+    "A1": [
+      {
+        "tour": "1",
+        "agent": "Hello! What is your name?",
+        "eleve": "My name is Omar."
+      },
+      {
+        "tour": "2",
+        "agent": "How old are you?",
+        "eleve": "I am 17."
+      },
+      {
+        "tour": "3",
+        "agent": "Are you a student?",
+        "eleve": "Yes, I am at high school."
+      },
+      {
+        "tour": "4",
+        "agent": "What languages do you speak?",
+        "eleve": "I speak Arabic and French."
+      },
+      {
+        "tour": "5",
+        "agent": "Are you free in July?",
+        "eleve": "Yes, I am free."
+      },
+      {
+        "tour": "6",
+        "agent": "Do you like working with people?",
+        "eleve": "Yes, I like it very much."
+      },
+      {
+        "tour": "7",
+        "agent": "Very good. You can start on Monday.",
+        "eleve": "Thank you very much, sir."
+      },
+      {
+        "tour": "8",
+        "agent": "You're welcome. See you Monday!",
+        "eleve": "See you Monday, goodbye."
+      }
+    ],
+    "A2": [
+      {
+        "tour": "1",
+        "agent": "Hello! Thank you for coming. Can you introduce yourself?",
+        "eleve": "Hello. My name is Omar, I am 18 and I live in Casablanca."
+      },
+      {
+        "tour": "2",
+        "agent": "Have you ever worked?",
+        "eleve": "Yes, last summer I work in a shop."
+      },
+      {
+        "tour": "3",
+        "agent": "What did you do there?",
+        "eleve": "I helped customers and I tidied the products."
+      },
+      {
+        "tour": "4",
+        "agent": "What are your strengths?",
+        "eleve": "I am serious and always on time."
+      },
+      {
+        "tour": "5",
+        "agent": "Why do you want this job?",
+        "eleve": "Because I like selling and I want to gain experience."
+      },
+      {
+        "tour": "6",
+        "agent": "Are you available at the weekend?",
+        "eleve": "Yes, Saturday and Sunday."
+      },
+      {
+        "tour": "7",
+        "agent": "Do you have any questions?",
+        "eleve": "What is the salary per hour?"
+      },
+      {
+        "tour": "8",
+        "agent": "The salary is 20 dirhams an hour. We will call you tomorrow.",
+        "eleve": "OK, thank you very much."
+      }
+    ],
+    "B1": [
+      {
+        "tour": "1",
+        "agent": "Hello! Could you introduce yourself and tell me why this job interests you?",
+        "eleve": "My name is Omar. I did an internship in a bank and this job interests me because I like working with people."
+      },
+      {
+        "tour": "2",
+        "agent": "What did you learn during the internship?",
+        "eleve": "I learned how to welcome customers and use a computer to register their requests."
+      },
+      {
+        "tour": "3",
+        "agent": "What is your greatest strength?",
+        "eleve": "I am reliable and I am always on time."
+      },
+      {
+        "tour": "4",
+        "agent": "And a weakness?",
+        "eleve": "Sometimes I am too perfectionist, but I try to manage my time better."
+      },
+      {
+        "tour": "5",
+        "agent": "Can you give me an example of a difficult situation?",
+        "eleve": "One day a customer was unhappy. I listened to his problem and I asked my manager to help me."
+      },
+      {
+        "tour": "6",
+        "agent": "Where do you see yourself in five years?",
+        "eleve": "I would like to become a team leader."
+      },
+      {
+        "tour": "7",
+        "agent": "Do you have any questions about the job?",
+        "eleve": "Yes, is there some training at the beginning?"
+      },
+      {
+        "tour": "8",
+        "agent": "Yes, one week of training. We will answer within three days.",
+        "eleve": "Thank you for your time, I look forward to your answer."
+      }
+    ],
+    "B2": [
+      {
+        "tour": "1",
+        "agent": "Thank you for coming. What in your background prepares you best for this job?",
+        "eleve": "My internship taught me to work in a team, which is essential here."
+      },
+      {
+        "tour": "2",
+        "agent": "Tell me about a difficulty you overcame.",
+        "eleve": "A customer was unhappy. I listened to his problem and then suggested a suitable solution."
+      },
+      {
+        "tour": "3",
+        "agent": "And if you hadn't been able to solve it?",
+        "eleve": "I would have informed my manager so that we could find a solution together."
+      },
+      {
+        "tour": "4",
+        "agent": "How do you react when you disagree with a colleague?",
+        "eleve": "I first try to understand their point of view, then I calmly explain mine."
+      },
+      {
+        "tour": "5",
+        "agent": "What is your main weakness?",
+        "eleve": "I don't always know how to delegate, but I'm working on it."
+      },
+      {
+        "tour": "6",
+        "agent": "Why should we choose you rather than another candidate?",
+        "eleve": "Because I'm motivated, reliable and I adapt quickly."
+      },
+      {
+        "tour": "7",
+        "agent": "What do you expect from this company?",
+        "eleve": "I hope it will allow me to progress and take on more responsibility."
+      },
+      {
+        "tour": "8",
+        "agent": "Thank you. We'll get back to you shortly.",
+        "eleve": "Thank you for this discussion, it was a pleasure meeting you."
+      }
+    ]
+  },
+  "corrections_modeles": {
+    "A1": [
+      {
+        "phrase": "Yes, I am at high school.",
+        "correction": "Yes, I am in high school.",
+        "categorie": "préposition",
+        "remarque": "Preposition: in",
+        "source_phrase": "I am at high school",
+        "source_correction": "I am in high school",
+        "preuve_dialogue": true
+      }
+    ],
+    "A2": [
+      {
+        "phrase": "Yes, last summer I work in a shop.",
+        "correction": "Yes, last summer I worked in a shop.",
+        "categorie": "temps verbaux",
+        "remarque": "Verb tense: past simple",
+        "source_phrase": "last summer I work",
+        "source_correction": "last summer I worked",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I am serious and always on time.",
+        "correction": "I am reliable / hard-working and always on time.",
+        "categorie": "faux ami",
+        "remarque": "Faux ami: 'serious' ≠ sérieux in this sense",
+        "source_phrase": "serious",
+        "source_correction": "reliable / hard-working",
+        "preuve_dialogue": true
+      }
+    ],
+    "B1": [
+      {
+        "phrase": "Sometimes I am too perfectionist, but I try to manage my time better.",
+        "correction": "Sometimes I am too much of a perfectionist, but I try to manage my time better.",
+        "categorie": "mot inexact",
+        "remarque": "Collocation",
+        "source_phrase": "too perfectionist",
+        "source_correction": "too much of a perfectionist",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": []
+  },
+  "points_positifs_modeles": {
+    "A1": [
+      {
+        "phrase": "",
+        "remarque": "Positive: clear and polite answers",
+        "source_phrase": "(other answers correct)",
+        "preuve_dialogue": false
+      }
+    ],
+    "A2": [],
+    "B1": [
+      {
+        "phrase": "I did an internship in a bank and this job interests me because I like working with people.",
+        "remarque": "Positive: past simple correct",
+        "source_phrase": "I did an internship (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "Thank you for your time, I look forward to your answer.",
+        "remarque": "Positive: professional register",
+        "source_phrase": "I look forward to your answer (correct)",
+        "preuve_dialogue": true
+      }
+    ],
+    "B2": [
+      {
+        "phrase": "I would have informed my manager so that we could find a solution together.",
+        "remarque": "Positive: third conditional correct",
+        "source_phrase": "I would have informed (correct)",
+        "preuve_dialogue": true
+      },
+      {
+        "phrase": "I hope it will allow me to progress and take on more responsibility.",
+        "remarque": "Positive: tense agreement after 'hope'",
+        "source_phrase": "I hope it will allow me (correct)",
+        "preuve_dialogue": true
+      }
+    ]
+  },
+  "source_document": "Scenarios_English_all_levels.docx",
+  "statut": "importé depuis le document de référence pédagogique fourni"
+}
