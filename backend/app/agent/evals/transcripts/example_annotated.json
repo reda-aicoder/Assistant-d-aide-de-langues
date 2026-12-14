@@ -1,0 +1,20 @@
+[
+  {
+    "id": "exemple-01",
+    "scenario": "restaurant-fr",
+    "level": "A2",
+    "history": [
+      {"role": "agent", "text": "Bonjour ! Bienvenue au restaurant. Vous êtes combien ?"},
+      {"role": "student", "text": "Bonjour, nous sommes deux"},
+      {"role": "agent", "text": "Très bien ! Que désirez-vous manger ?"},
+      {"role": "student", "text": "Hier je mange une pizza et je prendre un jus"},
+      {"role": "agent", "text": "Excellent choix ! Et comme dessert ?"},
+      {"role": "student", "text": "J'aime le musique mais pas de dessert merci"}
+    ],
+    "expected_errors": [
+      {"original": "je mange une pizza", "category": "G_TENSE"},
+      {"original": "je prendre un jus", "category": "G_CONJ"},
+      {"original": "le musique", "category": "G_ARTICLE"}
+    ]
+  }
+]
