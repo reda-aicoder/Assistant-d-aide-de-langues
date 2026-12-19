@@ -1,8 +1,32 @@
+import { useEffect, useState } from 'react'
+import { api } from './api.js'
 import { useI18n } from '@shared/i18n/I18nContext.jsx'
 
 export function TeacherDashboard({ classInfo, students = [] }) {
   const { t } = useI18n()
   const studentCount = students.length
+  const [data, setData] = useState(null)
+  const [error, setError] = useState('')
+  const classId = classInfo?.id
+
+  useEffect(() => {
+    setData(null)
+    setError('')
+    if (classId) api.getDashboard(classId).then(setData).catch((e) => setError(e.message))
+  }, [classId])
+
+  async function downloadReport() {
+    try {
+      const url = URL.createObjectURL(await api.getReport(classId))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'rapport.pdf'
+      link.click()
+      URL.revokeObjectURL(url)
+    } catch (e) {
+      setError(e.message)
+    }
+  }
 
   const stats = [
     {
@@ -12,13 +36,13 @@ export function TeacherDashboard({ classInfo, students = [] }) {
     },
     {
       label: t('sessionsCompleted'),
-      value: '—',
-      description: t('backendPending'),
+      value: data?.sessions_count ?? '—',
+      description: '',
     },
     {
       label: t('commonErrors'),
-      value: '—',
-      description: t('recapAnalysisPending'),
+      value: data?.top_errors[0]?.label ?? '—',
+      description: '',
     },
   ]
 
@@ -143,6 +167,20 @@ export function TeacherDashboard({ classInfo, students = [] }) {
           </div>
         </div>
       </section>
+      {error && <p className="text-sm text-red-700">{error}</p>}
+      {data && (
+        <div className="rounded-2xl border border-[#B8CDED] bg-white p-5 text-sm text-slate-700">
+          <ul className="space-y-1">
+            {data.students.map((s) => (
+              <li key={s.id}>{s.name} : {s.sessions} sessions, {s.errors_per_session} erreurs/session</li>
+            ))}
+            {data.top_errors.map((e) => (
+              <li key={e.category}>{e.label} : {e.count}</li>
+            ))}
+          </ul>
+          <button className="mt-4 rounded-xl bg-[#203B63] px-4 py-2 font-semibold text-white" onClick={downloadReport} type="button">PDF</button>
+        </div>
+      )}
     </section>
   )
 }

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from './api.js'
 import { LanguageSelector, useI18n } from '@shared/i18n/I18nContext.jsx'
 import { ScenarioPicker } from './ScenarioPicker.jsx'
@@ -24,8 +24,46 @@ function App() {
   const [students, setStudents] = useState([])
   const [feedback, setFeedback] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [isBootstrapping, setIsBootstrapping] = useState(true)
 
   const isRegistering = mode === 'register'
+
+  useEffect(() => {
+    let active = true
+
+    async function restoreSession() {
+      const savedToken = localStorage.getItem('access_token')
+      if (!savedToken) {
+        setIsBootstrapping(false)
+        return
+      }
+
+      try {
+        const currentUser = await api.getMe()
+        const classes = await api.listClasses()
+        if (!active) return
+
+        setUser(currentUser)
+        if (classes[0]) {
+          setClassInfo(classes[0])
+          if (currentUser.role === 'teacher') {
+            const roster = await api.getStudents(classes[0].id)
+            if (active) setStudents(roster)
+          }
+        }
+      } catch (error) {
+        localStorage.removeItem('access_token')
+        if (active && error.status !== 401) {
+          setFeedback(error.message || t('genericError'))
+        }
+      } finally {
+        if (active) setIsBootstrapping(false)
+      }
+    }
+
+    restoreSession()
+    return () => { active = false }
+  }, [])
 
   function clearAccountState() {
     sessionGeneration.current += 1
@@ -50,7 +88,7 @@ function App() {
     event.preventDefault()
     setFeedback('')
 
-    if (isRegistering && role === 'student' && !consentConfirmed) {
+    if (isRegistering && !consentConfirmed) {
       setFeedback(t('consentRequired'))
       return
     }
@@ -58,21 +96,34 @@ function App() {
     setIsLoading(true)
 
     try {
+      if (isRegistering && role === 'teacher') {
+        setFeedback(t('teacherProvisionRequired'))
+        return
+      }
+
       const result = isRegistering
         ? await api.register({
             name,
             email,
             password,
-            role,
-            consent_confirmed: role !== 'student' || consentConfirmed,
+            role: 'student',
+            consent_confirmed: consentConfirmed,
           })
         : await api.login({ email, password })
 
       localStorage.setItem('access_token', result.access_token)
       clearAccountState()
       setUser(result.user)
-    } catch {
-      setFeedback(t('genericError'))
+
+      const classes = await api.listClasses()
+      if (classes[0]) {
+        setClassInfo(classes[0])
+        if (result.user.role === 'teacher') {
+          setStudents(await api.getStudents(classes[0].id))
+        }
+      }
+    } catch (error) {
+      setFeedback(error.message || t('genericError'))
     } finally {
       setIsLoading(false)
     }
@@ -140,6 +191,14 @@ function App() {
 
   const fieldClass =
     'mt-2 w-full rounded-xl border border-[#9DBAE0] bg-white px-4 py-3 outline-none focus:border-[#5F8CC8] focus:ring-2 focus:ring-[#5F8CC8]/20'
+
+  if (isBootstrapping) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-50 text-[#203B63]">
+        <p className="font-semibold">{t('loading')}</p>
+      </main>
+    )
+  }
 
   if (user) {
     return (
@@ -329,7 +388,7 @@ function App() {
                 <input
                   className={`${fieldClass} max-w-sm uppercase tracking-widest`}
                   id="joinCode"
-                  maxLength={6}
+                  maxLength={16}
                   onChange={(event) => setJoinCode(event.target.value)}
                   placeholder={t('codePlaceholder')}
                   required
@@ -410,6 +469,18 @@ function App() {
             <p className="mt-2 text-sm leading-6 text-slate-600">
               {isRegistering ? t('registerHint') : t('loginHint')}
             </p>
+            {isRegistering && (
+              <div className="mt-4">
+                <label className="mb-2 block text-sm font-semibold" htmlFor="account-role">{t('role')}</label>
+                <select id="account-role" className={fieldClass} value={role} onChange={(event) => { setRole(event.target.value); setFeedback('') }}>
+                  <option value="student">{t('student')}</option>
+                  <option value="teacher">{t('teacher')}</option>
+                </select>
+                <p className="mt-2 rounded-xl bg-[#F0F4FA] p-3 text-sm leading-6 text-[#203B63]">
+                  {role === 'teacher' ? t('teacherProvisionRequired') : t('studentSelfRegistration')}
+                </p>
+              </div>
+            )}
 
             {isRegistering && (
               <>
@@ -428,22 +499,6 @@ function App() {
                   value={name}
                 />
 
-                <label
-                  className="mt-5 block text-sm font-semibold"
-                  htmlFor="role"
-                >
-                  {t('role')}
-                </label>
-
-                <select
-                  className={fieldClass}
-                  id="role"
-                  onChange={(event) => setRole(event.target.value)}
-                  value={role}
-                >
-                  <option value="student">{t('student')}</option>
-                  <option value="teacher">{t('teacher')}</option>
-                </select>
               </>
             )}
 
