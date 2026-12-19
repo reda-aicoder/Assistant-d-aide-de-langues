@@ -8,7 +8,14 @@ from .main import hash_pw
 def main():
     name=input('Nom enseignant : ')
     email=input('Email vérifié : ').strip().lower()
-    password=getpass.getpass('Mot de passe (8 caractères minimum) : ')
+    while True:
+        password=getpass.getpass('Mot de passe (8 caractères minimum) : ')
+        if len(password) >= 8:
+            break
+        print('Mot de passe trop court : saisis au moins 8 caractères. Réessaie.')
+    confirmation=getpass.getpass('Confirme le mot de passe : ')
+    if password != confirmation:
+        raise SystemExit('Les mots de passe ne correspondent pas. Relance le script.')
     if input('Consentement confirmé et autorisation Reda ? [oui] ') != 'oui': raise SystemExit('Annulé')
     body=Register(name=name,email=email,password=password,role='teacher',consent_confirmed=True)
     with SessionLocal.begin() as db:

@@ -1,18 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { LEVELS } from '@shared/constants.js'
 import { api } from './api.js'
 import { useI18n } from "@shared/i18n/I18nContext.jsx";
-
-const scenarios = [
-  { id: 'restaurant-fr', title: 'restaurant', description: 'restaurantDesc', language: 'fr', minLevel: 'A1' },
-  { id: 'travel-fr', title: 'travel', description: 'travelDesc', language: 'fr', minLevel: 'A1' },
-  { id: 'hospital-fr', title: 'hospital', description: 'hospitalDesc', language: 'fr', minLevel: 'A2' },
-  { id: 'job-fr', title: 'job', description: 'jobDesc', language: 'fr', minLevel: 'B1' },
-  { id: 'restaurant-en', title: 'restaurant', description: 'restaurantDesc', language: 'en', minLevel: 'A1' },
-  { id: 'travel-en', title: 'travel', description: 'travelDesc', language: 'en', minLevel: 'A1' },
-  { id: 'hospital-en', title: 'hospital', description: 'hospitalDesc', language: 'en', minLevel: 'A2' },
-  { id: 'job-en', title: 'job', description: 'jobDesc', language: 'en', minLevel: 'B1' },
-]
 
 const SpeechRecognition =
   typeof window !== 'undefined'
@@ -21,8 +10,11 @@ const SpeechRecognition =
 
 export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
   const { t } = useI18n()
+  const genericError = t('genericError')
   const [practiceLanguage, setPracticeLanguage] = useState('fr')
   const [selectedId, setSelectedId] = useState('')
+  const [scenarios, setScenarios] = useState([])
+  const [isScenariosLoading, setIsScenariosLoading] = useState(true)
   const [level, setLevel] = useState(initialLevel)
   const [session, setSession] = useState(null)
   const [messages, setMessages] = useState([])
@@ -35,7 +27,31 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
   const [isListening, setIsListening] = useState(false)
   const [speechError, setSpeechError] = useState('')
   const recognitionRef = useRef(null)
+  const [word, setWord] = useState('')
+  const [translation, setTranslation] = useState('')
   const [isVoiceEnabled, setIsVoiceEnabled] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    setIsScenariosLoading(true)
+    setFeedback('')
+
+    api.getScenarios(practiceLanguage, classInfo?.id)
+      .then((items) => {
+        if (active) setScenarios(items)
+      })
+      .catch((error) => {
+        if (active) {
+          setScenarios([])
+          setFeedback(error.message || genericError)
+        }
+      })
+      .finally(() => {
+        if (active) setIsScenariosLoading(false)
+      })
+
+    return () => { active = false }
+  }, [practiceLanguage, classInfo?.id, genericError])
 
   const visibleScenarios = scenarios.filter(
     (scenario) => scenario.language === practiceLanguage,
@@ -43,6 +59,14 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
   const selectedScenario = scenarios.find(
     (scenario) => scenario.id === selectedId,
   )
+
+  function chooseScenario(scenario) {
+    setSelectedId(scenario.id)
+    const order = ['A1', 'A2', 'B1', 'B2']
+    if (order.indexOf(level) < order.indexOf(scenario.min_level || 'A1')) {
+      setLevel(scenario.min_level || 'A1')
+    }
+  }
 
   async function startSession() {
     if (!selectedScenario) return
@@ -58,29 +82,39 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
       setSession(result)
       setMessages([{ role: 'agent', text: result.opening_message }])
       setRecap(null)
-    } catch {
-      setFeedback(t('genericError'))
+    } catch (error) {
+      setFeedback(error.message || t('genericError'))
     } finally {
       setIsLoading(false)
     }
   }
 
-  function showHelpSuggestions() {
-    const isEnglish = selectedScenario?.language === 'en'
+  async function showHelpSuggestions() {
+    setFeedback('')
+    setIsLoading(true)
+    try {
+      const result = await api.getHelp(session.session_id)
+      setHelpSuggestions(result.suggestions)
+    } catch (error) {
+      setFeedback(error.message || t('genericError'))
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
-    setHelpSuggestions(
-      isEnglish
-        ? [
-            'Could you say that more slowly, please?',
-            'Can you give me an example?',
-            'I would like to know more about this.',
-          ]
-        : [
-            'Pourriez-vous parler plus lentement, s’il vous plaît ?',
-            'Pouvez-vous me donner un exemple ?',
-            'J’aimerais en savoir plus.',
-          ],
-    )
+  async function translateWord(event) {
+    event.preventDefault()
+    if (!word.trim()) return
+    setFeedback('')
+    try {
+      const result = await api.translate(session.session_id, {
+        word: word.trim(),
+        target_lang: selectedScenario.language === 'fr' ? 'en' : 'fr',
+      })
+      setTranslation(result.translation)
+    } catch (error) {
+      setFeedback(error.message || t('genericError'))
+    }
   }
 
   function chooseHelpSuggestion(suggestion) {
@@ -176,8 +210,8 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
       if (isVoiceEnabled) {
         speakText(result.reply)
       }
-    } catch {
-      setFeedback(t('genericError'))
+    } catch (error) {
+      setFeedback(error.message || t('genericError'))
       setDraft(text)
     } finally {
       setIsLoading(false)
@@ -190,8 +224,8 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
 
     try {
       setRecap(await api.endSession(session.session_id))
-    } catch {
-      setFeedback(t('genericError'))
+    } catch (error) {
+      setFeedback(error.message || t('genericError'))
     } finally {
       setIsLoading(false)
     }
@@ -203,6 +237,8 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
     setRecap(null)
     setDraft('')
     setHelpSuggestions([])
+    setWord('')
+    setTranslation('')
     setFeedback('')
   }
 
@@ -340,7 +376,7 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
-              {t(selectedScenario.title)}
+              {session.scenario?.title || selectedScenario?.title}
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               {t('sessionDetails', { level, name: classInfo.name })}
@@ -439,6 +475,12 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
           )}
         </div>
 
+        <form className="mt-4 flex gap-3" onSubmit={translateWord}>
+          <input className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-2" maxLength={100} onChange={(e) => setWord(e.target.value)} placeholder={selectedScenario?.language === 'en' ? 'Word to translate' : 'Mot à traduire'} value={word} />
+          <button className="rounded-xl border border-[#203B63] px-4 py-2 text-sm font-semibold text-[#203B63]" type="submit">FR ⇄ EN</button>
+        </form>
+        {translation && <p className="mt-2 text-sm text-slate-700">{translation}</p>}
+
         <form className="mt-4 flex gap-3" onSubmit={sendMessage}>
           <input
             className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3"
@@ -523,6 +565,11 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
         </button>
       </div>
 
+      {isScenariosLoading ? (
+        <p className="mt-5 text-sm text-slate-500">{t('loading')}</p>
+      ) : visibleScenarios.length === 0 ? (
+        <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">{t('noScenarios')}</p>
+      ) : (
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {visibleScenarios.map((scenario) => (
           <button
@@ -533,17 +580,18 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
                 : 'border-slate-200 bg-white hover:border-[#9DBAE0]'
             }`}
             key={scenario.id}
-            onClick={() => setSelectedId(scenario.id)}
+            onClick={() => chooseScenario(scenario)}
             type="button"
           >
-            <span className="block font-semibold text-slate-900">{t(scenario.title)}</span>
-            <span className="mt-1 block text-sm text-slate-600">{t(scenario.description)}</span>
+            <span className="block font-semibold text-slate-900">{scenario.title}</span>
+            <span className="mt-1 block text-sm text-slate-600">{scenario.description}</span>
             <span className="mt-3 block text-xs font-medium text-[#203B63]">
-              {t('recommended', { level: scenario.minLevel })}
+              {t('recommended', { level: scenario.min_level || 'A1' })}
             </span>
           </button>
         ))}
       </div>
+      )}
 
       <label className="mt-6 block text-sm font-semibold" htmlFor="level">
         {t('yourLevel')}
@@ -554,12 +602,20 @@ export function ScenarioPicker({ classInfo, initialLevel = 'A1' }) {
         onChange={(event) => setLevel(event.target.value)}
         value={level}
       >
-        {LEVELS.map((item) => <option key={item} value={item}>{item}</option>)}
+        {LEVELS.map((item) => (
+          <option
+            key={item}
+            value={item}
+            disabled={Boolean(selectedScenario) && ['A1', 'A2', 'B1', 'B2'].indexOf(item) < ['A1', 'A2', 'B1', 'B2'].indexOf(selectedScenario.min_level || 'A1')}
+          >
+            {item}
+          </option>
+        ))}
       </select>
 
       <button
         className="mt-6 rounded-xl bg-[#203B63] px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
-        disabled={!selectedId || isLoading}
+        disabled={!selectedId || !selectedScenario || isLoading || isScenariosLoading}
         onClick={startSession}
         type="button"
       >

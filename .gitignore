@@ -1,0 +1,22 @@
+# Secrets / configuration locale
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/web/.env
+frontend/web/.env.local
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/*.db
+
+# Node / Vite
+frontend/web/node_modules/
+frontend/web/dist/
+
+# Local databases and logs
+*.sqlite
+*.sqlite3
+*.log
